@@ -14,6 +14,7 @@ const NAV_LINKS = [
   { id: "capabilities", href: "#capabilities", label: "Возможности" },
   { id: "download", href: "#download", label: "Скачать" },
   { id: "install", href: "#install", label: "Установка" },
+  { id: "faq", href: "#faq", label: "FAQ" },
   { id: "changelog", href: "#changelog", label: "Обновления" },
 ];
 
@@ -191,7 +192,7 @@ export function Navbar({
                 className="mt-2 w-full px-4 py-3 text-sm"
               >
                 <Download className="h-4 w-4" />
-                <span>{primaryLabel}</span>
+                <span>Скачать APK</span>
               </PrimaryCtaButton>
             </div>
           </motion.div>

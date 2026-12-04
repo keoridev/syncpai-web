@@ -4,8 +4,10 @@ import { detectVisitorOS } from "@/shared/lib";
 import { ScrollProgressBar } from "@/shared/ui";
 import {
   ChangelogSection,
+  CommunityBanner,
   CoreFeaturesShowcase,
   DownloadHub,
+  FaqSection,
   FeaturesBento,
   Footer,
   HeroMascotStage,
@@ -41,7 +43,9 @@ export function HomePage() {
         <FeaturesBento />
         <DownloadHub os={os} releases={releases} />
         <InstallGuide os={os} />
+        <FaqSection />
         <ChangelogSection releases={releases} />
+        <CommunityBanner />
       </main>
 
       <Footer releases={releases} />

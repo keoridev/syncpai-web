@@ -7,6 +7,8 @@ interface PrimaryCtaButtonProps {
   children: ReactNode;
   className?: string;
   onClick?: () => void;
+  target?: string;
+  rel?: string;
 }
 
 const SMOOTH_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -16,6 +18,8 @@ export function PrimaryCtaButton({
   children,
   className,
   onClick,
+  target,
+  rel,
 }: PrimaryCtaButtonProps) {
   const prefersReducedMotion = useReducedMotion();
   const [sheenKey, setSheenKey] = useState(0);
@@ -30,6 +34,8 @@ export function PrimaryCtaButton({
   return (
     <motion.a
       href={href}
+      target={target}
+      rel={rel}
       onClick={onClick}
       onMouseEnter={handleMouseEnter}
       whileHover={prefersReducedMotion ? undefined : { y: -1.5 }}

@@ -6,5 +6,7 @@ export { CoreFeaturesShowcase } from "./core-features-showcase";
 export { FeaturesBento } from "./features-bento";
 export { DownloadHub } from "./download-hub";
 export { InstallGuide } from "./install-guide";
+export { FaqSection } from "./faq-section";
 export { ChangelogSection } from "./changelog-section";
+export { CommunityBanner } from "./community-banner";
 export { Footer } from "./footer";

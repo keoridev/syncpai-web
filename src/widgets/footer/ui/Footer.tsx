@@ -9,6 +9,7 @@ const FOOTER_LINKS = [
   { id: "watch-together", label: "Watch Together" },
   { id: "capabilities", label: "Возможности" },
   { id: "install", label: "Установка" },
+  { id: "faq", label: "FAQ" },
   { id: "changelog", label: "Обновления" },
 ];
 
