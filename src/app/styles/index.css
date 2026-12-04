@@ -2,14 +2,15 @@
 @import "tw-animate-css";
 
 @theme {
-  --color-canvas: #0D0F14;
-  --color-surface: #141821;
+  --color-canvas: #0B0D12;
+  --color-surface: #131720;
   --color-surface-secondary: #1B202C;
-  --color-accent: #FF477E;
-  --color-accent-hover: #FF5E8E;
+  --color-accent: #F26B5B;
+  --color-accent-hover: #FF7F70;
+  --color-mint: #2EE6C5;
   --color-periwinkle: #7C8CFF;
   --color-text-primary: #F4F6FB;
-  --color-text-muted: #949DB2;
+  --color-text-muted: #96A0B5;
 
   --font-display: "Plus Jakarta Sans", "Space Grotesk", system-ui, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
@@ -18,15 +19,16 @@
 
 :root {
   color-scheme: dark;
-  --sp-canvas: #0D0F14;
-  --sp-surface: #141821;
+  --sp-canvas: #0B0D12;
+  --sp-surface: #131720;
   --sp-surface-2: #1B202C;
   --sp-border: rgba(255, 255, 255, 0.08);
-  --sp-accent: #FF477E;
-  --sp-accent-hover: #FF5E8E;
-  --sp-periwinkle: #7C8CFF;
+  --accent-primary: #F26B5B;
+  --accent-primary-hover: #FF7F70;
+  --accent-secondary: #2EE6C5;
+  --accent-indigo: #7C8CFF;
   --sp-text: #F4F6FB;
-  --sp-muted: #949DB2;
+  --sp-muted: #96A0B5;
 }
 
 html {
@@ -44,6 +46,11 @@ body {
   min-height: 100vh;
 }
 
+::selection {
+  background-color: rgba(242, 107, 91, 0.32);
+  color: #F4F6FB;
+}
+
 .font-display {
   font-family: var(--font-display);
 }
@@ -52,14 +59,11 @@ body {
   font-family: var(--font-mono);
 }
 
-.surface-card {
-  background-color: var(--sp-surface);
-  border: 1px solid var(--sp-border);
-}
-
-.surface-secondary {
-  background-color: var(--sp-surface-2);
-  border: 1px solid var(--sp-border);
+.pai-gradient-text {
+  background: linear-gradient(100deg, #F26B5B 0%, #FF8E7C 45%, #2EE6C5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {

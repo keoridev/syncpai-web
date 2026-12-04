@@ -1,2 +1,9 @@
-// Composite UI blocks layer
-export {};
+export { Navbar } from "./navbar";
+export { HeroMascotStage } from "./hero-mascot-stage";
+export { KineticMarquee } from "./kinetic-marquee";
+export { WatchTogetherDemo } from "./watch-together-demo";
+export { FeaturesBento } from "./features-bento";
+export { DownloadHub } from "./download-hub";
+export { InstallGuide } from "./install-guide";
+export { ChangelogSection } from "./changelog-section";
+export { Footer } from "./footer";

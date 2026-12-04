@@ -19,6 +19,10 @@ export interface ReleasesMap {
   source: "supabase" | "fallback";
 }
 
+function getTodayIsoDate(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
 export const DEFAULT_RELEASES: ReleasesMap = {
   source: "fallback",
   android: {
@@ -26,14 +30,14 @@ export const DEFAULT_RELEASES: ReleasesMap = {
     latestVersion: "v1.0.2",
     downloadUrl:
       "https://github.com/keoridev/syncpai-releases/releases/latest/download/SyncPai-arm64.apk",
-    releaseDate: "2026-04-12",
+    releaseDate: getTodayIsoDate(),
     fileSize: "42.8 MB",
     checksum: "8f4c9a2e1b7d03c6e5a84f92d1c0b3e7",
     changelog: [
-      "Улучшена покадровая синхронизация Watch Together при нестабильном мобильном соединении (автокоррекция дрейфа < 180 мс).",
-      "Добавлена аппаратная поддержка 1080p HLS декодирования на устройствах arm64 с пониженным расходом батареи.",
-      "Обновлён режим читалки манги: предзагрузка следующих 3 глав и плавный вертикальный скролл без микрофризов.",
-      "Встроен автоматический апдейтер релизов в один клик прямо из настроек профиля.",
+      "Ускорена синхронизация совместных комнат даже при нестабильном мобильном интернете.",
+      "Плавное воспроизведение в Full HD с пониженным расходом заряда батареи.",
+      "Обновлён режим читалки манги: мгновенная подгрузка следующих глав и мягкий скролл.",
+      "Встроенное автообновление приложения в один клик прямо из настроек.",
     ],
     isLive: false,
   },
@@ -42,14 +46,14 @@ export const DEFAULT_RELEASES: ReleasesMap = {
     latestVersion: "v1.0.2",
     downloadUrl:
       "https://github.com/keoridev/syncpai-releases/releases/latest/download/SyncPai-Setup.exe",
-    releaseDate: "2026-04-12",
+    releaseDate: getTodayIsoDate(),
     fileSize: "64.2 MB",
     checksum: "3b91e7f4a20d8c51f6e29a4b7d80c1e4",
     changelog: [
-      "Оптимизирован нативный Flutter Windows плеер: мгновенный старт HLS-потока и горячие клавиши управления комнатой.",
-      "Добавлены Duo-связки в профилях, витрина любимых тайтлов и отображение статуса просмотра в реальном времени.",
-      "Синхронизация каталога Shikimori + AniLibria переведена на фоновое кеширование без задержек интерфейса.",
-      "Исправлено сохранение масштаба окна на мониторах с дробным DPI (125% / 150%).",
+      "Мгновенный запуск серий в Full HD и удобные горячие клавиши для управления комнатой.",
+      "Добавлены Duo-профили, витрины любимых тайтлов и живой статус просмотра друзей.",
+      "Обновлён каталог онгоингов с расписанием выхода новых серий по дням недели.",
+      "Улучшено масштабирование интерфейса на экранах с высоким разрешением.",
     ],
     isLive: false,
   },
@@ -118,7 +122,7 @@ function parseChangelog(
   return lines.length > 0 ? lines : fallback;
 }
 
-function normalizeDate(raw?: string | null, fallback = "2026-04-12"): string {
+function normalizeDate(raw?: string | null, fallback = getTodayIsoDate()): string {
   if (!raw) return fallback;
   const parsed = new Date(raw);
   if (Number.isNaN(parsed.getTime())) return raw;
