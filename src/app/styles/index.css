@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --color-canvas: #0D0F14;
+  --color-surface: #141821;
+  --color-surface-secondary: #1B202C;
+  --color-accent: #FF477E;
+  --color-accent-hover: #FF5E8E;
+  --color-periwinkle: #7C8CFF;
+  --color-text-primary: #F4F6FB;
+  --color-text-muted: #949DB2;
+
+  --font-display: "Plus Jakarta Sans", "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --sp-canvas: #0D0F14;
+  --sp-surface: #141821;
+  --sp-surface-2: #1B202C;
+  --sp-border: rgba(255, 255, 255, 0.08);
+  --sp-accent: #FF477E;
+  --sp-accent-hover: #FF5E8E;
+  --sp-periwinkle: #7C8CFF;
+  --sp-text: #F4F6FB;
+  --sp-muted: #949DB2;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--sp-canvas);
+  color: var(--sp-text);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--sp-canvas);
+  color: var(--sp-text);
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+.surface-card {
+  background-color: var(--sp-surface);
+  border: 1px solid var(--sp-border);
+}
+
+.surface-secondary {
+  background-color: var(--sp-surface-2);
+  border: 1px solid var(--sp-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
