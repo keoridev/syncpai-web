@@ -5,13 +5,36 @@ interface FooterProps {
   releases: ReleasesMap;
 }
 
+const FOOTER_LINKS = [
+  { id: "watch-together", label: "Watch Together" },
+  { id: "capabilities", label: "Возможности" },
+  { id: "install", label: "Установка" },
+  { id: "changelog", label: "Обновления" },
+];
+
 export function Footer({ releases }: FooterProps) {
+  const handleScroll = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    targetId: string
+  ) => {
+    event.preventDefault();
+    if (targetId === "top") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <footer className="bg-[#0C0E13] py-12">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-8 border-b border-white/[0.08] pb-8 md:flex-row md:items-center">
           <div>
-            <a href="#top" className="inline-flex items-center gap-2.5">
+            <a
+              href="#top"
+              onClick={(e) => handleScroll(e, "top")}
+              className="inline-flex items-center gap-2.5"
+            >
               <SyncPaiLogo className="h-8 w-8" />
               <span className="font-display text-lg font-bold tracking-tight text-[#F3F5F9]">
                 SyncPai
@@ -44,18 +67,16 @@ export function Footer({ releases }: FooterProps) {
         <div className="mt-6 flex flex-col items-start justify-between gap-3 text-xs text-[#8E96A8] sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} SyncPai. Все права защищены.</p>
           <div className="flex flex-wrap items-center gap-5">
-            <a href="#watch-together" className="hover:text-[#F3F5F9]">
-              Watch Together
-            </a>
-            <a href="#capabilities" className="hover:text-[#F3F5F9]">
-              Возможности
-            </a>
-            <a href="#install" className="hover:text-[#F3F5F9]">
-              Установка
-            </a>
-            <a href="#changelog" className="hover:text-[#F3F5F9]">
-              Обновления
-            </a>
+            {FOOTER_LINKS.map((link) => (
+              <a
+                key={link.id}
+                href={`#${link.id}`}
+                onClick={(e) => handleScroll(e, link.id)}
+                className="hover:text-[#F3F5F9]"
+              >
+                {link.label}
+              </a>
+            ))}
           </div>
         </div>
       </div>

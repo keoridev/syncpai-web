@@ -65,12 +65,29 @@ export function Navbar({
     return () => observer.disconnect();
   }, []);
 
+  const scrollToSection = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    targetId: string
+  ) => {
+    event.preventDefault();
+    setMobileOpen(false);
+
+    if (targetId === "top") {
+      setActiveSection("");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    setActiveSection(targetId);
+    document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/[0.08] bg-[#0C0E13]/92 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a
           href="#top"
-          onClick={() => setActiveSection("")}
+          onClick={(e) => scrollToSection(e, "top")}
           className="flex items-center gap-2.5 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F25C54]"
         >
           <SyncPaiLogo className="h-8 w-8 shrink-0" />
@@ -92,7 +109,7 @@ export function Navbar({
               <a
                 key={link.href}
                 href={link.href}
-                onClick={() => setActiveSection(link.id)}
+                onClick={(e) => scrollToSection(e, link.id)}
                 className={`relative py-1.5 text-sm font-medium transition-colors duration-200 ${
                   isActive
                     ? "text-[#F3F5F9]"
@@ -157,10 +174,7 @@ export function Navbar({
                   <a
                     key={link.href}
                     href={link.href}
-                    onClick={() => {
-                      setActiveSection(link.id);
-                      setMobileOpen(false);
-                    }}
+                    onClick={(e) => scrollToSection(e, link.id)}
                     className={`rounded-lg px-3 py-2.5 text-sm font-medium transition-colors duration-200 ${
                       isActive
                         ? "bg-[#13161F] text-[#F3F5F9]"
