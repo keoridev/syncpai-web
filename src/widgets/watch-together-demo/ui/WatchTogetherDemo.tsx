@@ -256,7 +256,7 @@ export function WatchTogetherDemo() {
 
                   <div className="my-auto py-4">
                     <p className="text-xs font-medium text-[#8E96A8]">
-                      Серия 8 · Озвучка AniLibria
+                      Серия 8 · Выбор озвучки и субтитров
                     </p>
                     <h3 className="mt-1 font-display text-2xl font-bold text-[#F3F5F9] sm:text-3xl">
                       Подземелье вкусностей

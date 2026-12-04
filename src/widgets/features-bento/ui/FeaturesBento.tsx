@@ -38,7 +38,7 @@ const MODES: Array<{
     label: "Онгоинги",
     heading: "Свежие серии выходят без задержек",
     description:
-      "Умный поиск по базе Shikimori, выбор озвучки и субтитров, автоматическое сохранение серии и момента остановки.",
+      "Умный поиск по огромной базе тайтлов, выбор озвучки и субтитров, автоматическое сохранение серии и момента остановки.",
     mascot: "mangaHype",
     icon: Flame,
   },
@@ -74,7 +74,7 @@ const PREVIEW_CARDS: Record<
   ongoings: [
     {
       title: "Фрирен, провожающая в последний путь",
-      meta: "Серия 28 · Озвучка AniLibria",
+      meta: "Серия 28 · Выбор озвучки и субтитров",
       tag: "9.1",
       badgeSrc: BRAND_ASSETS.badges[0].src,
     },
@@ -283,7 +283,7 @@ export function FeaturesBento() {
                     Твоя личная библиотека
                   </span>
                   <p className="mt-1 font-display text-lg font-bold text-[#F3F5F9]">
-                    Shikimori + AniLibria
+                    Полный каталог аниме и манги
                   </p>
                 </div>
 

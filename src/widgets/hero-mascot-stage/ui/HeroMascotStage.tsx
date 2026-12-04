@@ -296,7 +296,7 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
                         Фрирен, провожающая в последний путь
                       </p>
                       <p className="text-xs text-[#8E96A8]">
-                        Озвучка AniLibria · Русские субтитры
+                        Выбор озвучки · Русские субтитры
                       </p>
                     </div>
                   </div>
