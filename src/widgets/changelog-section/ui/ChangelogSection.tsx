@@ -13,33 +13,31 @@ export function ChangelogSection({ releases }: ChangelogSectionProps) {
       label: "Windows",
       release: releases.windows,
       icon: WindowsIcon,
-      accent: "#2EE6C5",
     },
     {
       key: "android",
       label: "Android",
       release: releases.android,
       icon: AndroidIcon,
-      accent: "#F26B5B",
     },
   ];
 
   return (
     <section
       id="changelog"
-      className="relative border-b border-white/[0.07] py-20 sm:py-28"
+      className="relative border-b border-white/[0.08] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#F4F6FB] sm:text-4xl">
+          <h2 className="font-display text-3xl font-bold tracking-[-0.025em] text-[#F3F5F9] sm:text-4xl">
             Что нового в последнем обновлении
           </h2>
-          <p className="mt-2.5 text-base text-[#96A0B5]">
+          <p className="mt-2.5 text-base text-[#8E96A8]">
             Актуальный список изменений для Windows и Android.
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 divide-y divide-white/[0.07] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+        <div className="mt-12 grid grid-cols-1 divide-y divide-white/[0.08] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
           {entries.map((entry, idx) => {
             const Icon = entry.icon;
             return (
@@ -51,20 +49,17 @@ export function ChangelogSection({ releases }: ChangelogSectionProps) {
                     : "pt-10 lg:pt-0 lg:pl-10"
                 }
               >
-                <div className="flex items-center justify-between gap-3 border-b border-white/[0.07] pb-4">
+                <div className="flex items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
                   <div className="flex items-center gap-3">
-                    <Icon
-                      className="h-5 w-5"
-                      style={{ color: entry.accent }}
-                    />
-                    <h3 className="font-display text-xl font-bold text-[#F4F6FB]">
+                    <Icon className="h-5 w-5 text-[#F3F5F9]" />
+                    <h3 className="font-display text-xl font-bold text-[#F3F5F9]">
                       {entry.label}
                     </h3>
-                    <span className="font-mono-code text-sm font-semibold text-[#2EE6C5]">
+                    <span className="font-mono-code text-sm font-medium text-[#8E96A8]">
                       {entry.release.latestVersion}
                     </span>
                   </div>
-                  <span className="text-xs text-[#96A0B5]">
+                  <span className="text-xs text-[#8E96A8]">
                     {formatReleaseDateRu(entry.release.releaseDate)}
                   </span>
                 </div>
@@ -73,12 +68,9 @@ export function ChangelogSection({ releases }: ChangelogSectionProps) {
                   {entry.release.changelog.map((note, noteIdx) => (
                     <li
                       key={`${entry.key}-${noteIdx}`}
-                      className="flex items-start gap-3 text-sm leading-relaxed text-[#96A0B5] sm:text-base"
+                      className="flex items-start gap-3 text-sm leading-relaxed text-[#8E96A8] sm:text-base"
                     >
-                      <CheckCircle2
-                        className="mt-1 h-4 w-4 shrink-0"
-                        style={{ color: entry.accent }}
-                      />
+                      <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#8E96A8]" />
                       <span>{note}</span>
                     </li>
                   ))}

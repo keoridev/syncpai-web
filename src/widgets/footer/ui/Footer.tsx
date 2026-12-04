@@ -7,17 +7,17 @@ interface FooterProps {
 
 export function Footer({ releases }: FooterProps) {
   return (
-    <footer className="bg-[#0B0D12] py-12">
+    <footer className="bg-[#0C0E13] py-12">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-8 border-b border-white/[0.07] pb-8 md:flex-row md:items-center">
+        <div className="flex flex-col justify-between gap-8 border-b border-white/[0.08] pb-8 md:flex-row md:items-center">
           <div>
             <a href="#top" className="inline-flex items-center gap-2.5">
               <SyncPaiLogo className="h-8 w-8" />
-              <span className="font-display text-lg font-bold tracking-tight text-[#F4F6FB]">
+              <span className="font-display text-lg font-bold tracking-tight text-[#F3F5F9]">
                 SyncPai
               </span>
             </a>
-            <p className="mt-2.5 max-w-sm text-sm text-[#96A0B5]">
+            <p className="mt-2.5 max-w-sm text-sm text-[#8E96A8]">
               Приложение для просмотра аниме, чтения манги и синхронных комнат с
               друзьями на Android и Windows.
             </p>
@@ -26,34 +26,34 @@ export function Footer({ releases }: FooterProps) {
           <div className="flex flex-wrap items-center gap-3">
             <a
               href={releases.windows.downloadUrl}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#131720] px-4 py-2.5 text-xs font-semibold text-[#F4F6FB] transition-colors hover:border-[#2EE6C5]/45"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#13161F] px-4 py-2.5 text-xs font-medium text-[#F3F5F9] transition-colors duration-250 hover:border-white/[0.16] hover:bg-[#1A1E29]"
             >
-              <WindowsIcon className="h-4 w-4 text-[#2EE6C5]" />
+              <WindowsIcon className="h-4 w-4 text-[#8E96A8]" />
               <span>Windows {releases.windows.latestVersion}</span>
             </a>
             <a
               href={releases.android.downloadUrl}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#131720] px-4 py-2.5 text-xs font-semibold text-[#F4F6FB] transition-colors hover:border-[#F26B5B]/45"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#13161F] px-4 py-2.5 text-xs font-medium text-[#F3F5F9] transition-colors duration-250 hover:border-white/[0.16] hover:bg-[#1A1E29]"
             >
-              <AndroidIcon className="h-4 w-4 text-[#F26B5B]" />
+              <AndroidIcon className="h-4 w-4 text-[#8E96A8]" />
               <span>Android {releases.android.latestVersion}</span>
             </a>
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col items-start justify-between gap-3 text-xs text-[#96A0B5] sm:flex-row sm:items-center">
+        <div className="mt-6 flex flex-col items-start justify-between gap-3 text-xs text-[#8E96A8] sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} SyncPai. Все права защищены.</p>
           <div className="flex flex-wrap items-center gap-5">
-            <a href="#watch-together" className="hover:text-[#F4F6FB]">
+            <a href="#watch-together" className="hover:text-[#F3F5F9]">
               Watch Together
             </a>
-            <a href="#features" className="hover:text-[#F4F6FB]">
+            <a href="#capabilities" className="hover:text-[#F3F5F9]">
               Возможности
             </a>
-            <a href="#install" className="hover:text-[#F4F6FB]">
+            <a href="#install" className="hover:text-[#F3F5F9]">
               Установка
             </a>
-            <a href="#changelog" className="hover:text-[#F4F6FB]">
+            <a href="#changelog" className="hover:text-[#F3F5F9]">
               Обновления
             </a>
           </div>

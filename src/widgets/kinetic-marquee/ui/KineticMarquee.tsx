@@ -27,37 +27,37 @@ export function KineticMarquee() {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="relative overflow-hidden border-y border-white/[0.07] bg-[#0B0D12] py-5 select-none"
+      className="relative overflow-hidden border-y border-white/[0.08] bg-[#0C0E13] py-5 select-none"
     >
       <motion.div style={{ x: shiftLeft }} className="flex w-max">
         <motion.div
           animate={{ x: ["0%", "-50%"] }}
-          transition={{ duration: 34, repeat: Infinity, ease: "linear" }}
+          transition={{ duration: 36, repeat: Infinity, ease: "linear" }}
           className="flex shrink-0 items-center gap-6 pr-6"
         >
           {repeated.map((item, idx) => (
             <div key={`r1-${idx}`} className="flex items-center gap-6">
-              <span className="font-display text-sm font-semibold tracking-wide text-[#F4F6FB]/85 uppercase sm:text-base">
+              <span className="font-display text-sm font-semibold tracking-wide text-[#F3F5F9]/85 uppercase sm:text-base">
                 {item}
               </span>
-              <span className="h-1.5 w-1.5 rounded-full bg-[#F26B5B]" />
+              <span className="h-1 w-1 rounded-full bg-[#8E96A8]" />
             </div>
           ))}
         </motion.div>
       </motion.div>
 
-      <motion.div style={{ x: shiftRight }} className="mt-2.5 flex w-max opacity-50">
+      <motion.div style={{ x: shiftRight }} className="mt-2.5 flex w-max opacity-45">
         <motion.div
           animate={{ x: ["-50%", "0%"] }}
-          transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+          transition={{ duration: 42, repeat: Infinity, ease: "linear" }}
           className="flex shrink-0 items-center gap-6 pr-6"
         >
           {repeated.map((item, idx) => (
             <div key={`r2-${idx}`} className="flex items-center gap-6">
-              <span className="font-display text-xs font-medium tracking-widest text-[#96A0B5] uppercase sm:text-sm">
+              <span className="font-display text-xs font-medium tracking-widest text-[#8E96A8] uppercase sm:text-sm">
                 {item}
               </span>
-              <span className="h-1 w-1 rounded-full bg-[#2EE6C5]" />
+              <span className="h-1 w-1 rounded-full bg-white/30" />
             </div>
           ))}
         </motion.div>

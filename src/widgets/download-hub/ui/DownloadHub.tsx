@@ -15,7 +15,7 @@ interface DownloadHubProps {
   releases: ReleasesMap;
 }
 
-const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const SMOOTH_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function DownloadHub({ os, releases }: DownloadHubProps) {
   const [copiedPlatform, setCopiedPlatform] = useState<string | null>(null);
@@ -70,14 +70,14 @@ export function DownloadHub({ os, releases }: DownloadHubProps) {
   return (
     <section
       id="download"
-      className="relative border-b border-white/[0.07] py-20 sm:py-28"
+      className="relative border-b border-white/[0.08] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#F4F6FB] sm:text-5xl">
+          <h2 className="font-display text-3xl font-bold tracking-[-0.025em] text-[#F3F5F9] sm:text-5xl">
             Скачать SyncPai
           </h2>
-          <p className="mt-3 text-base text-[#96A0B5] sm:text-lg">
+          <p className="mt-3 text-base text-[#8E96A8] sm:text-lg">
             Выбери свою платформу — свежие релизы подтягиваются автоматически, а
             дальнейшие обновления приходят прямо внутри приложения.
           </p>
@@ -91,41 +91,29 @@ export function DownloadHub({ os, releases }: DownloadHubProps) {
             return (
               <motion.div
                 key={panel.release.platform}
-                initial={{ opacity: 0, y: 22 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{
-                  duration: 0.5,
+                  duration: 0.45,
                   delay: index * 0.08,
-                  ease: EASE_OUT_EXPO,
+                  ease: SMOOTH_EASE,
                 }}
               >
-                <Tilt3DCard
-                  maxTilt={5}
-                  sheenColor={
-                    panel.recommended
-                      ? "rgba(242, 107, 91, 0.16)"
-                      : "rgba(46, 230, 197, 0.13)"
-                  }
-                  className={`flex h-full flex-col justify-between rounded-2xl border p-7 sm:p-9 ${
-                    panel.recommended
-                      ? "border-[#F26B5B]/45 bg-[#131720]"
-                      : "border-white/[0.08] bg-[#131720]/75"
-                  }`}
-                >
+                <Tilt3DCard className="flex h-full flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#13161F] p-7 hover:border-white/[0.16] sm:p-9">
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-3.5">
                         {isAndroidPanel ? (
-                          <AndroidIcon className="h-7 w-7 text-[#F26B5B]" />
+                          <AndroidIcon className="h-7 w-7 text-[#F3F5F9]" />
                         ) : (
-                          <WindowsIcon className="h-7 w-7 text-[#2EE6C5]" />
+                          <WindowsIcon className="h-7 w-7 text-[#F3F5F9]" />
                         )}
                         <div>
-                          <h3 className="font-display text-2xl font-bold text-[#F4F6FB]">
+                          <h3 className="font-display text-2xl font-bold text-[#F3F5F9]">
                             {panel.title}
                           </h3>
-                          <p className="text-xs text-[#96A0B5]">
+                          <p className="text-xs text-[#8E96A8]">
                             {panel.requirement}
                           </p>
                         </div>
@@ -133,41 +121,41 @@ export function DownloadHub({ os, releases }: DownloadHubProps) {
 
                       <div className="flex items-center gap-2">
                         {panel.recommended && (
-                          <span className="rounded-full bg-[#F26B5B]/15 px-3 py-1 text-xs font-semibold text-[#F26B5B]">
+                          <span className="rounded-full border border-white/[0.08] bg-[#1A1E29] px-3 py-1 text-xs font-medium text-[#F3F5F9]">
                             Рекомендуем
                           </span>
                         )}
-                        <span className="font-mono-code text-sm font-semibold text-[#2EE6C5]">
+                        <span className="font-mono-code text-sm font-medium text-[#8E96A8]">
                           {panel.release.latestVersion}
                         </span>
                       </div>
                     </div>
 
-                    <p className="mt-5 text-sm leading-relaxed text-[#96A0B5] sm:text-base">
+                    <p className="mt-5 text-sm leading-relaxed text-[#8E96A8] sm:text-base">
                       {panel.subtitle}
                     </p>
 
-                    <dl className="mt-7 divide-y divide-white/[0.07] border-y border-white/[0.07] text-sm">
+                    <dl className="mt-7 divide-y divide-white/[0.08] border-y border-white/[0.08] text-sm">
                       <div className="flex items-center justify-between py-3">
-                        <dt className="text-[#96A0B5]">Файл</dt>
-                        <dd className="font-mono-code text-xs text-[#F4F6FB]">
+                        <dt className="text-[#8E96A8]">Файл</dt>
+                        <dd className="font-mono-code text-xs text-[#F3F5F9]">
                           {panel.artifactName}
                         </dd>
                       </div>
                       <div className="flex items-center justify-between py-3">
-                        <dt className="text-[#96A0B5]">Дата релиза</dt>
-                        <dd className="font-medium text-[#F4F6FB]">
+                        <dt className="text-[#8E96A8]">Дата релиза</dt>
+                        <dd className="font-medium text-[#F3F5F9]">
                           {formatReleaseDateRu(panel.release.releaseDate)}
                         </dd>
                       </div>
                       <div className="flex items-center justify-between py-3">
-                        <dt className="text-[#96A0B5]">Размер</dt>
-                        <dd className="font-mono-code text-xs text-[#F4F6FB]">
+                        <dt className="text-[#8E96A8]">Размер</dt>
+                        <dd className="font-mono-code text-xs text-[#F3F5F9]">
                           {panel.release.fileSize}
                         </dd>
                       </div>
                       <div className="flex items-center justify-between py-3">
-                        <dt className="text-[#96A0B5]">SHA-256</dt>
+                        <dt className="text-[#8E96A8]">SHA-256</dt>
                         <dd>
                           <button
                             type="button"
@@ -177,13 +165,13 @@ export function DownloadHub({ os, releases }: DownloadHubProps) {
                                 panel.release.checksum
                               )
                             }
-                            className="font-mono-code inline-flex items-center gap-1.5 text-xs text-[#2EE6C5] transition-colors hover:text-[#F4F6FB]"
+                            className="font-mono-code inline-flex items-center gap-1.5 text-xs text-[#8E96A8] transition-colors hover:text-[#F3F5F9]"
                           >
                             <span>
                               {panel.release.checksum.slice(0, 14)}...
                             </span>
                             {isCopied ? (
-                              <Check className="h-3.5 w-3.5 text-[#F26B5B]" />
+                              <Check className="h-3.5 w-3.5 text-[#F3F5F9]" />
                             ) : (
                               <Copy className="h-3.5 w-3.5" />
                             )}
@@ -197,11 +185,11 @@ export function DownloadHub({ os, releases }: DownloadHubProps) {
                     <motion.a
                       href={panel.release.downloadUrl}
                       whileTap={{ scale: 0.98 }}
-                      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                      className={`inline-flex w-full items-center justify-center gap-2.5 rounded-xl px-6 py-4 text-sm font-semibold transition-colors duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] sm:text-base ${
+                      transition={{ duration: 0.25, ease: SMOOTH_EASE }}
+                      className={`inline-flex w-full items-center justify-center gap-2.5 rounded-xl px-6 py-4 text-sm font-medium transition-colors duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] sm:text-base ${
                         panel.recommended
-                          ? "border border-[#FF8E80]/25 bg-[#F26B5B] text-[#F4F6FB] hover:border-[#FF9F92]/50 hover:bg-[#FF7F70]"
-                          : "border border-white/[0.12] bg-[#1B202C] text-[#F4F6FB] hover:border-[#2EE6C5]/50 hover:bg-[#222837]"
+                          ? "bg-[#F25C54] text-[#F3F5F9] hover:bg-[#FF6F68]"
+                          : "border border-white/[0.08] bg-[#1A1E29] text-[#F3F5F9] hover:border-white/[0.16] hover:bg-[#212635]"
                       }`}
                     >
                       <Download className="h-4 w-4" />

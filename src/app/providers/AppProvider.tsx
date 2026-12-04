@@ -18,8 +18,8 @@ function HeroUIWithRouter({ children }: AppProviderProps) {
         position="bottom-right"
         toastOptions={{
           style: {
-            background: "#141821",
-            color: "#F4F6FB",
+            background: "#13161F",
+            color: "#F3F5F9",
             border: "1px solid rgba(255, 255, 255, 0.08)",
           },
         }}

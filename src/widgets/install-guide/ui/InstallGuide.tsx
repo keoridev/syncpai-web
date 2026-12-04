@@ -82,15 +82,15 @@ export function InstallGuide({ os }: InstallGuideProps) {
   return (
     <section
       id="install"
-      className="relative border-b border-white/[0.07] py-20 sm:py-28"
+      className="relative border-b border-white/[0.08] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#F4F6FB] sm:text-4xl">
+            <h2 className="font-display text-3xl font-bold tracking-[-0.025em] text-[#F3F5F9] sm:text-4xl">
               Как установить за минуту
             </h2>
-            <p className="mt-2.5 max-w-lg text-base text-[#96A0B5]">
+            <p className="mt-2.5 max-w-lg text-base text-[#8E96A8]">
               Три коротких шага для Android и Windows, если система спросит
               подтверждение запуска.
             </p>
@@ -99,17 +99,17 @@ export function InstallGuide({ os }: InstallGuideProps) {
           <div
             role="tablist"
             aria-label="Выбор инструкции по платформе"
-            className="inline-flex shrink-0 gap-1 rounded-full border border-white/[0.08] bg-[#131720] p-1"
+            className="inline-flex shrink-0 gap-1 rounded-full border border-white/[0.08] bg-[#13161F] p-1"
           >
             <button
               role="tab"
               type="button"
               aria-selected={activeTab === "android"}
               onClick={() => handleTabChange("android")}
-              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium transition-colors duration-250 sm:text-sm ${
                 activeTab === "android"
-                  ? "bg-[#F26B5B] text-[#F4F6FB]"
-                  : "text-[#96A0B5] hover:text-[#F4F6FB]"
+                  ? "bg-[#F25C54] text-[#F3F5F9]"
+                  : "text-[#8E96A8] hover:text-[#F3F5F9]"
               }`}
             >
               <AndroidIcon className="h-4 w-4" />
@@ -121,10 +121,10 @@ export function InstallGuide({ os }: InstallGuideProps) {
               type="button"
               aria-selected={activeTab === "windows"}
               onClick={() => handleTabChange("windows")}
-              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium transition-colors duration-250 sm:text-sm ${
                 activeTab === "windows"
-                  ? "bg-[#F26B5B] text-[#F4F6FB]"
-                  : "text-[#96A0B5] hover:text-[#F4F6FB]"
+                  ? "bg-[#F25C54] text-[#F3F5F9]"
+                  : "text-[#8E96A8] hover:text-[#F3F5F9]"
               }`}
             >
               <WindowsIcon className="h-4 w-4" />
@@ -133,7 +133,7 @@ export function InstallGuide({ os }: InstallGuideProps) {
           </div>
         </div>
 
-        <div className="mt-10 divide-y divide-white/[0.07] border-y border-white/[0.07]">
+        <div className="mt-10 divide-y divide-white/[0.08] border-y border-white/[0.08]">
           {steps.map((step, index) => {
             const isOpen = openIndex === index;
             return (
@@ -147,18 +147,18 @@ export function InstallGuide({ os }: InstallGuideProps) {
                   <div className="flex items-center gap-4">
                     <span
                       className={`font-mono-code text-sm font-semibold ${
-                        isOpen ? "text-[#F26B5B]" : "text-[#96A0B5]"
+                        isOpen ? "text-[#F3F5F9]" : "text-[#8E96A8]"
                       }`}
                     >
                       {step.number}
                     </span>
-                    <span className="font-display text-base font-bold text-[#F4F6FB] sm:text-lg">
+                    <span className="font-display text-base font-bold text-[#F3F5F9] sm:text-lg">
                       {step.title}
                     </span>
                   </div>
                   <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-[#96A0B5] transition-transform duration-200 ${
-                      isOpen ? "rotate-180 text-[#F4F6FB]" : ""
+                    className={`h-4 w-4 shrink-0 text-[#8E96A8] transition-transform duration-200 ${
+                      isOpen ? "rotate-180 text-[#F3F5F9]" : ""
                     }`}
                   />
                 </button>
@@ -173,10 +173,10 @@ export function InstallGuide({ os }: InstallGuideProps) {
                       className="overflow-hidden"
                     >
                       <div className="pb-6 pl-9">
-                        <p className="max-w-2xl text-sm leading-relaxed text-[#96A0B5] sm:text-base">
+                        <p className="max-w-2xl text-sm leading-relaxed text-[#8E96A8] sm:text-base">
                           {step.description}
                         </p>
-                        <p className="mt-3 font-mono-code text-xs text-[#2EE6C5]">
+                        <p className="mt-3 text-xs font-medium text-[#F3F5F9]/80">
                           {step.hint}
                         </p>
                       </div>

@@ -24,7 +24,7 @@ export function HomePage() {
   const primaryNavbarLabel = isAndroid ? "Скачать APK" : "Скачать Windows";
 
   return (
-    <div className="min-h-screen w-full overflow-x-clip bg-[#0B0D12] text-[#F4F6FB]">
+    <div className="min-h-screen w-full overflow-x-clip bg-[#0C0E13] text-[#F3F5F9]">
       <ScrollProgressBar />
 
       <Navbar

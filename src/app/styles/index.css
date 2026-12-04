@@ -2,33 +2,30 @@
 @import "tw-animate-css";
 
 @theme {
-  --color-canvas: #0B0D12;
-  --color-surface: #131720;
-  --color-surface-secondary: #1B202C;
-  --color-accent: #F26B5B;
-  --color-accent-hover: #FF7F70;
-  --color-mint: #2EE6C5;
-  --color-periwinkle: #7C8CFF;
-  --color-text-primary: #F4F6FB;
-  --color-text-muted: #96A0B5;
+  --color-canvas: #0C0E13;
+  --color-surface: #13161F;
+  --color-surface-elevated: #1A1E29;
+  --color-accent: #F25C54;
+  --color-accent-hover: #FF6F68;
+  --color-text-primary: #F3F5F9;
+  --color-text-muted: #8E96A8;
 
-  --font-display: "Plus Jakarta Sans", "Space Grotesk", system-ui, sans-serif;
+  --font-display: "Manrope", "Inter", system-ui, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
   color-scheme: dark;
-  --sp-canvas: #0B0D12;
-  --sp-surface: #131720;
-  --sp-surface-2: #1B202C;
+  --sp-canvas: #0C0E13;
+  --sp-surface: #13161F;
+  --sp-surface-elevated: #1A1E29;
   --sp-border: rgba(255, 255, 255, 0.08);
-  --accent-primary: #F26B5B;
-  --accent-primary-hover: #FF7F70;
-  --accent-secondary: #2EE6C5;
-  --accent-indigo: #7C8CFF;
-  --sp-text: #F4F6FB;
-  --sp-muted: #96A0B5;
+  --sp-border-hover: rgba(255, 255, 255, 0.16);
+  --accent-primary: #F25C54;
+  --accent-primary-hover: #FF6F68;
+  --accent-tint: rgba(242, 92, 84, 0.12);
+  --sp-text: #F3F5F9;
+  --sp-muted: #8E96A8;
 }
 
 html {
@@ -42,28 +39,34 @@ html {
 body {
   background-color: var(--sp-canvas);
   color: var(--sp-text);
+  font-family: var(--font-sans);
+  font-weight: 400;
   overflow-x: clip;
   min-height: 100vh;
 }
 
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+}
+
 ::selection {
-  background-color: rgba(242, 107, 91, 0.32);
-  color: #F4F6FB;
+  background-color: rgba(242, 92, 84, 0.25);
+  color: #F3F5F9;
 }
 
 .font-display {
   font-family: var(--font-display);
+  letter-spacing: -0.025em;
 }
 
 .font-mono-code {
-  font-family: var(--font-mono);
-}
-
-.pai-gradient-text {
-  background: linear-gradient(100deg, #F26B5B 0%, #FF8E7C 45%, #2EE6C5 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
 }
 
 @media (prefers-reduced-motion: reduce) {
