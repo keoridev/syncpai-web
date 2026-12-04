@@ -12,14 +12,15 @@ import { PaiMascot, Tilt3DCard } from "@/shared/ui";
 interface ChatMessage {
   id: string;
   user: string;
+  initials: string;
   platform: string;
   text: string;
   timecode: string;
   accent: string;
-  sticker?: string;
+  avatarBg: string;
 }
 
-type StickerKey = keyof typeof BRAND_ASSETS.stickers;
+type StickerKey = "hype" | "love" | "laugh" | "shock" | "cry";
 
 interface FloatingSticker {
   id: number;
@@ -39,48 +40,56 @@ const STICKER_BUTTONS: Array<{ key: StickerKey; label: string }> = [
 const SCRIPTED_MESSAGES: Omit<ChatMessage, "id">[] = [
   {
     user: "Кира",
+    initials: "КР",
     platform: "Windows",
     text: "Готовы к 14:28? Сейчас будет самая сильная сцена серии.",
     timecode: "14:28",
     accent: "#F26B5B",
+    avatarBg: "#F26B5B",
   },
   {
     user: "Мика",
+    initials: "МК",
     platform: "Windows",
     text: "Да! Картинка в Full HD идёт идеально плавно.",
     timecode: "14:30",
     accent: "#2EE6C5",
-    sticker: BRAND_ASSETS.stickers.hype,
+    avatarBg: "#2EE6C5",
   },
   {
     user: "Рен",
+    initials: "РН",
     platform: "Android",
     text: "У меня на телефоне таймкод совпал ровно секунда в секунду.",
     timecode: "14:33",
-    accent: "#F26B5B",
+    accent: "#7C8CFF",
+    avatarBg: "#7C8CFF",
   },
   {
     user: "Аой",
+    initials: "АО",
     platform: "Android",
     text: "Не ставьте на паузу, музыка сейчас просто невероятная!",
     timecode: "14:36",
-    accent: "#2EE6C5",
-    sticker: BRAND_ASSETS.stickers.love,
+    accent: "#F59E0B",
+    avatarBg: "#F59E0B",
   },
   {
     user: "Кира",
+    initials: "КР",
     platform: "Windows",
     text: "Следующая серия уже в очереди — переключимся автоматически.",
     timecode: "14:40",
     accent: "#F26B5B",
+    avatarBg: "#F26B5B",
   },
 ];
 
 const FRIENDS = [
-  { name: "Кира", device: "Windows", color: "#F26B5B" },
-  { name: "Мика", device: "Windows", color: "#2EE6C5" },
-  { name: "Рен", device: "Android", color: "#F26B5B" },
-  { name: "Аой", device: "Android", color: "#2EE6C5" },
+  { name: "Кира", initials: "КР", device: "Windows", color: "#F26B5B" },
+  { name: "Мика", initials: "МК", device: "Windows", color: "#2EE6C5" },
+  { name: "Рен", initials: "РН", device: "Android", color: "#7C8CFF" },
+  { name: "Аой", initials: "АО", device: "Android", color: "#F59E0B" },
 ];
 
 function formatTimecode(totalSeconds: number): string {
@@ -96,8 +105,8 @@ export function WatchTogetherDemo() {
     offset: ["start end", "end start"],
   });
 
-  const mascotParallaxY = useTransform(scrollYProgress, [0, 1], [36, -42]);
-  const mascotRotate = useTransform(scrollYProgress, [0, 1], [-4, 4]);
+  const mascotParallaxY = useTransform(scrollYProgress, [0, 1], [16, -20]);
+  const mascotRotate = useTransform(scrollYProgress, [0, 1], [-3, 3]);
 
   const [isPlaying, setIsPlaying] = useState(true);
   const [seconds, setSeconds] = useState(868); // 14:28
@@ -155,11 +164,12 @@ export function WatchTogetherDemo() {
       {
         id: `user-${Date.now()}`,
         user: "Вы",
+        initials: "ВЫ",
         platform: "Сейчас",
         text: `Синхронно на ${formatTimecode(seconds)} — идеальный момент!`,
         timecode: formatTimecode(seconds),
         accent: "#F26B5B",
-        sticker: BRAND_ASSETS.stickers.laugh,
+        avatarBg: "#E879F9",
       },
     ]);
     spawnStickerBurst("hype");
@@ -174,7 +184,7 @@ export function WatchTogetherDemo() {
       className="relative overflow-x-clip border-b border-white/[0.07] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Open Editorial Header */}
+        {/* Open Editorial Header + Unobstructed Pai-chan Floating Right */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#F4F6FB] sm:text-5xl">
@@ -186,40 +196,57 @@ export function WatchTogetherDemo() {
               смена серии, чат и стикеры Пай-тян работают синхронно на Android и
               Windows.
             </p>
+
+            {/* Live Pulsing Friends Strip with Distinct Colored Avatars */}
+            <div className="mt-6 flex flex-wrap items-center gap-2.5">
+              {FRIENDS.map((friend, i) => (
+                <div
+                  key={friend.name}
+                  className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#131720] py-1 pr-3 pl-1.5"
+                >
+                  <span
+                    className="flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-bold text-[#0B0D12]"
+                    style={{ backgroundColor: friend.color }}
+                  >
+                    {friend.initials}
+                  </span>
+                  <span className="text-xs font-medium text-[#F4F6FB]">
+                    {friend.name}
+                  </span>
+                  <motion.span
+                    animate={{ opacity: [0.4, 1, 0.4] }}
+                    transition={{
+                      duration: 2,
+                      delay: i * 0.35,
+                      repeat: Infinity,
+                    }}
+                    className="h-1.5 w-1.5 rounded-full bg-[#2EE6C5]"
+                  />
+                  <span className="text-[11px] text-[#96A0B5]">
+                    {friend.device}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
 
-          {/* Live Pulsing Friends Strip */}
-          <div className="flex flex-wrap items-center gap-2.5">
-            {FRIENDS.map((friend, i) => (
-              <div
-                key={friend.name}
-                className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#131720] px-3 py-1.5"
-              >
-                <motion.span
-                  animate={{ opacity: [0.45, 1, 0.45], scale: [0.9, 1.2, 0.9] }}
-                  transition={{
-                    duration: 2.2,
-                    delay: i * 0.35,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                  className="h-2 w-2 rounded-full"
-                  style={{ backgroundColor: friend.color }}
-                />
-                <span className="text-xs font-medium text-[#F4F6FB]">
-                  {friend.name}
-                </span>
-                <span className="text-[11px] text-[#96A0B5]">
-                  {friend.device}
-                </span>
-              </div>
-            ))}
-          </div>
+          {/* Pai-chan Placed Cleanly Beside Header — Zero Overlap on Controls */}
+          <motion.div
+            style={{ y: mascotParallaxY, rotate: mascotRotate }}
+            className="hidden w-36 shrink-0 self-end lg:block xl:w-40"
+          >
+            <motion.div
+              animate={{ y: [-5, 5, -5] }}
+              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <PaiMascot variant="watch" className="h-auto w-full" />
+            </motion.div>
+          </motion.div>
         </div>
 
         {/* Full-Width Interactive Synced Room Stage */}
-        <div className="relative mt-12 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* 3D Tilt Player + Floating Pai-chan Watch Mascot */}
+        <div className="relative mt-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
+          {/* 3D Tilt Player — 100% Unobstructed Controls & Timeline */}
           <div className="relative lg:col-span-7">
             <Tilt3DCard
               maxTilt={5}
@@ -255,7 +282,7 @@ export function WatchTogetherDemo() {
                   </h3>
                   <p className="mt-2 max-w-md text-xs leading-relaxed text-[#96A0B5] sm:text-sm">
                     {isPlaying
-                      ? "Таймкод идёт в реальном времени — нажми на стикеры Пай-тян снизу, чтобы запустить реакцию поверх плеера."
+                      ? "Таймкод идёт в реальном времени — нажми на любой стикер Пай-тян снизу, чтобы отправить реакцию в комнату."
                       : "Комната на паузе — воспроизведение остановилось у всех четырёх участников одновременно."}
                   </p>
                 </div>
@@ -322,14 +349,15 @@ export function WatchTogetherDemo() {
                 </div>
               </div>
 
-              {/* Controls + Clickable Real Pai-chan Stickers */}
+              {/* Controls + 5 Distinct Sticker Reaction Buttons */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] bg-[#131720] px-5 py-3.5">
                 <div className="flex items-center gap-2.5">
                   <motion.button
                     type="button"
-                    whileTap={{ scale: 0.95 }}
+                    whileTap={{ scale: 0.98 }}
+                    transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                     onClick={() => setIsPlaying((prev) => !prev)}
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#F26B5B] px-4 py-2 text-xs font-semibold text-[#F4F6FB] transition-colors hover:bg-[#FF7F70]"
+                    className="inline-flex items-center gap-2 rounded-xl border border-[#FF8E80]/25 bg-[#F26B5B] px-4 py-2 text-xs font-semibold text-[#F4F6FB] transition-colors duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#FF9F92]/50 hover:bg-[#FF7F70]"
                   >
                     {isPlaying ? (
                       <>
@@ -357,18 +385,18 @@ export function WatchTogetherDemo() {
                   </button>
                 </div>
 
-                {/* Real Sticker Burst Triggers */}
+                {/* 5 Distinct Sticker Files Mapped 1-to-1 */}
                 <div className="flex items-center gap-1.5">
                   {STICKER_BUTTONS.map((btn) => (
                     <motion.button
                       key={btn.key}
                       type="button"
-                      whileHover={{ scale: 1.14, y: -2 }}
-                      whileTap={{ scale: 0.88 }}
+                      whileTap={{ scale: 0.98 }}
+                      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                       onClick={() => spawnStickerBurst(btn.key)}
                       title={btn.label}
                       aria-label={`Отправить стикер: ${btn.label}`}
-                      className="h-9 w-9 overflow-hidden rounded-xl border border-white/[0.12] bg-[#0B0D12] p-0.5 transition-colors hover:border-[#2EE6C5]/70"
+                      className="h-9 w-9 overflow-hidden rounded-xl border border-white/[0.12] bg-[#0B0D12] p-0.5 transition-colors duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#2EE6C5]/75 hover:bg-[#1B202C]"
                     >
                       <img
                         src={BRAND_ASSETS.stickers[btn.key]}
@@ -381,22 +409,9 @@ export function WatchTogetherDemo() {
                 </div>
               </div>
             </Tilt3DCard>
-
-            {/* Real Pai-chan Watch Party Mascot with Scroll Parallax */}
-            <motion.div
-              style={{ y: mascotParallaxY, rotate: mascotRotate }}
-              className="pointer-events-none absolute -bottom-14 -left-10 z-30 hidden w-44 overflow-visible xl:block"
-            >
-              <motion.div
-                animate={{ y: [-6, 6, -6] }}
-                transition={{ duration: 4.4, repeat: Infinity, ease: "easeInOut" }}
-              >
-                <PaiMascot variant="watch" className="h-auto w-full" />
-              </motion.div>
-            </motion.div>
           </div>
 
-          {/* Open Live Chat Column with Spring Bounce Messages */}
+          {/* Open Live Chat Column with Distinct Colored Initials Avatars */}
           <div className="flex flex-col justify-between lg:col-span-5 lg:border-l lg:border-white/[0.07] lg:pl-8">
             <div>
               <div className="flex items-center justify-between border-b border-white/[0.07] pb-3.5">
@@ -422,19 +437,28 @@ export function WatchTogetherDemo() {
                         stiffness: 320,
                         damping: 24,
                       }}
-                      className="flex items-start justify-between gap-3 border-b border-white/[0.06] pb-3.5 last:border-b-0"
+                      className="flex items-start gap-3 border-b border-white/[0.06] pb-3.5 last:border-b-0"
                     >
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2">
-                          <span
-                            className="text-sm font-semibold"
-                            style={{ color: msg.accent }}
-                          >
-                            {msg.user}
-                          </span>
-                          <span className="text-xs text-[#96A0B5]">
-                            · {msg.platform}
-                          </span>
+                      <span
+                        className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-[#0B0D12]"
+                        style={{ backgroundColor: msg.avatarBg }}
+                      >
+                        {msg.initials}
+                      </span>
+
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <span
+                              className="text-sm font-semibold"
+                              style={{ color: msg.accent }}
+                            >
+                              {msg.user}
+                            </span>
+                            <span className="text-xs text-[#96A0B5]">
+                              · {msg.platform}
+                            </span>
+                          </div>
                           <span className="font-mono-code text-[11px] text-[#96A0B5]">
                             {msg.timecode}
                           </span>
@@ -443,15 +467,6 @@ export function WatchTogetherDemo() {
                           {msg.text}
                         </p>
                       </div>
-
-                      {msg.sticker && (
-                        <img
-                          src={msg.sticker}
-                          alt=""
-                          className="h-11 w-11 shrink-0 rounded-xl border border-white/[0.1] object-cover"
-                          draggable={false}
-                        />
-                      )}
                     </motion.div>
                   ))}
                 </AnimatePresence>
@@ -460,13 +475,13 @@ export function WatchTogetherDemo() {
 
             <motion.button
               type="button"
-              whileHover={{ scale: 1.015 }}
-              whileTap={{ scale: 0.97 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
               onClick={handleSendUserMessage}
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/[0.1] bg-[#131720] px-4 py-3 text-sm font-semibold text-[#F4F6FB] transition-colors hover:border-[#F26B5B]/60 hover:bg-[#1B202C]"
+              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/[0.1] bg-[#131720] px-4 py-3 text-sm font-semibold text-[#F4F6FB] transition-colors duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#F26B5B]/60 hover:bg-[#1B202C]"
             >
               <Send className="h-4 w-4 text-[#F26B5B]" />
-              <span>Отправить сообщение и стикер</span>
+              <span>Отправить сообщение и реакцию</span>
             </motion.button>
           </div>
         </div>

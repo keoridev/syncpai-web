@@ -58,9 +58,9 @@ export function Navbar({
         <div className="flex items-center gap-2.5">
           <motion.a
             href={primaryDownloadUrl}
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.96 }}
-            className="hidden items-center gap-2 rounded-xl bg-[#F26B5B] px-4 py-2 text-sm font-semibold text-[#F4F6FB] transition-colors hover:bg-[#FF7F70] sm:inline-flex"
+            whileTap={{ scale: 0.98 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="hidden items-center gap-2 rounded-xl border border-[#FF8E80]/25 bg-[#F26B5B] px-4 py-2 text-sm font-semibold text-[#F4F6FB] transition-colors duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#FF9F92]/50 hover:bg-[#FF7F70] sm:inline-flex"
           >
             <Download className="h-4 w-4" />
             <span>{primaryLabel}</span>

@@ -1,11 +1,5 @@
 import { useRef, useState } from "react";
-import {
-  motion,
-  useMotionValue,
-  useScroll,
-  useSpring,
-  useTransform,
-} from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, Download, Play, Volume2 } from "lucide-react";
 import type { ReleasesMap } from "@/shared/api";
 import { BRAND_ASSETS } from "@/shared/assets";
@@ -35,92 +29,21 @@ const ROOM_FRIENDS = [
   { name: "Рен", initials: "РН", color: "#2EE6C5" },
 ];
 
-const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
-
-function MagneticDownloadButton({
-  href,
-  isAndroid,
-  label,
-}: {
-  href: string;
-  isAndroid: boolean;
-  label: string;
-}) {
-  const btnRef = useRef<HTMLAnchorElement | null>(null);
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const sx = useSpring(mx, { stiffness: 280, damping: 18, mass: 0.4 });
-  const sy = useSpring(my, { stiffness: 280, damping: 18, mass: 0.4 });
-  const [hovered, setHovered] = useState(false);
-
-  const handleMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const rect = btnRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    mx.set((e.clientX - (rect.left + rect.width / 2)) * 0.18);
-    my.set((e.clientY - (rect.top + rect.height / 2)) * 0.24);
-  };
-
-  const handleLeave = () => {
-    mx.set(0);
-    my.set(0);
-    setHovered(false);
-  };
-
-  return (
-    <motion.a
-      ref={btnRef}
-      href={href}
-      style={{ x: sx, y: sy }}
-      onMouseMove={handleMove}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={handleLeave}
-      whileTap={{ scale: 0.96 }}
-      className="group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-xl bg-[#F26B5B] px-6 py-4 text-sm font-semibold text-[#F4F6FB] transition-colors hover:bg-[#FF7F70] sm:text-base"
-    >
-      <motion.span
-        aria-hidden="true"
-        initial={{ x: "-130%" }}
-        animate={{ x: hovered ? "150%" : "-130%" }}
-        transition={{ duration: 0.72, ease: EASE_OUT_EXPO }}
-        className="pointer-events-none absolute inset-y-0 left-0 w-1/2 -skew-x-20 bg-gradient-to-r from-transparent via-white/30 to-transparent"
-      />
-      {isAndroid ? (
-        <AndroidIcon className="relative z-10 h-5 w-5 shrink-0" />
-      ) : (
-        <WindowsIcon className="relative z-10 h-5 w-5 shrink-0" />
-      )}
-      <span className="relative z-10">{label}</span>
-      <Download className="relative z-10 h-4 w-4 shrink-0 opacity-90" />
-    </motion.a>
-  );
-}
+const SMOOTH_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
-  const stageRef = useRef<HTMLDivElement | null>(null);
   const [selectedEpisode, setSelectedEpisode] = useState<number>(8);
 
-  // Scroll-driven depth parallax
+  // Serene scroll-driven depth parallax
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
   });
-  const bgY = useTransform(scrollYProgress, [0, 1], [0, 90]);
-  const playerParallaxY = useTransform(scrollYProgress, [0, 1], [0, -32]);
-  const mascotParallaxY = useTransform(scrollYProgress, [0, 1], [0, -68]);
-  const mascotScrollRotate = useTransform(scrollYProgress, [0, 1], [0, -4]);
-  const stickerParallaxY = useTransform(scrollYProgress, [0, 1], [0, -96]);
-
-  // 3D pointer parallax for Pai-chan
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const smoothX = useSpring(mouseX, { stiffness: 140, damping: 18, mass: 0.5 });
-  const smoothY = useSpring(mouseY, { stiffness: 140, damping: 18, mass: 0.5 });
-
-  const mascotRotateY = useTransform(smoothX, [-0.5, 0.5], [-12, 12]);
-  const mascotRotateX = useTransform(smoothY, [-0.5, 0.5], [10, -10]);
-  const mascotMouseX = useTransform(smoothX, [-0.5, 0.5], [-14, 14]);
-  const mascotMouseY = useTransform(smoothY, [-0.5, 0.5], [-10, 10]);
+  const bgY = useTransform(scrollYProgress, [0, 1], [0, 72]);
+  const playerParallaxY = useTransform(scrollYProgress, [0, 1], [0, -24]);
+  const mascotParallaxY = useTransform(scrollYProgress, [0, 1], [0, -48]);
+  const stickerParallaxY = useTransform(scrollYProgress, [0, 1], [0, -64]);
 
   const isAndroid = os === "android";
   const primaryRelease = isAndroid ? releases.android : releases.windows;
@@ -135,18 +58,6 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
 
   const activeEpisodeData =
     EPISODES.find((ep) => ep.num === selectedEpisode) ?? EPISODES[2];
-
-  const handleStageMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
-    const rect = stageRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    mouseX.set((event.clientX - rect.left) / rect.width - 0.5);
-    mouseY.set((event.clientY - rect.top) / rect.height - 0.5);
-  };
-
-  const handleStageMouseLeave = () => {
-    mouseX.set(0);
-    mouseY.set(0);
-  };
 
   return (
     <section
@@ -177,12 +88,12 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
 
       {/* Open Asymmetric Foreground Stage */}
       <div className="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
-        {/* Left Column: Kinetic Masked Headline + Magnetic CTA */}
+        {/* Left Column: Masked Headline + Rock-Solid Weighted CTA */}
         <div className="lg:col-span-6">
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
+            transition={{ duration: 0.45, ease: SMOOTH_EASE }}
             className="mb-4 flex items-center gap-3 text-sm font-medium text-[#96A0B5]"
           >
             <span className="h-2 w-2 rounded-full bg-[#2EE6C5]" />
@@ -212,9 +123,9 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
                     clipPath: "inset(0 0 0% 0)",
                   }}
                   transition={{
-                    duration: 0.72,
-                    delay: 0.08 + idx * 0.11,
-                    ease: EASE_OUT_EXPO,
+                    duration: 0.7,
+                    delay: 0.08 + idx * 0.1,
+                    ease: SMOOTH_EASE,
                   }}
                 >
                   {line}
@@ -226,29 +137,38 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.36, ease: EASE_OUT_EXPO }}
+            transition={{ duration: 0.55, delay: 0.34, ease: SMOOTH_EASE }}
             className="mt-5 max-w-lg text-base leading-relaxed text-[#96A0B5] sm:text-lg"
           >
             Любимые тайтлы в Full HD, удобная читалка манги и синхронные комнаты
             с общим чатом и стикерами Пай-тян — бесплатно и без рекламы.
           </motion.p>
 
-          {/* Magnetic Primary CTA + Clean Secondary Link */}
+          {/* Rock-Solid Primary CTA + Clean Secondary Link */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.46, ease: EASE_OUT_EXPO }}
+            transition={{ duration: 0.52, delay: 0.44, ease: SMOOTH_EASE }}
             className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-center"
           >
-            <MagneticDownloadButton
+            <motion.a
               href={primaryRelease.downloadUrl}
-              isAndroid={isAndroid}
-              label={primaryCtaText}
-            />
+              whileTap={{ scale: 0.98 }}
+              transition={{ duration: 0.25, ease: SMOOTH_EASE }}
+              className="inline-flex items-center justify-center gap-2.5 rounded-xl border border-[#FF8E80]/30 bg-[#F26B5B] px-6 py-4 text-sm font-semibold text-[#F4F6FB] transition-colors duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#FF9F92]/50 hover:bg-[#FF7F70] sm:text-base"
+            >
+              {isAndroid ? (
+                <AndroidIcon className="h-5 w-5 shrink-0" />
+              ) : (
+                <WindowsIcon className="h-5 w-5 shrink-0" />
+              )}
+              <span>{primaryCtaText}</span>
+              <Download className="h-4 w-4 shrink-0 opacity-90" />
+            </motion.a>
 
             <a
               href={secondaryRelease.downloadUrl}
-              className="group inline-flex items-center gap-2 px-2 py-2 text-sm font-medium text-[#96A0B5] transition-colors hover:text-[#F4F6FB]"
+              className="inline-flex items-center gap-2 rounded-xl border border-transparent px-3 py-2 text-sm font-medium text-[#96A0B5] transition-colors duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white/[0.1] hover:bg-white/[0.03] hover:text-[#F4F6FB]"
             >
               {isAndroid ? (
                 <WindowsIcon className="h-4 w-4 text-[#2EE6C5]" />
@@ -256,15 +176,15 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
                 <AndroidIcon className="h-4 w-4 text-[#2EE6C5]" />
               )}
               <span>{secondaryCtaText}</span>
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="h-4 w-4" />
             </a>
           </motion.div>
 
-          {/* Animated Live Metrics Strip */}
+          {/* Live Metrics Strip */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.58 }}
+            transition={{ duration: 0.5, delay: 0.54, ease: SMOOTH_EASE }}
             className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-white/[0.07] pt-5"
           >
             <div>
@@ -288,25 +208,19 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
           </motion.div>
         </div>
 
-        {/* Right Column: 3D Tilt Player + Prominent Unclipped Pai-chan + Floating Sticker */}
+        {/* Right Column: Serene Glass Player + Unclipped Pai-chan */}
         <motion.div
-          initial={{ opacity: 0, y: 26 }}
+          initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.72, delay: 0.2, ease: EASE_OUT_EXPO }}
+          transition={{ duration: 0.65, delay: 0.18, ease: SMOOTH_EASE }}
           className="lg:col-span-6"
         >
-          <div
-            ref={stageRef}
-            onMouseMove={handleStageMouseMove}
-            onMouseLeave={handleStageMouseLeave}
-            className="relative mx-auto max-w-[560px] overflow-visible pb-10 sm:pr-10"
-            style={{ perspective: 1100 }}
-          >
-            {/* Floating Reaction Sticker (top-left parallax layer) */}
+          <div className="relative mx-auto max-w-[560px] overflow-visible pb-10 sm:pr-10">
+            {/* Serene Floating Sticker */}
             <motion.div
               style={{ y: stickerParallaxY }}
-              animate={{ rotate: [-6, 4, -6], y: [0, -6, 0] }}
-              transition={{ duration: 5.2, repeat: Infinity, ease: "easeInOut" }}
+              animate={{ y: [-5, 5, -5] }}
+              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
               className="pointer-events-none absolute -top-6 -left-5 z-30 hidden h-16 w-16 overflow-hidden rounded-2xl border border-white/[0.14] bg-[#131720] p-1 sm:block"
             >
               <img
@@ -317,20 +231,12 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
               />
             </motion.div>
 
-            {/* Interactive 3D Pointer-Tilt Player Card */}
+            {/* Rock-Solid Dark-Glass Player Window */}
             <motion.div style={{ y: playerParallaxY }}>
-              <Tilt3DCard
-                maxTilt={6}
-                sheenColor="rgba(46, 230, 197, 0.14)"
-                className="rounded-2xl border border-white/[0.1] bg-[#131720]/88 p-4 backdrop-blur-xl sm:p-5"
-              >
-                {/* Room Status + Two Friends */}
+              <Tilt3DCard className="rounded-2xl border border-white/[0.1] bg-[#131720]/88 p-4 backdrop-blur-xl hover:border-white/[0.16] sm:p-5">
                 <div className="flex items-center justify-between gap-3 pb-3.5">
                   <div className="flex items-center gap-2">
-                    <span className="relative flex h-2.5 w-2.5">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#2EE6C5] opacity-60" />
-                      <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#2EE6C5]" />
-                    </span>
+                    <span className="h-2 w-2 rounded-full bg-[#2EE6C5]" />
                     <span className="text-xs font-medium text-[#F4F6FB]">
                       Смотрят вместе · 14:28
                     </span>
@@ -352,7 +258,7 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
                   </div>
                 </div>
 
-                {/* Active Player Viewport with Real Banner Frame */}
+                {/* Active Player Viewport */}
                 <div className="relative flex aspect-[16/9] w-full flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] p-4">
                   <img
                     src={BRAND_ASSETS.bannerHacker}
@@ -413,25 +319,26 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
                   </div>
                 </div>
 
-                {/* Clean Episode Strip */}
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.07] pt-3.5">
+                {/* Clean Episode Strip (unobstructed) */}
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.07] pt-3.5 sm:pr-32">
                   <span className="text-xs text-[#96A0B5]">Эпизоды</span>
                   <div className="flex flex-wrap gap-1.5">
                     {EPISODES.map((ep) => {
                       const active = ep.num === selectedEpisode;
                       return (
-                        <button
+                        <motion.button
                           key={ep.num}
                           type="button"
+                          whileTap={{ scale: 0.98 }}
                           onClick={() => setSelectedEpisode(ep.num)}
-                          className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-colors ${
+                          className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                             active
-                              ? "bg-[#F26B5B] text-[#F4F6FB]"
-                              : "text-[#96A0B5] hover:bg-white/[0.06] hover:text-[#F4F6FB]"
+                              ? "border-[#F26B5B] bg-[#F26B5B] text-[#F4F6FB]"
+                              : "border-transparent text-[#96A0B5] hover:border-white/[0.1] hover:bg-white/[0.05] hover:text-[#F4F6FB]"
                           }`}
                         >
                           Серия {ep.num}
-                        </button>
+                        </motion.button>
                       );
                     })}
                   </div>
@@ -439,42 +346,28 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
               </Tilt3DCard>
             </motion.div>
 
-            {/* Large, Prominent Pai-chan Overlapping Bottom-Right with 3D Tilt & Aura */}
+            {/* Serene Ambient Floating Pai-chan (6s easeInOut, zero wobble) */}
             <motion.div
-              style={{
-                y: mascotParallaxY,
-                rotate: mascotScrollRotate,
-              }}
-              className="pointer-events-none absolute -right-4 -bottom-10 z-30 w-44 overflow-visible sm:-right-8 sm:-bottom-12 sm:w-56 lg:-right-12 lg:-bottom-14 lg:w-64"
+              style={{ y: mascotParallaxY }}
+              className="pointer-events-none absolute -right-2 -bottom-14 z-30 hidden w-44 overflow-visible sm:block sm:-right-8 sm:-bottom-14 sm:w-48 lg:-right-12 lg:-bottom-16 lg:w-56"
             >
-              {/* Subtle Hair/Outfit Matching Aura */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-4 -z-10 rounded-full blur-2xl"
                 style={{
                   background:
-                    "radial-gradient(circle, rgba(46,230,197,0.28) 0%, rgba(242,107,91,0.22) 55%, transparent 75%)",
+                    "radial-gradient(circle, rgba(46,230,197,0.26) 0%, rgba(242,107,91,0.2) 55%, transparent 75%)",
                 }}
               />
               <motion.div
-                style={{
-                  rotateX: mascotRotateX,
-                  rotateY: mascotRotateY,
-                  x: mascotMouseX,
-                  y: mascotMouseY,
-                  transformStyle: "preserve-3d",
+                animate={{ y: [-6, 6, -6] }}
+                transition={{
+                  duration: 6,
+                  repeat: Infinity,
+                  ease: "easeInOut",
                 }}
               >
-                <motion.div
-                  animate={{ y: [-8, 8, -8] }}
-                  transition={{
-                    duration: 4.2,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                >
-                  <PaiMascot variant="hero" className="h-auto w-full" />
-                </motion.div>
+                <PaiMascot variant="hero" className="h-auto w-full" />
               </motion.div>
             </motion.div>
           </div>

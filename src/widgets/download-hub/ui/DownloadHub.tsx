@@ -196,12 +196,12 @@ export function DownloadHub({ os, releases }: DownloadHubProps) {
                   <div className="mt-8">
                     <motion.a
                       href={panel.release.downloadUrl}
-                      whileHover={{ scale: 1.018 }}
-                      whileTap={{ scale: 0.96 }}
-                      className={`inline-flex w-full items-center justify-center gap-2.5 rounded-xl px-6 py-4 text-sm font-semibold transition-colors sm:text-base ${
+                      whileTap={{ scale: 0.98 }}
+                      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                      className={`inline-flex w-full items-center justify-center gap-2.5 rounded-xl px-6 py-4 text-sm font-semibold transition-colors duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] sm:text-base ${
                         panel.recommended
-                          ? "bg-[#F26B5B] text-[#F4F6FB] hover:bg-[#FF7F70]"
-                          : "border border-white/[0.12] bg-[#1B202C] text-[#F4F6FB] hover:border-[#2EE6C5]/45"
+                          ? "border border-[#FF8E80]/25 bg-[#F26B5B] text-[#F4F6FB] hover:border-[#FF9F92]/50 hover:bg-[#FF7F70]"
+                          : "border border-white/[0.12] bg-[#1B202C] text-[#F4F6FB] hover:border-[#2EE6C5]/50 hover:bg-[#222837]"
                       }`}
                     >
                       <Download className="h-4 w-4" />

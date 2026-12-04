@@ -303,15 +303,14 @@ export function FeaturesBento() {
                   {cards.map((card, idx) => (
                     <motion.div
                       key={card.title}
-                      initial={{ opacity: 0, x: idx % 2 === 0 ? -18 : 18 }}
-                      animate={{ opacity: 1, x: 0, rotate: card.tilt }}
-                      whileHover={{ rotate: 0, scale: 1.025 }}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
                       transition={{
-                        duration: 0.45,
-                        delay: idx * 0.06,
+                        duration: 0.3,
+                        delay: idx * 0.05,
                         ease: EASE_OUT_EXPO,
                       }}
-                      className="flex items-center justify-between gap-4 rounded-2xl border border-white/[0.09] bg-[#131720] px-4 py-3.5"
+                      className="flex items-center justify-between gap-4 rounded-2xl border border-white/[0.09] bg-[#131720] px-4 py-3.5 transition-colors duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white/[0.18] hover:bg-[#171C27]"
                     >
                       <div className="flex min-w-0 items-center gap-3.5">
                         <img
@@ -385,12 +384,10 @@ export function FeaturesBento() {
             {/* Real Achievement Badges Showcase Row */}
             <div className="flex flex-wrap items-center gap-2.5">
               {BRAND_ASSETS.badges.map((badge) => (
-                <motion.div
+                <div
                   key={badge.id}
-                  whileHover={{ y: -5, scale: 1.1 }}
-                  transition={{ type: "spring", stiffness: 360, damping: 18 }}
                   title={badge.title}
-                  className="group relative h-12 w-12 overflow-hidden rounded-full border border-white/[0.1] bg-[#131720]"
+                  className="group relative h-12 w-12 overflow-hidden rounded-full border border-white/[0.1] bg-[#131720] transition-colors duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#2EE6C5]/55"
                 >
                   <img
                     src={badge.src}
@@ -398,7 +395,7 @@ export function FeaturesBento() {
                     className="h-full w-full object-cover"
                     draggable={false}
                   />
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
