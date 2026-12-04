@@ -1,10 +1,21 @@
 import { useRef, useState } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { ArrowUpRight, Download, Play, Volume2 } from "lucide-react";
 import type { ReleasesMap } from "@/shared/api";
 import { BRAND_ASSETS } from "@/shared/assets";
 import type { VisitorOS } from "@/shared/lib";
-import { AndroidIcon, PaiMascot, Tilt3DCard, WindowsIcon } from "@/shared/ui";
+import {
+  AndroidIcon,
+  PaiMascot,
+  PrimaryCtaButton,
+  SpotlightCard,
+  WindowsIcon,
+} from "@/shared/ui";
 
 interface HeroMascotStageProps {
   os: VisitorOS;
@@ -27,15 +38,28 @@ const SMOOTH_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const prefersReducedMotion = useReducedMotion();
   const [selectedEpisode, setSelectedEpisode] = useState<number>(8);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
   });
-  const playerParallaxY = useTransform(scrollYProgress, [0, 1], [0, -24]);
-  const mascotParallaxY = useTransform(scrollYProgress, [0, 1], [0, -48]);
-  const stickerParallaxY = useTransform(scrollYProgress, [0, 1], [0, -64]);
+  const playerParallaxY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [0, prefersReducedMotion ? 0 : -24]
+  );
+  const mascotParallaxY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [0, prefersReducedMotion ? 0 : -46]
+  );
+  const stickerParallaxY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [0, prefersReducedMotion ? 0 : -60]
+  );
 
   const isAndroid = os === "android";
   const primaryRelease = isAndroid ? releases.android : releases.windows;
@@ -57,7 +81,7 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
       id="top"
       className="relative flex min-h-[88vh] items-center overflow-x-clip py-14 sm:py-16 lg:py-20"
     >
-      {/* Subtle Monochrome + Warm Coral Radial Spotlight (zero cyan/blue) */}
+      {/* Subtle Monochrome + Warm Coral Radial Spotlight */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -68,12 +92,12 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
       />
 
       <div className="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
-        {/* Left Column: Clean Manrope Headline + Single Highlight Word */}
+        {/* Left Column */}
         <div className="lg:col-span-6">
           <motion.p
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: SMOOTH_EASE }}
+            transition={{ duration: 0.4, delay: 0, ease: SMOOTH_EASE }}
             className="mb-4 flex items-center gap-2.5 text-sm font-medium text-[#8E96A8]"
           >
             <span>SyncPai для Android и Windows</span>
@@ -84,61 +108,66 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
           </motion.p>
 
           <h1 className="font-display max-w-[15ch] text-[clamp(2.35rem,4.4vw,3.75rem)] font-bold leading-[1.12] tracking-[-0.025em] text-[#F3F5F9]">
+            {["Смотри аниме", "и читай мангу"].map((line, idx) => (
+              <span key={line} className="block overflow-hidden pb-0.5">
+                <motion.span
+                  className="block"
+                  initial={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { y: 24, opacity: 0, filter: "blur(4px)" }
+                  }
+                  animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
+                  transition={{
+                    duration: 0.54,
+                    delay: 0.06 + idx * 0.07,
+                    ease: SMOOTH_EASE,
+                  }}
+                >
+                  {line}
+                </motion.span>
+              </span>
+            ))}
             <span className="block overflow-hidden pb-0.5">
               <motion.span
                 className="block"
-                initial={{ y: "100%", opacity: 0 }}
-                animate={{ y: "0%", opacity: 1 }}
-                transition={{ duration: 0.65, delay: 0.06, ease: SMOOTH_EASE }}
+                initial={
+                  prefersReducedMotion
+                    ? { opacity: 0 }
+                    : { y: 24, opacity: 0, filter: "blur(4px)" }
+                }
+                animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
+                transition={{
+                  duration: 0.54,
+                  delay: 0.2,
+                  ease: SMOOTH_EASE,
+                }}
               >
-                Смотри аниме
-              </motion.span>
-            </span>
-            <span className="block overflow-hidden pb-0.5">
-              <motion.span
-                className="block"
-                initial={{ y: "100%", opacity: 0 }}
-                animate={{ y: "0%", opacity: 1 }}
-                transition={{ duration: 0.65, delay: 0.14, ease: SMOOTH_EASE }}
-              >
-                и читай мангу
-              </motion.span>
-            </span>
-            <span className="block overflow-hidden pb-0.5">
-              <motion.span
-                className="block"
-                initial={{ y: "100%", opacity: 0 }}
-                animate={{ y: "0%", opacity: 1 }}
-                transition={{ duration: 0.65, delay: 0.22, ease: SMOOTH_EASE }}
-              >
-                вместе{" "}
-                <span className="text-[#F25C54]">с друзьями</span>
+                вместе <span className="text-[#F25C54]">с друзьями</span>
               </motion.span>
             </span>
           </h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.52, delay: 0.32, ease: SMOOTH_EASE }}
+            transition={{ duration: 0.48, delay: 0.24, ease: SMOOTH_EASE }}
             className="mt-5 max-w-lg text-base leading-relaxed text-[#8E96A8] sm:text-lg"
           >
             Любимые тайтлы в Full HD, удобная читалка манги и синхронные комнаты
             с общим чатом и стикерами Пай-тян — бесплатно и без рекламы.
           </motion.p>
 
-          {/* Primary Coral Download CTA + Monochrome Secondary Link */}
+          {/* Primary Coral CTA + Secondary Link with Arrow Nudge */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.42, ease: SMOOTH_EASE }}
+            transition={{ duration: 0.48, delay: 0.3, ease: SMOOTH_EASE }}
             className="mt-8 flex flex-col items-start gap-3.5 sm:flex-row sm:flex-wrap sm:items-center"
           >
-            <motion.a
+            <PrimaryCtaButton
               href={primaryRelease.downloadUrl}
-              whileTap={{ scale: 0.98 }}
-              transition={{ duration: 0.25, ease: SMOOTH_EASE }}
-              className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#F25C54] px-6 py-3.5 text-sm font-medium text-[#F3F5F9] transition-colors duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#FF6F68] sm:text-base"
+              className="px-6 py-3.5 text-sm sm:text-base"
             >
               {isAndroid ? (
                 <AndroidIcon className="h-5 w-5 shrink-0" />
@@ -147,11 +176,11 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
               )}
               <span>{primaryCtaText}</span>
               <Download className="h-4 w-4 shrink-0 opacity-90" />
-            </motion.a>
+            </PrimaryCtaButton>
 
             <a
               href={secondaryRelease.downloadUrl}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#13161F] px-4 py-3.5 text-sm font-medium text-[#8E96A8] transition-colors duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white/[0.16] hover:bg-[#1A1E29] hover:text-[#F3F5F9]"
+              className="group inline-flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#13161F] px-4 py-3.5 text-sm font-medium text-[#8E96A8] transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white/[0.16] hover:bg-[#1A1E29] hover:text-[#F3F5F9]"
             >
               {isAndroid ? (
                 <WindowsIcon className="h-4 w-4 text-[#F3F5F9]" />
@@ -159,15 +188,15 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
                 <AndroidIcon className="h-4 w-4 text-[#F3F5F9]" />
               )}
               <span>{secondaryCtaText}</span>
-              <ArrowUpRight className="h-4 w-4" />
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[3px]" />
             </a>
           </motion.div>
 
-          {/* Neutral Monochrome Metrics Strip */}
+          {/* Neutral Metrics Strip */}
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.52, ease: SMOOTH_EASE }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.45, delay: 0.38, ease: SMOOTH_EASE }}
             className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/[0.08] pt-5"
           >
             <div>
@@ -191,18 +220,21 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
           </motion.div>
         </div>
 
-        {/* Right Column: Monochrome Matte Player + Serene Pai-chan */}
+        {/* Right Column: SpotlightCard Player + Gliding Pai-chan */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.62, delay: 0.16, ease: SMOOTH_EASE }}
+          initial={
+            prefersReducedMotion
+              ? { opacity: 0 }
+              : { opacity: 0, y: 20, scale: 0.97 }
+          }
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.56, delay: 0.18, ease: SMOOTH_EASE }}
           className="lg:col-span-6"
         >
           <div className="relative mx-auto max-w-[560px] overflow-visible pb-10 sm:pr-10">
-            {/* Serene Floating Sticker */}
             <motion.div
               style={{ y: stickerParallaxY }}
-              animate={{ y: [-5, 5, -5] }}
+              animate={prefersReducedMotion ? undefined : { y: [-5, 5, -5] }}
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
               className="pointer-events-none absolute -top-6 -left-5 z-30 hidden h-16 w-16 overflow-hidden rounded-2xl border border-white/[0.12] bg-[#13161F] p-1 sm:block"
             >
@@ -214,9 +246,8 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
               />
             </motion.div>
 
-            {/* Dark-Matte Player Window */}
             <motion.div style={{ y: playerParallaxY }}>
-              <Tilt3DCard className="rounded-2xl border border-white/[0.08] bg-[#13161F] p-4 hover:border-white/[0.16] sm:p-5">
+              <SpotlightCard className="rounded-2xl border border-white/[0.08] bg-[#13161F] p-4 hover:border-white/[0.16] sm:p-5">
                 <div className="flex items-center justify-between gap-3 pb-3.5">
                   <div className="flex items-center gap-2">
                     <span className="h-2 w-2 rounded-full bg-[#F3F5F9]" />
@@ -240,7 +271,6 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
                   </div>
                 </div>
 
-                {/* Clean Dark Matte Player Frame */}
                 <div
                   className="relative flex aspect-[16/9] w-full flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] p-4"
                   style={{
@@ -290,7 +320,7 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
                   </div>
                 </div>
 
-                {/* Clean Episode Strip (unobstructed) */}
+                {/* Smooth 200ms Episode Pills */}
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] pt-3.5 sm:pr-32">
                   <span className="text-xs text-[#8E96A8]">Эпизоды</span>
                   <div className="flex flex-wrap gap-1.5">
@@ -302,24 +332,42 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
                           type="button"
                           whileTap={{ scale: 0.98 }}
                           onClick={() => setSelectedEpisode(ep.num)}
-                          className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          className={`relative rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors duration-200 ${
                             active
-                              ? "border-[#F25C54] bg-[#F25C54] text-[#F3F5F9]"
-                              : "border-transparent text-[#8E96A8] hover:border-white/[0.12] hover:bg-[#1A1E29] hover:text-[#F3F5F9]"
+                              ? "border-[#F25C54] text-[#F3F5F9]"
+                              : "border-transparent text-[#8E96A8] hover:border-white/[0.14] hover:bg-[#1A1E29] hover:text-[#F3F5F9]"
                           }`}
                         >
-                          Серия {ep.num}
+                          {active && (
+                            <motion.span
+                              layoutId="heroEpisodePill"
+                              transition={{
+                                type: "spring",
+                                stiffness: 420,
+                                damping: 34,
+                              }}
+                              className="absolute inset-0 -z-10 rounded-lg bg-[#F25C54]"
+                            />
+                          )}
+                          <span className="relative z-10">Серия {ep.num}</span>
                         </motion.button>
                       );
                     })}
                   </div>
                 </div>
-              </Tilt3DCard>
+              </SpotlightCard>
             </motion.div>
 
-            {/* Serene Floating Pai-chan (6s easeInOut, subtle warm tint) */}
+            {/* Pai-chan glides in at delay 0.26 before serene 6s idle float */}
             <motion.div
               style={{ y: mascotParallaxY }}
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, x: 18 }
+              }
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.54, delay: 0.26, ease: SMOOTH_EASE }}
               className="pointer-events-none absolute -right-2 -bottom-14 z-30 hidden w-44 overflow-visible sm:block sm:-right-8 sm:-bottom-14 sm:w-48 lg:-right-12 lg:-bottom-16 lg:w-56"
             >
               <div
@@ -331,7 +379,7 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
                 }}
               />
               <motion.div
-                animate={{ y: [-6, 6, -6] }}
+                animate={prefersReducedMotion ? undefined : { y: [-6, 6, -6] }}
                 transition={{
                   duration: 6,
                   repeat: Infinity,

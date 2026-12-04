@@ -8,7 +8,14 @@ import {
   type ReleasesMap,
 } from "@/shared/api";
 import type { VisitorOS } from "@/shared/lib";
-import { AndroidIcon, Tilt3DCard, WindowsIcon } from "@/shared/ui";
+import {
+  AndroidIcon,
+  PrimaryCtaButton,
+  RevealItem,
+  SectionReveal,
+  SpotlightCard,
+  WindowsIcon,
+} from "@/shared/ui";
 
 interface DownloadHubProps {
   os: VisitorOS;
@@ -72,35 +79,32 @@ export function DownloadHub({ os, releases }: DownloadHubProps) {
       id="download"
       className="relative border-b border-white/[0.08] py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <SectionReveal className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <h2 className="font-display text-3xl font-bold tracking-[-0.025em] text-[#F3F5F9] sm:text-5xl">
-            Скачать SyncPai
-          </h2>
-          <p className="mt-3 text-base text-[#8E96A8] sm:text-lg">
-            Выбери свою платформу — свежие релизы подтягиваются автоматически, а
-            дальнейшие обновления приходят прямо внутри приложения.
-          </p>
+          <RevealItem role="headline">
+            <h2 className="font-display text-3xl font-bold tracking-[-0.025em] text-[#F3F5F9] sm:text-5xl">
+              Скачать SyncPai
+            </h2>
+          </RevealItem>
+          <RevealItem role="description">
+            <p className="mt-3 text-base text-[#8E96A8] sm:text-lg">
+              Выбери свою платформу — свежие релизы подтягиваются автоматически,
+              а дальнейшие обновления приходят прямо внутри приложения.
+            </p>
+          </RevealItem>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {orderedPanels.map((panel, index) => {
-            const isAndroidPanel = panel.release.platform === "android";
-            const isCopied = copiedPlatform === panel.release.platform;
+        <RevealItem role="stage">
+          <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
+            {orderedPanels.map((panel) => {
+              const isAndroidPanel = panel.release.platform === "android";
+              const isCopied = copiedPlatform === panel.release.platform;
 
-            return (
-              <motion.div
-                key={panel.release.platform}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{
-                  duration: 0.45,
-                  delay: index * 0.08,
-                  ease: SMOOTH_EASE,
-                }}
-              >
-                <Tilt3DCard className="flex h-full flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#13161F] p-7 hover:border-white/[0.16] sm:p-9">
+              return (
+                <SpotlightCard
+                  key={panel.release.platform}
+                  className="flex h-full flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#13161F] p-7 hover:border-white/[0.16] sm:p-9"
+                >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-3.5">
@@ -165,7 +169,7 @@ export function DownloadHub({ os, releases }: DownloadHubProps) {
                                 panel.release.checksum
                               )
                             }
-                            className="font-mono-code inline-flex items-center gap-1.5 text-xs text-[#8E96A8] transition-colors hover:text-[#F3F5F9]"
+                            className="font-mono-code inline-flex items-center gap-1.5 text-xs text-[#8E96A8] transition-colors duration-200 hover:text-[#F3F5F9]"
                           >
                             <span>
                               {panel.release.checksum.slice(0, 14)}...
@@ -182,26 +186,32 @@ export function DownloadHub({ os, releases }: DownloadHubProps) {
                   </div>
 
                   <div className="mt-8">
-                    <motion.a
-                      href={panel.release.downloadUrl}
-                      whileTap={{ scale: 0.98 }}
-                      transition={{ duration: 0.25, ease: SMOOTH_EASE }}
-                      className={`inline-flex w-full items-center justify-center gap-2.5 rounded-xl px-6 py-4 text-sm font-medium transition-colors duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] sm:text-base ${
-                        panel.recommended
-                          ? "bg-[#F25C54] text-[#F3F5F9] hover:bg-[#FF6F68]"
-                          : "border border-white/[0.08] bg-[#1A1E29] text-[#F3F5F9] hover:border-white/[0.16] hover:bg-[#212635]"
-                      }`}
-                    >
-                      <Download className="h-4 w-4" />
-                      <span>{panel.ctaLabel}</span>
-                    </motion.a>
+                    {panel.recommended ? (
+                      <PrimaryCtaButton
+                        href={panel.release.downloadUrl}
+                        className="w-full px-6 py-4 text-sm sm:text-base"
+                      >
+                        <Download className="h-4 w-4" />
+                        <span>{panel.ctaLabel}</span>
+                      </PrimaryCtaButton>
+                    ) : (
+                      <motion.a
+                        href={panel.release.downloadUrl}
+                        whileTap={{ scale: 0.98 }}
+                        transition={{ duration: 0.2, ease: SMOOTH_EASE }}
+                        className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl border border-white/[0.08] bg-[#1A1E29] px-6 py-4 text-sm font-medium text-[#F3F5F9] transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#212635] sm:text-base"
+                      >
+                        <Download className="h-4 w-4" />
+                        <span>{panel.ctaLabel}</span>
+                      </motion.a>
+                    )}
                   </div>
-                </Tilt3DCard>
-              </motion.div>
-            );
-          })}
-        </div>
-      </div>
+                </SpotlightCard>
+              );
+            })}
+          </div>
+        </RevealItem>
+      </SectionReveal>
     </section>
   );
 }
