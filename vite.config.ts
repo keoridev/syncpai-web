@@ -11,4 +11,36 @@ export default defineConfig({
       "@assets": path.resolve(__dirname, "./assets"),
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return undefined;
+
+          if (
+            id.includes("react-dom") ||
+            id.includes("react-router") ||
+            /node_modules[\\/]react[\\/]/.test(id)
+          ) {
+            return "react-vendor";
+          }
+
+          if (id.includes("framer-motion") || id.includes("lenis")) {
+            return "motion-vendor";
+          }
+
+          if (
+            id.includes("lucide-react") ||
+            id.includes("sonner") ||
+            id.includes("clsx") ||
+            id.includes("tailwind-merge")
+          ) {
+            return "ui-vendor";
+          }
+
+          return "vendor";
+        },
+      },
+    },
+  },
 });

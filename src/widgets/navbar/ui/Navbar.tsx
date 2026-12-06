@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Download, Menu, X } from "lucide-react";
+import { scrollToSectionById } from "@/shared/lib";
 import { PrimaryCtaButton, SyncPaiLogo } from "@/shared/ui";
 
 interface NavbarProps {
@@ -75,12 +76,12 @@ export function Navbar({
 
     if (targetId === "top") {
       setActiveSection("");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      scrollToSectionById("top");
       return;
     }
 
     setActiveSection(targetId);
-    document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth" });
+    scrollToSectionById(targetId);
   };
 
   return (

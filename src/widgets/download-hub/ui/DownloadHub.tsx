@@ -65,7 +65,7 @@ export function DownloadHub({ os, releases }: DownloadHubProps) {
     try {
       await navigator.clipboard.writeText(checksum);
       setCopiedPlatform(platform);
-      toast.success("Контрольная сумма скопирована");
+      toast.success("SHA-256 скопирован");
       window.setTimeout(() => {
         setCopiedPlatform((prev) => (prev === platform ? null : prev));
       }, 1800);
@@ -103,7 +103,11 @@ export function DownloadHub({ os, releases }: DownloadHubProps) {
               return (
                 <SpotlightCard
                   key={panel.release.platform}
-                  className="flex h-full flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#13161F] p-7 hover:border-white/[0.16] sm:p-9"
+                  className={`flex h-full flex-col justify-between rounded-2xl border bg-[#13161F] p-7 sm:p-9 ${
+                    panel.recommended
+                      ? "border-[#F25C54]/45"
+                      : "border-white/[0.08] hover:border-white/[0.16]"
+                  }`}
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-3">

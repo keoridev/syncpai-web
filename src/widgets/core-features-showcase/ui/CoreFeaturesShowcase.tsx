@@ -2,12 +2,15 @@ import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   BookOpen,
+  Check,
+  Copy,
   Film,
   Heart,
   SlidersHorizontal,
   Sparkles,
   Users,
 } from "lucide-react";
+import { toast } from "sonner";
 import {
   PaiMascot,
   RevealItem,
@@ -83,6 +86,230 @@ const VIDEO_FEATURES: VideoFeatureTab[] = [
 
 const SMOOTH_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
+function InteractivePreviewControls({ featureId }: { featureId: VideoFeatureId }) {
+  // Player controls state
+  const [playerMode, setPlayerMode] = useState<"brightness" | "volume" | "skip">(
+    "brightness"
+  );
+  // Manga jump & reader state
+  const [mangaJumped, setMangaJumped] = useState(false);
+  const [readerMode, setReaderMode] = useState<"vertical" | "paged">("vertical");
+  // Room state
+  const [roomCopied, setRoomCopied] = useState(false);
+  const [roomPaused, setRoomPaused] = useState(false);
+  // Profile state
+  const [profileTab, setProfileTab] = useState<"showcase" | "history" | "duo">(
+    "showcase"
+  );
+  // Bounty votes state
+  const [votes, setVotes] = useState(142);
+  const [voted, setVoted] = useState(false);
+
+  if (featureId === "player") {
+    const statusMap = {
+      brightness: { label: "Яркость экрана", value: "78%", percent: 78 },
+      volume: { label: "Громкость плеера", value: "64%", percent: 64 },
+      skip: { label: "Пропуск опенинга", value: "+85 сек", percent: 100 },
+    };
+    const current = statusMap[playerMode];
+
+    return (
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {(
+            [
+              { id: "brightness", label: "Свайп яркости" },
+              { id: "volume", label: "Свайп громкости" },
+              { id: "skip", label: "Пропуск OP" },
+            ] as const
+          ).map((pill) => (
+            <button
+              key={pill.id}
+              type="button"
+              onClick={() => setPlayerMode(pill.id)}
+              className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors duration-200 ${
+                playerMode === pill.id
+                  ? "border-[#F25C54] bg-[#F25C54] text-[#F3F5F9]"
+                  : "border-white/[0.08] bg-[#0C0E13] text-[#8E96A8] hover:border-white/[0.16] hover:text-[#F3F5F9]"
+              }`}
+            >
+              {pill.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="rounded-xl border border-white/[0.08] bg-[#0C0E13] px-3.5 py-2.5">
+          <div className="mb-1.5 flex items-center justify-between text-xs">
+            <span className="text-[#8E96A8]">{current.label}</span>
+            <span className="font-mono-code font-medium text-[#F3F5F9]">
+              {current.value}
+            </span>
+          </div>
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.1]">
+            <motion.div
+              animate={{ width: `${current.percent}%` }}
+              transition={{ duration: 0.28, ease: SMOOTH_EASE }}
+              className="h-full rounded-full bg-[#F25C54]"
+            />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (featureId === "manga") {
+    return (
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setMangaJumped((prev) => !prev)}
+            className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors duration-200 ${
+              mangaJumped
+                ? "border-[#F25C54] bg-[#F25C54] text-[#F3F5F9]"
+                : "border-white/[0.08] bg-[#0C0E13] text-[#F3F5F9] hover:border-white/[0.16]"
+            }`}
+          >
+            {mangaJumped
+              ? "Открыта глава 61 (после финала)"
+              : "Перейти к главе 61"}
+          </button>
+
+          <button
+            type="button"
+            onClick={() =>
+              setReaderMode((prev) =>
+                prev === "vertical" ? "paged" : "vertical"
+              )
+            }
+            className="rounded-lg border border-white/[0.08] bg-[#0C0E13] px-3 py-1.5 text-xs font-medium text-[#8E96A8] transition-colors duration-200 hover:border-white/[0.16] hover:text-[#F3F5F9]"
+          >
+            Режим: {readerMode === "vertical" ? "Вертикально" : "Постранично"}
+          </button>
+        </div>
+
+        <div className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#0C0E13] px-3.5 py-2.5 text-xs">
+          <span className="text-[#F3F5F9]">
+            {mangaJumped
+              ? "Читалка манги · Глава 61, стр. 1 / 22"
+              : "Серия 28 завершена · Готов переход к манге"}
+          </span>
+          <span className="text-[#8E96A8]">
+            {readerMode === "vertical" ? "Лента" : "Страницы"}
+          </span>
+        </div>
+      </div>
+    );
+  }
+
+  if (featureId === "room") {
+    const handleCopyRoom = async () => {
+      try {
+        await navigator.clipboard.writeText("https://syncpai.app/room/KIRA-88");
+        setRoomCopied(true);
+        toast.success("Ссылка на комнату скопирована");
+        window.setTimeout(() => setRoomCopied(false), 1800);
+      } catch {
+        toast.error("Не удалось скопировать ссылку");
+      }
+    };
+
+    return (
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#0C0E13] px-3.5 py-2.5">
+        <span className="font-mono-code text-xs text-[#F3F5F9]">
+          syncpai.app/room/KIRA-88 · {roomPaused ? "Пауза" : "Синхронно"}
+        </span>
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setRoomPaused((p) => !p)}
+            className="rounded-lg border border-white/[0.08] bg-[#13161F] px-2.5 py-1 text-xs font-medium text-[#8E96A8] transition-colors hover:border-white/[0.16] hover:text-[#F3F5F9]"
+          >
+            {roomPaused ? "Возобновить" : "Пауза"}
+          </button>
+          <button
+            type="button"
+            onClick={handleCopyRoom}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#F25C54] px-2.5 py-1 text-xs font-medium text-[#F3F5F9] transition-colors hover:bg-[#FF6F68]"
+          >
+            {roomCopied ? (
+              <Check className="h-3 w-3" />
+            ) : (
+              <Copy className="h-3 w-3" />
+            )}
+            <span>{roomCopied ? "Скопировано" : "Копировать"}</span>
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (featureId === "profile") {
+    const info = {
+      showcase: "Закреплено 4 любимых арта · Публичная витрина открыта",
+      history: "128 просмотренных серий · Прогресс синхронизирован",
+      duo: "Duo-связка: Кира × Рен · 142 дня вместе",
+    }[profileTab];
+
+    return (
+      <div className="space-y-3">
+        <div className="flex flex-wrap gap-1.5">
+          {(
+            [
+              { id: "showcase", label: "Витрина артов" },
+              { id: "history", label: "История" },
+              { id: "duo", label: "Duo-профиль" },
+            ] as const
+          ).map((pill) => (
+            <button
+              key={pill.id}
+              type="button"
+              onClick={() => setProfileTab(pill.id)}
+              className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors duration-200 ${
+                profileTab === pill.id
+                  ? "border-[#F25C54] bg-[#F25C54] text-[#F3F5F9]"
+                  : "border-white/[0.08] bg-[#0C0E13] text-[#8E96A8] hover:border-white/[0.16] hover:text-[#F3F5F9]"
+              }`}
+            >
+              {pill.label}
+            </button>
+          ))}
+        </div>
+        <p className="rounded-xl border border-white/[0.08] bg-[#0C0E13] px-3.5 py-2.5 text-xs text-[#F3F5F9]">
+          {info}
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#0C0E13] px-3.5 py-2.5">
+      <div className="text-xs">
+        <span className="font-medium text-[#F3F5F9]">
+          Режим «Картинка в картинке»
+        </span>
+        <span className="ml-2 text-[#8E96A8]">{votes} голосов</span>
+      </div>
+      <button
+        type="button"
+        onClick={() => {
+          if (voted) return;
+          setVoted(true);
+          setVotes((v) => v + 1);
+          toast.success("Голос за идею учтён");
+        }}
+        className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors duration-200 ${
+          voted
+            ? "border border-white/[0.08] bg-[#13161F] text-[#8E96A8]"
+            : "bg-[#F25C54] text-[#F3F5F9] hover:bg-[#FF6F68]"
+        }`}
+      >
+        {voted ? "Голос учтён" : "Поддержать идею"}
+      </button>
+    </div>
+  );
+}
+
 function VideoStagePlayer({ feature }: { feature: VideoFeatureTab }) {
   const [videoFailed, setVideoFailed] = useState(false);
   const prefersReducedMotion = useReducedMotion();
@@ -120,9 +347,9 @@ function VideoStagePlayer({ feature }: { feature: VideoFeatureTab }) {
 
           <div className="relative z-10 my-auto flex flex-col items-center gap-5 py-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-md text-center sm:text-left">
-              <p className="font-display text-xl font-bold leading-snug text-[#F3F5F9] sm:text-2xl">
+              <h3 className="font-display text-xl font-bold leading-snug text-[#F3F5F9] sm:text-2xl">
                 {feature.headline}
-              </p>
+              </h3>
               <p className="mt-2.5 text-xs leading-relaxed text-[#8E96A8] sm:text-sm">
                 {feature.description}
               </p>
@@ -167,9 +394,8 @@ export function CoreFeaturesShowcase() {
           </RevealItem>
           <RevealItem role="description">
             <p className="mt-3 text-base text-[#8E96A8] sm:text-lg">
-              Выбери нужную возможность — посмотри, как работают жесты плеера,
-              переход в мангу, совместные комнаты, витрина артов и заказ новых
-              функций.
+              Выбери нужную возможность и протестируй интерактивные режимы прямо
+              в окне превью.
             </p>
           </RevealItem>
         </div>
@@ -245,7 +471,7 @@ export function CoreFeaturesShowcase() {
               })}
             </div>
 
-            {/* Right: SpotlightCard Video Showcase Theater */}
+            {/* Right: SpotlightCard Interactive Preview (Zero Duplicate Copy) */}
             <div className="lg:col-span-7">
               <SpotlightCard className="rounded-2xl border border-white/[0.08] bg-[#13161F] p-4 hover:border-white/[0.16] sm:p-6">
                 <AnimatePresence mode="wait">
@@ -263,17 +489,10 @@ export function CoreFeaturesShowcase() {
                         : { opacity: 0, y: -10, scale: 0.99 }
                     }
                     transition={{ duration: 0.28, ease: SMOOTH_EASE }}
+                    className="space-y-4"
                   >
                     <VideoStagePlayer feature={current} />
-
-                    <div className="mt-5 border-t border-white/[0.08] pt-4">
-                      <h3 className="font-display text-lg font-bold text-[#F3F5F9] sm:text-xl">
-                        {current.headline}
-                      </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#8E96A8]">
-                        {current.description}
-                      </p>
-                    </div>
+                    <InteractivePreviewControls featureId={current.id} />
                   </motion.div>
                 </AnimatePresence>
               </SpotlightCard>

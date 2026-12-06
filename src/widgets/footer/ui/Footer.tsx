@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { ReleasesMap } from "@/shared/api";
+import { scrollToSectionById } from "@/shared/lib";
 import { AndroidIcon, SyncPaiLogo, WindowsIcon } from "@/shared/ui";
 import { LegalModal, type LegalDocId } from "./LegalModal";
 
@@ -29,11 +30,7 @@ export function Footer({ releases }: FooterProps) {
     targetId: string
   ) => {
     event.preventDefault();
-    if (targetId === "top") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      return;
-    }
-    document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth" });
+    scrollToSectionById(targetId);
   };
 
   return (

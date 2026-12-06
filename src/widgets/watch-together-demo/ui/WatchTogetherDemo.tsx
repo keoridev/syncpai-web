@@ -6,7 +6,7 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import { Pause, Play, RotateCcw, Send } from "lucide-react";
+import { Activity, Pause, Play, RotateCcw, Send } from "lucide-react";
 import { BRAND_ASSETS } from "@/shared/assets";
 import {
   PaiMascot,
@@ -17,6 +17,7 @@ import {
 
 interface ChatMessage {
   id: string;
+  kind?: "message" | "event";
   user: string;
   initials: string;
   platform: string;
@@ -26,11 +27,11 @@ interface ChatMessage {
 
 type StickerKey = "hype" | "love" | "laugh" | "shock" | "cry";
 
-interface FloatingSticker {
+interface FloatingReactionBadge {
   id: number;
   sticker: StickerKey;
+  label: string;
   driftX: number;
-  rotate: number;
 }
 
 const STICKER_BUTTONS: Array<{ key: StickerKey; label: string }> = [
@@ -43,6 +44,7 @@ const STICKER_BUTTONS: Array<{ key: StickerKey; label: string }> = [
 
 const SCRIPTED_MESSAGES: Omit<ChatMessage, "id">[] = [
   {
+    kind: "message",
     user: "Кира",
     initials: "КР",
     platform: "Windows",
@@ -50,6 +52,7 @@ const SCRIPTED_MESSAGES: Omit<ChatMessage, "id">[] = [
     timecode: "14:28",
   },
   {
+    kind: "message",
     user: "Мика",
     initials: "МК",
     platform: "Windows",
@@ -57,6 +60,7 @@ const SCRIPTED_MESSAGES: Omit<ChatMessage, "id">[] = [
     timecode: "14:30",
   },
   {
+    kind: "message",
     user: "Рен",
     initials: "РН",
     platform: "Android",
@@ -64,6 +68,7 @@ const SCRIPTED_MESSAGES: Omit<ChatMessage, "id">[] = [
     timecode: "14:33",
   },
   {
+    kind: "message",
     user: "Аой",
     initials: "АО",
     platform: "Android",
@@ -71,6 +76,7 @@ const SCRIPTED_MESSAGES: Omit<ChatMessage, "id">[] = [
     timecode: "14:36",
   },
   {
+    kind: "message",
     user: "Кира",
     initials: "КР",
     platform: "Windows",
@@ -112,12 +118,12 @@ export function WatchTogetherDemo() {
     { ...SCRIPTED_MESSAGES[0], id: "init-0" },
     { ...SCRIPTED_MESSAGES[1], id: "init-1" },
   ]);
-  const [floatingStickers, setFloatingStickers] = useState<FloatingSticker[]>(
+  const [reactionBadges, setReactionBadges] = useState<FloatingReactionBadge[]>(
     []
   );
 
   const msgCursor = useRef(2);
-  const stickerCounter = useRef(0);
+  const reactionCounter = useRef(0);
 
   useEffect(() => {
     if (!isPlaying) return;
@@ -135,40 +141,76 @@ export function WatchTogetherDemo() {
       msgCursor.current += 1;
 
       setMessages((prev) => [...prev.slice(-3), { ...next, id: uniqueId }]);
-    }, 3400);
+    }, 4200);
 
     return () => window.clearInterval(timer);
   }, []);
 
-  const spawnStickerBurst = (sticker: StickerKey) => {
-    const base = ++stickerCounter.current;
-    const batch: FloatingSticker[] = [0, 1].map((offset) => ({
-      id: base * 10 + offset,
-      sticker,
-      driftX: (((base + offset * 3) * 47) % 160) - 80,
-      rotate: (((base + offset) * 23) % 34) - 17,
-    }));
+  const pushRoomEvent = (text: string, timecodeOverride?: string) => {
+    const tc = timecodeOverride ?? formatTimecode(seconds);
+    setMessages((prev) => [
+      ...prev.slice(-3),
+      {
+        id: `evt-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        kind: "event",
+        user: "Комната",
+        initials: "СБ",
+        platform: "Синхрон",
+        text,
+        timecode: tc,
+      },
+    ]);
+  };
 
-    setFloatingStickers((prev) => [...prev.slice(-10), ...batch]);
+  const handleTogglePlay = () => {
+    const tc = formatTimecode(seconds);
+    setIsPlaying((prev) => {
+      const nextPlaying = !prev;
+      pushRoomEvent(
+        nextPlaying
+          ? `Вы возобновили просмотр для всех с ${tc}`
+          : `Вы поставили серию на паузу на ${tc}`,
+        tc
+      );
+      return nextPlaying;
+    });
+  };
+
+  const handleResetTo1428 = () => {
+    setSeconds(868);
+    setIsPlaying(true);
+    pushRoomEvent("Таймкод синхронизирован на 14:28 для всех", "14:28");
+  };
+
+  const spawnReaction = (sticker: StickerKey, label: string) => {
+    const id = ++reactionCounter.current;
+    const driftX = ((id * 53) % 140) - 70;
+
+    setReactionBadges((prev) => [
+      ...prev.slice(-4),
+      { id, sticker, label, driftX },
+    ]);
+
     window.setTimeout(() => {
-      const ids = new Set(batch.map((item) => item.id));
-      setFloatingStickers((prev) => prev.filter((item) => !ids.has(item.id)));
-    }, 1650);
+      setReactionBadges((prev) => prev.filter((item) => item.id !== id));
+    }, 1700);
   };
 
   const handleSendUserMessage = () => {
+    const tc = formatTimecode(seconds);
     setMessages((prev) => [
       ...prev.slice(-3),
       {
         id: `user-${Date.now()}`,
+        kind: "message",
         user: "Вы",
         initials: "ВЫ",
         platform: "Сейчас",
-        text: `Синхронно на ${formatTimecode(seconds)} — идеальный момент!`,
-        timecode: formatTimecode(seconds),
+        text: `Синхронно на ${tc} — идеальный момент!`,
+        timecode: tc,
       },
     ]);
-    spawnStickerBurst("hype");
+    spawnReaction("hype", "Восторг");
   };
 
   const progressPercent = Math.min(100, (seconds / 1450) * 100);
@@ -244,9 +286,15 @@ export function WatchTogetherDemo() {
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="h-2 w-2 rounded-full bg-[#F3F5F9]" />
+                      <span
+                        className={`h-2 w-2 rounded-full transition-colors duration-200 ${
+                          isPlaying ? "bg-[#F25C54]" : "bg-[#8E96A8]"
+                        }`}
+                      />
                       <span className="text-xs font-medium text-[#F3F5F9]">
-                        Вечерний просмотр · 4 участника
+                        {isPlaying
+                          ? "Идёт просмотр · 4 участника"
+                          : "На паузе · 4 участника"}
                       </span>
                     </div>
                     <span className="font-mono-code rounded-md border border-white/[0.08] bg-[#0C0E13]/85 px-2.5 py-1 text-[11px] text-[#8E96A8]">
@@ -263,49 +311,46 @@ export function WatchTogetherDemo() {
                     </h3>
                     <p className="mt-2 max-w-md text-xs leading-relaxed text-[#8E96A8] sm:text-sm">
                       {isPlaying
-                        ? "Таймкод идёт в реальном времени — нажми на любой стикер Пай-тян снизу, чтобы отправить реакцию в комнату."
-                        : "Комната на паузе — воспроизведение остановилось у всех четырёх участников одновременно."}
+                        ? "Таймкод идёт в реальном времени — попробуй поставить паузу или отправить стикер-реакцию ниже."
+                        : "Комната на паузе — событие синхронизации сразу появилось в чате у всех участников."}
                     </p>
                   </div>
 
-                  {/* Floating Stickers */}
+                  {/* Floating Reaction Badges Layer */}
                   <div className="pointer-events-none absolute inset-x-0 bottom-14 flex justify-center">
                     <AnimatePresence>
-                      {floatingStickers.map((item) => (
+                      {reactionBadges.map((item) => (
                         <motion.div
                           key={item.id}
                           initial={{
                             opacity: 0,
-                            y: 20,
-                            x: item.driftX * 0.35,
-                            scale: 0.4,
-                            rotate: 0,
+                            y: 16,
+                            x: item.driftX * 0.4,
+                            scale: 0.85,
                           }}
                           animate={{
                             opacity: [0, 1, 1, 0],
-                            y: -170,
+                            y: -120,
                             x: item.driftX,
-                            scale: [0.5, 1.1, 1.0, 0.85],
-                            rotate: item.rotate,
+                            scale: [0.9, 1, 1, 0.94],
                           }}
                           exit={{ opacity: 0 }}
                           transition={{
-                            y: { type: "spring", stiffness: 52, damping: 12 },
-                            x: { type: "spring", stiffness: 60, damping: 14 },
-                            scale: { duration: 1.5 },
-                            opacity: {
-                              duration: 1.5,
-                              times: [0, 0.14, 0.72, 1],
-                            },
+                            duration: 1.6,
+                            ease: [0.22, 1, 0.36, 1],
+                            times: [0, 0.14, 0.76, 1],
                           }}
-                          className="absolute h-16 w-16 overflow-hidden rounded-2xl border border-white/[0.12] bg-[#13161F] p-1"
+                          className="absolute inline-flex items-center gap-2 rounded-full border border-white/[0.14] bg-[#13161F]/95 py-1 pr-3 pl-1.5 backdrop-blur-md"
                         >
                           <img
                             src={BRAND_ASSETS.stickers[item.sticker]}
                             alt=""
-                            className="h-full w-full rounded-xl object-cover"
+                            className="h-7 w-7 rounded-full object-cover"
                             draggable={false}
                           />
+                          <span className="text-xs font-medium text-[#F3F5F9]">
+                            {item.label}
+                          </span>
                         </motion.div>
                       ))}
                     </AnimatePresence>
@@ -329,14 +374,14 @@ export function WatchTogetherDemo() {
                   </div>
                 </div>
 
-                {/* Controls + 5 Distinct Stickers */}
+                {/* Controls + 5 Distinct Clickable Reaction Pills */}
                 <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] bg-[#13161F] px-5 py-3.5">
                   <div className="flex items-center gap-2.5">
                     <motion.button
                       type="button"
                       whileTap={{ scale: 0.98 }}
                       transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                      onClick={() => setIsPlaying((prev) => !prev)}
+                      onClick={handleTogglePlay}
                       className="inline-flex items-center gap-2 rounded-xl bg-[#F25C54] px-4 py-2 text-xs font-medium text-[#F3F5F9] transition-colors duration-200 hover:bg-[#FF6F68]"
                     >
                       {isPlaying ? (
@@ -354,10 +399,7 @@ export function WatchTogetherDemo() {
 
                     <button
                       type="button"
-                      onClick={() => {
-                        setSeconds(868);
-                        setIsPlaying(true);
-                      }}
+                      onClick={handleResetTo1428}
                       className="inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium text-[#8E96A8] transition-colors duration-200 hover:bg-[#1A1E29] hover:text-[#F3F5F9]"
                     >
                       <RotateCcw className="h-3.5 w-3.5" />
@@ -372,9 +414,9 @@ export function WatchTogetherDemo() {
                         type="button"
                         whileTap={{ scale: 0.98 }}
                         transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                        onClick={() => spawnStickerBurst(btn.key)}
+                        onClick={() => spawnReaction(btn.key, btn.label)}
                         title={btn.label}
-                        aria-label={`Отправить стикер: ${btn.label}`}
+                        aria-label={`Отправить реакцию: ${btn.label}`}
                         className="h-9 w-9 overflow-hidden rounded-xl border border-white/[0.08] bg-[#0C0E13] p-0.5 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#1A1E29]"
                       >
                         <img
@@ -390,7 +432,7 @@ export function WatchTogetherDemo() {
               </SpotlightCard>
             </div>
 
-            {/* Open Live Chat Column */}
+            {/* Open Live Chat Column with Room Event Lines */}
             <div className="flex flex-col justify-between lg:col-span-5 lg:border-l lg:border-white/[0.08] lg:pl-8">
               <div>
                 <div className="flex items-center justify-between border-b border-white/[0.08] pb-3.5">
@@ -402,45 +444,68 @@ export function WatchTogetherDemo() {
                   </span>
                 </div>
 
-                <div className="mt-4 space-y-4">
+                <div className="mt-4 space-y-3.5">
                   <AnimatePresence initial={false} mode="popLayout">
-                    {messages.map((msg) => (
-                      <motion.div
-                        key={msg.id}
-                        layout
-                        initial={{ opacity: 0, y: 12 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -8 }}
-                        transition={{
-                          duration: 0.25,
-                          ease: [0.22, 1, 0.36, 1],
-                        }}
-                        className="flex items-start gap-3 border-b border-white/[0.08] pb-3.5 last:border-b-0"
-                      >
-                        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/[0.1] bg-[#1A1E29] text-[11px] font-semibold text-[#F3F5F9]">
-                          {msg.initials}
-                        </span>
+                    {messages.map((msg) =>
+                      msg.kind === "event" ? (
+                        <motion.div
+                          key={msg.id}
+                          layout
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -8 }}
+                          transition={{
+                            duration: 0.22,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
+                          className="flex items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#13161F] px-3 py-2 text-xs text-[#8E96A8]"
+                        >
+                          <span className="inline-flex items-center gap-2">
+                            <Activity className="h-3.5 w-3.5 shrink-0 text-[#F25C54]" />
+                            <span className="text-[#F3F5F9]">{msg.text}</span>
+                          </span>
+                          <span className="font-mono-code shrink-0 text-[11px] text-[#8E96A8]">
+                            {msg.timecode}
+                          </span>
+                        </motion.div>
+                      ) : (
+                        <motion.div
+                          key={msg.id}
+                          layout
+                          initial={{ opacity: 0, y: 12 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -8 }}
+                          transition={{
+                            duration: 0.25,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
+                          className="flex items-start gap-3 border-b border-white/[0.08] pb-3.5 last:border-b-0"
+                        >
+                          <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/[0.1] bg-[#1A1E29] text-[11px] font-semibold text-[#F3F5F9]">
+                            {msg.initials}
+                          </span>
 
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center justify-between gap-2">
-                            <div className="flex items-center gap-2">
-                              <span className="text-sm font-medium text-[#F3F5F9]">
-                                {msg.user}
-                              </span>
-                              <span className="text-xs text-[#8E96A8]">
-                                · {msg.platform}
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center justify-between gap-2">
+                              <div className="flex items-center gap-2">
+                                <span className="text-sm font-medium text-[#F3F5F9]">
+                                  {msg.user}
+                                </span>
+                                <span className="text-xs text-[#8E96A8]">
+                                  · {msg.platform}
+                                </span>
+                              </div>
+                              <span className="font-mono-code text-[11px] text-[#8E96A8]">
+                                {msg.timecode}
                               </span>
                             </div>
-                            <span className="font-mono-code text-[11px] text-[#8E96A8]">
-                              {msg.timecode}
-                            </span>
+                            <p className="mt-1 text-sm leading-relaxed text-[#8E96A8]">
+                              {msg.text}
+                            </p>
                           </div>
-                          <p className="mt-1 text-sm leading-relaxed text-[#8E96A8]">
-                            {msg.text}
-                          </p>
-                        </div>
-                      </motion.div>
-                    ))}
+                        </motion.div>
+                      )
+                    )}
                   </AnimatePresence>
                 </div>
               </div>
