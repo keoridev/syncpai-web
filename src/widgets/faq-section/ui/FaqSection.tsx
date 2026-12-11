@@ -49,12 +49,12 @@ export function FaqSection() {
       <SectionReveal className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <div>
           <RevealItem role="headline">
-            <h2 className="font-display text-3xl font-bold tracking-[-0.025em] text-[#F3F5F9] sm:text-4xl">
+            <h2 className="font-display text-3xl font-bold text-[#EDEAF6] sm:text-4xl">
               Частые вопросы
             </h2>
           </RevealItem>
           <RevealItem role="description">
-            <p className="mt-2.5 text-base text-[#8E96A8]">
+            <p className="mt-2.5 text-base text-[#A29DC2]">
               Короткие ответы на главное перед установкой.
             </p>
           </RevealItem>
@@ -72,12 +72,12 @@ export function FaqSection() {
                     aria-expanded={isOpen}
                     className="flex w-full items-center justify-between gap-4 py-5 text-left"
                   >
-                    <span className="font-display text-base font-bold text-[#F3F5F9] sm:text-lg">
+                    <span className="font-display text-base font-bold text-[#EDEAF6] sm:text-lg">
                       {item.question}
                     </span>
                     <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-[#8E96A8] transition-transform duration-200 ${
-                        isOpen ? "rotate-180 text-[#F3F5F9]" : ""
+                      className={`h-4 w-4 shrink-0 text-[#A29DC2] transition-transform duration-200 ${
+                        isOpen ? "rotate-180 text-[#EDEAF6]" : ""
                       }`}
                     />
                   </button>
@@ -91,7 +91,7 @@ export function FaqSection() {
                         transition={{ duration: 0.24, ease: SMOOTH_EASE }}
                         className="overflow-hidden"
                       >
-                        <p className="pb-6 text-sm leading-relaxed text-[#8E96A8] sm:text-base">
+                        <p className="pb-6 text-sm leading-relaxed text-[#A29DC2] sm:text-base">
                           {item.answer}
                         </p>
                       </motion.div>

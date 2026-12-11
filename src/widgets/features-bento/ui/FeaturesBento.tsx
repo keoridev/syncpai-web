@@ -74,38 +74,38 @@ const PREVIEW_CARDS: Record<
   ongoings: [
     {
       title: "Фрирен, провожающая в последний путь",
-      meta: "Серия 28 · Выбор озвучки и субтитров",
+      meta: "Серия 28, Выбор озвучки и субтитров",
       tag: "9.1",
       badgeSrc: BRAND_ASSETS.badges[0].src,
     },
     {
       title: "Монолог фармацевта",
-      meta: "Серия 24 · Субтитры + Озвучка",
+      meta: "Серия 24, Субтитры + Озвучка",
       tag: "8.9",
       badgeSrc: BRAND_ASSETS.badges[1].src,
     },
     {
       title: "Дандадан",
-      meta: "Серия 12 · Full HD",
+      meta: "Серия 12, Full HD",
       tag: "8.8",
       badgeSrc: BRAND_ASSETS.badges[2].src,
     },
   ],
   schedule: [
     {
-      title: "Пятница · 21:00",
+      title: "Пятница, 21:00",
       meta: "Фрирен — новая серия в озвучке",
       tag: "Сегодня",
       badgeSrc: BRAND_ASSETS.badges[3].src,
     },
     {
-      title: "Суббота · 19:30",
+      title: "Суббота, 19:30",
       meta: "Монолог фармацевта — серия 25",
       tag: "Завтра",
       badgeSrc: BRAND_ASSETS.badges[4].src,
     },
     {
-      title: "Воскресенье · 18:00",
+      title: "Воскресенье, 18:00",
       meta: "Поднятие уровня в одиночку — финал арки",
       tag: "Скоро",
       badgeSrc: BRAND_ASSETS.badges[5].src,
@@ -113,14 +113,14 @@ const PREVIEW_CARDS: Record<
   ],
   manga: [
     {
-      title: "Берсерк · Том 34",
-      meta: "Постраничный режим · Без сжатия",
+      title: "Берсерк, Том 34",
+      meta: "Постраничный режим, Без сжатия",
       tag: "Глава 301",
       badgeSrc: BRAND_ASSETS.badges[1].src,
     },
     {
-      title: "Человек-бензопила · Часть 2",
-      meta: "Вертикальный скролл · Автопредзагрузка",
+      title: "Человек-бензопила, Часть 2",
+      meta: "Вертикальный скролл, Автопредзагрузка",
       tag: "Глава 184",
       badgeSrc: BRAND_ASSETS.badges[2].src,
     },
@@ -209,7 +209,7 @@ export function FeaturesBento() {
         <SectionReveal className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
           <div className="lg:col-span-6">
             <RevealItem role="headline">
-              <h2 className="font-display text-3xl font-bold leading-[1.12] tracking-[-0.025em] text-[#F3F5F9] sm:text-5xl">
+              <h2 className="font-display text-3xl font-bold leading-[1.12] text-[#EDEAF6] sm:text-5xl">
                 Каталог аниме и читалка манги в одном окне
               </h2>
             </RevealItem>
@@ -233,8 +233,8 @@ export function FeaturesBento() {
                       onClick={() => setActiveMode(mode.id)}
                       className={`relative inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 ${
                         isSelected
-                          ? "text-[#F3F5F9]"
-                          : "text-[#8E96A8] hover:bg-[#1A1E29] hover:text-[#F3F5F9]"
+                          ? "text-[#17142E]"
+                          : "text-[#A29DC2] hover:bg-[#2B2650] hover:text-[#EDEAF6]"
                       }`}
                     >
                       {isSelected && (
@@ -245,7 +245,7 @@ export function FeaturesBento() {
                             stiffness: 400,
                             damping: 32,
                           }}
-                          className="absolute inset-0 rounded-full bg-[#F25C54]"
+                          className="absolute inset-0 rounded-full bg-[#3EDBC9]"
                         />
                       )}
                       <Icon className="relative z-10 h-4 w-4" />
@@ -264,10 +264,10 @@ export function FeaturesBento() {
                   transition={{ duration: 0.25, ease: SMOOTH_EASE }}
                   className="mt-6"
                 >
-                  <h3 className="font-display text-xl font-bold text-[#F3F5F9] sm:text-2xl">
+                  <h3 className="font-display text-xl font-bold text-[#EDEAF6] sm:text-2xl">
                     {currentMode.heading}
                   </h3>
-                  <p className="mt-3 max-w-lg text-base leading-relaxed text-[#8E96A8]">
+                  <p className="mt-3 max-w-lg text-base leading-relaxed text-[#A29DC2]">
                     {currentMode.description}
                   </p>
                 </motion.div>
@@ -278,11 +278,11 @@ export function FeaturesBento() {
           <div className="relative overflow-visible lg:col-span-6">
             <RevealItem role="stage">
               <div className="relative mx-auto max-w-md space-y-3.5 py-4">
-                <div className="rounded-2xl border border-white/[0.08] bg-[#13161F] px-5 py-4">
-                  <span className="text-xs font-medium text-[#8E96A8]">
+                <div className="rounded-md border border-white/[0.08] bg-[#211D3F] px-5 py-4">
+                  <span className="text-xs font-medium text-[#A29DC2]">
                     Твоя личная библиотека
                   </span>
-                  <p className="mt-1 font-display text-lg font-bold text-[#F3F5F9]">
+                  <p className="mt-1 font-display text-lg font-bold text-[#EDEAF6]">
                     Полный каталог аниме и манги
                   </p>
                 </div>
@@ -306,7 +306,7 @@ export function FeaturesBento() {
                           delay: idx * 0.04,
                           ease: SMOOTH_EASE,
                         }}
-                        className="flex items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#13161F] px-4 py-3.5 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#1A1E29]"
+                        className="flex items-center justify-between gap-4 rounded-md border border-white/[0.08] bg-[#211D3F] px-4 py-3.5 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#2B2650]"
                       >
                         <div className="flex min-w-0 items-center gap-3.5">
                           <img
@@ -316,15 +316,15 @@ export function FeaturesBento() {
                             draggable={false}
                           />
                           <div className="min-w-0">
-                            <p className="truncate font-display text-base font-bold text-[#F3F5F9]">
+                            <p className="truncate font-display text-base font-bold text-[#EDEAF6]">
                               {card.title}
                             </p>
-                            <p className="mt-0.5 text-xs text-[#8E96A8]">
+                            <p className="mt-0.5 text-xs text-[#A29DC2]">
                               {card.meta}
                             </p>
                           </div>
                         </div>
-                        <span className="font-mono-code shrink-0 rounded-lg border border-white/[0.08] bg-[#1A1E29] px-2.5 py-1 text-xs font-medium text-[#F3F5F9]">
+                        <span className="font-mono-code shrink-0 rounded-lg border border-white/[0.08] bg-[#2B2650] px-2.5 py-1 text-xs font-medium text-[#EDEAF6]">
                           {card.tag}
                         </span>
                       </motion.div>
@@ -365,12 +365,12 @@ export function FeaturesBento() {
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <RevealItem role="headline">
-                <h2 className="font-display text-3xl font-bold tracking-[-0.025em] text-[#F3F5F9] sm:text-4xl">
+                <h2 className="font-display text-3xl font-bold text-[#EDEAF6] sm:text-4xl">
                   Профили, ачивки и обновления без усилий
                 </h2>
               </RevealItem>
               <RevealItem role="description">
-                <p className="mt-3 text-base text-[#8E96A8]">
+                <p className="mt-3 text-base text-[#A29DC2]">
                   Оформляй витрину любимых тайтлов, открывай редкие медали за
                   просмотры и получай свежие версии в один клик.
                 </p>
@@ -383,7 +383,7 @@ export function FeaturesBento() {
                   <div
                     key={badge.id}
                     title={badge.title}
-                    className="relative h-12 w-12 overflow-hidden rounded-full border border-white/[0.08] bg-[#13161F] transition-colors duration-200 hover:border-white/[0.16]"
+                    className="relative h-12 w-12 overflow-hidden rounded-full border border-white/[0.08] bg-[#211D3F] transition-colors duration-200 hover:border-white/[0.16]"
                   >
                     <img
                       src={badge.src}
@@ -400,42 +400,42 @@ export function FeaturesBento() {
           <RevealItem role="stage">
             <div className="mt-14 grid grid-cols-1 divide-y divide-white/[0.08] md:grid-cols-3 md:divide-x md:divide-y-0">
               <div className="pb-8 md:pr-8 md:pb-0">
-                <Users className="h-5 w-5 text-[#8E96A8]" />
-                <p className="mt-5 text-4xl font-bold tracking-tight text-[#F3F5F9] sm:text-5xl">
+                <Users className="h-5 w-5 text-[#A29DC2]" />
+                <p className="mt-5 text-4xl font-bold tracking-tight text-[#EDEAF6] sm:text-5xl">
                   <AnimatedCounter target={35} prefix="< " suffix=" мс" />
                 </p>
-                <h3 className="mt-4 font-display text-lg font-bold text-[#F3F5F9]">
+                <h3 className="mt-4 font-display text-lg font-bold text-[#EDEAF6]">
                   Профили и Duo-связки
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#8E96A8]">
+                <p className="mt-2 text-sm leading-relaxed text-[#A29DC2]">
                   Парные карточки друзей, витрина любимых тайтлов, стена
                   комментариев и мгновенный статус просмотра в реальном времени.
                 </p>
               </div>
 
               <div className="py-8 md:px-8 md:py-0">
-                <ShieldCheck className="h-5 w-5 text-[#8E96A8]" />
-                <p className="mt-5 text-4xl font-bold tracking-tight text-[#F3F5F9] sm:text-5xl">
+                <ShieldCheck className="h-5 w-5 text-[#A29DC2]" />
+                <p className="mt-5 text-4xl font-bold tracking-tight text-[#EDEAF6] sm:text-5xl">
                   <AnimatedCounter target={0} />
                 </p>
-                <h3 className="mt-4 font-display text-lg font-bold text-[#F3F5F9]">
+                <h3 className="mt-4 font-display text-lg font-bold text-[#EDEAF6]">
                   Рекламы и лишнего шума
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#8E96A8]">
+                <p className="mt-2 text-sm leading-relaxed text-[#A29DC2]">
                   Никаких баннеров, всплывающих окон и десятков тяжёлых вкладок
                   браузера — только аниме, манга, медали и календарь серий.
                 </p>
               </div>
 
               <div className="pt-8 md:pt-0 md:pl-8">
-                <RefreshCw className="h-5 w-5 text-[#8E96A8]" />
-                <p className="mt-5 text-4xl font-bold tracking-tight text-[#F3F5F9] sm:text-5xl">
+                <RefreshCw className="h-5 w-5 text-[#A29DC2]" />
+                <p className="mt-5 text-4xl font-bold tracking-tight text-[#EDEAF6] sm:text-5xl">
                   <AnimatedCounter target={1} suffix=" клик" />
                 </p>
-                <h3 className="mt-4 font-display text-lg font-bold text-[#F3F5F9]">
+                <h3 className="mt-4 font-display text-lg font-bold text-[#EDEAF6]">
                   Автообновления из коробки
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#8E96A8]">
+                <p className="mt-2 text-sm leading-relaxed text-[#A29DC2]">
                   SyncPai сам проверяет выход свежих версий и обновляется внутри
                   приложения — на Android и Windows.
                 </p>

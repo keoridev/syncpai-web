@@ -56,8 +56,8 @@ export function AppProvider({ children }: AppProviderProps) {
           position="bottom-right"
           toastOptions={{
             style: {
-              background: "#13161F",
-              color: "#F3F5F9",
+              background: "#211D3F",
+              color: "#EDEAF6",
               border: "1px solid rgba(255, 255, 255, 0.08)",
             },
           }}

@@ -1,7 +1,6 @@
 import { useMemo } from "react";
 import { useReleases } from "@/entities/release";
 import { detectVisitorOS } from "@/shared/lib";
-import { ScrollProgressBar } from "@/shared/ui";
 import {
   ChangelogSection,
   CommunityBanner,
@@ -26,8 +25,7 @@ export function HomePage() {
   const primaryNavbarLabel = isAndroid ? "Скачать APK" : "Скачать Windows";
 
   return (
-    <div className="min-h-screen w-full overflow-x-clip bg-[#0C0E13] text-[#F3F5F9]">
-      <ScrollProgressBar />
+    <div className="min-h-screen w-full overflow-x-clip bg-[#17142E] text-[#EDEAF6]">
 
       <Navbar
         latestVersion={primaryRelease.latestVersion}

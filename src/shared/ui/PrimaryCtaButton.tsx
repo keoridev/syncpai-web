@@ -1,5 +1,4 @@
-import { useState, type ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import type { ReactNode } from "react";
 import { cn } from "@/shared/lib";
 
 interface PrimaryCtaButtonProps {
@@ -11,8 +10,11 @@ interface PrimaryCtaButtonProps {
   rel?: string;
 }
 
-const SMOOTH_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-
+/**
+ * Кнопка как напечатанная плашка: тушевая обводка и жёсткая тень.
+ * При наведении плашка «приподнимается», при нажатии вдавливается в тень —
+ * чистый CSS, без блеска и пружин.
+ */
 export function PrimaryCtaButton({
   href,
   children,
@@ -21,44 +23,21 @@ export function PrimaryCtaButton({
   target,
   rel,
 }: PrimaryCtaButtonProps) {
-  const prefersReducedMotion = useReducedMotion();
-  const [sheenKey, setSheenKey] = useState(0);
-  const [hasHovered, setHasHovered] = useState(false);
-
-  const handleMouseEnter = () => {
-    if (prefersReducedMotion) return;
-    setHasHovered(true);
-    setSheenKey((prev) => prev + 1);
-  };
-
   return (
-    <motion.a
+    <a
       href={href}
       target={target}
       rel={rel}
       onClick={onClick}
-      onMouseEnter={handleMouseEnter}
-      whileHover={prefersReducedMotion ? undefined : { y: -1.5 }}
-      whileTap={{ scale: 0.98 }}
-      transition={{ duration: 0.2, ease: SMOOTH_EASE }}
       className={cn(
-        "relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-xl bg-[#F25C54] font-medium text-[#F3F5F9] transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#FF6F68]",
+        "relative inline-flex items-center justify-center gap-2.5 rounded-md border-2 border-[#0B0A1A] bg-[#3EDBC9] font-semibold text-[#17142E]",
+        "shadow-[4px_4px_0_0_#0B0A1A] transition-[transform,box-shadow,background-color] duration-150 ease-out",
+        "hover:-translate-x-[2px] hover:-translate-y-[2px] hover:bg-[#6BE7D9] hover:shadow-[6px_6px_0_0_#0B0A1A]",
+        "active:translate-x-[4px] active:translate-y-[4px] active:shadow-[0_0_0_0_#0B0A1A] active:duration-75",
         className
       )}
     >
-      {!prefersReducedMotion && hasHovered && (
-        <motion.span
-          key={sheenKey}
-          aria-hidden="true"
-          initial={{ x: "-135%" }}
-          animate={{ x: "165%" }}
-          transition={{ duration: 0.65, ease: SMOOTH_EASE }}
-          className="pointer-events-none absolute inset-y-0 left-0 w-1/2 -skew-x-20 bg-gradient-to-r from-transparent via-white/25 to-transparent"
-        />
-      )}
-      <span className="relative z-10 inline-flex items-center justify-center gap-2.5">
-        {children}
-      </span>
-    </motion.a>
+      {children}
+    </a>
   );
 }

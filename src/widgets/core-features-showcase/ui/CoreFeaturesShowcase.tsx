@@ -129,8 +129,8 @@ function InteractivePreviewControls({ featureId }: { featureId: VideoFeatureId }
               onClick={() => setPlayerMode(pill.id)}
               className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors duration-200 ${
                 playerMode === pill.id
-                  ? "border-[#F25C54] bg-[#F25C54] text-[#F3F5F9]"
-                  : "border-white/[0.08] bg-[#0C0E13] text-[#8E96A8] hover:border-white/[0.16] hover:text-[#F3F5F9]"
+                  ? "border-[#3EDBC9] bg-[#3EDBC9] text-[#17142E]"
+                  : "border-white/[0.08] bg-[#17142E] text-[#A29DC2] hover:border-white/[0.16] hover:text-[#EDEAF6]"
               }`}
             >
               {pill.label}
@@ -138,10 +138,10 @@ function InteractivePreviewControls({ featureId }: { featureId: VideoFeatureId }
           ))}
         </div>
 
-        <div className="rounded-xl border border-white/[0.08] bg-[#0C0E13] px-3.5 py-2.5">
+        <div className="rounded-md border border-white/[0.08] bg-[#17142E] px-3.5 py-2.5">
           <div className="mb-1.5 flex items-center justify-between text-xs">
-            <span className="text-[#8E96A8]">{current.label}</span>
-            <span className="font-mono-code font-medium text-[#F3F5F9]">
+            <span className="text-[#A29DC2]">{current.label}</span>
+            <span className="font-mono-code font-medium text-[#EDEAF6]">
               {current.value}
             </span>
           </div>
@@ -149,7 +149,7 @@ function InteractivePreviewControls({ featureId }: { featureId: VideoFeatureId }
             <motion.div
               animate={{ width: `${current.percent}%` }}
               transition={{ duration: 0.28, ease: SMOOTH_EASE }}
-              className="h-full rounded-full bg-[#F25C54]"
+              className="h-full rounded-full bg-[#3EDBC9]"
             />
           </div>
         </div>
@@ -166,8 +166,8 @@ function InteractivePreviewControls({ featureId }: { featureId: VideoFeatureId }
             onClick={() => setMangaJumped((prev) => !prev)}
             className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors duration-200 ${
               mangaJumped
-                ? "border-[#F25C54] bg-[#F25C54] text-[#F3F5F9]"
-                : "border-white/[0.08] bg-[#0C0E13] text-[#F3F5F9] hover:border-white/[0.16]"
+                ? "border-[#3EDBC9] bg-[#3EDBC9] text-[#17142E]"
+                : "border-white/[0.08] bg-[#17142E] text-[#EDEAF6] hover:border-white/[0.16]"
             }`}
           >
             {mangaJumped
@@ -182,19 +182,19 @@ function InteractivePreviewControls({ featureId }: { featureId: VideoFeatureId }
                 prev === "vertical" ? "paged" : "vertical"
               )
             }
-            className="rounded-lg border border-white/[0.08] bg-[#0C0E13] px-3 py-1.5 text-xs font-medium text-[#8E96A8] transition-colors duration-200 hover:border-white/[0.16] hover:text-[#F3F5F9]"
+            className="rounded-lg border border-white/[0.08] bg-[#17142E] px-3 py-1.5 text-xs font-medium text-[#A29DC2] transition-colors duration-200 hover:border-white/[0.16] hover:text-[#EDEAF6]"
           >
             Режим: {readerMode === "vertical" ? "Вертикально" : "Постранично"}
           </button>
         </div>
 
-        <div className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#0C0E13] px-3.5 py-2.5 text-xs">
-          <span className="text-[#F3F5F9]">
+        <div className="flex items-center justify-between rounded-md border border-white/[0.08] bg-[#17142E] px-3.5 py-2.5 text-xs">
+          <span className="text-[#EDEAF6]">
             {mangaJumped
-              ? "Читалка манги · Глава 61, стр. 1 / 22"
-              : "Серия 28 завершена · Готов переход к манге"}
+              ? "Читалка манги, Глава 61, стр. 1 / 22"
+              : "Серия 28 завершена, Готов переход к манге"}
           </span>
-          <span className="text-[#8E96A8]">
+          <span className="text-[#A29DC2]">
             {readerMode === "vertical" ? "Лента" : "Страницы"}
           </span>
         </div>
@@ -215,22 +215,22 @@ function InteractivePreviewControls({ featureId }: { featureId: VideoFeatureId }
     };
 
     return (
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#0C0E13] px-3.5 py-2.5">
-        <span className="font-mono-code text-xs text-[#F3F5F9]">
-          syncpai.app/room/KIRA-88 · {roomPaused ? "Пауза" : "Синхронно"}
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-white/[0.08] bg-[#17142E] px-3.5 py-2.5">
+        <span className="font-mono-code text-xs text-[#EDEAF6]">
+          syncpai.app/room/KIRA-88, {roomPaused ? "Пауза" : "Синхронно"}
         </span>
         <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={() => setRoomPaused((p) => !p)}
-            className="rounded-lg border border-white/[0.08] bg-[#13161F] px-2.5 py-1 text-xs font-medium text-[#8E96A8] transition-colors hover:border-white/[0.16] hover:text-[#F3F5F9]"
+            className="rounded-lg border border-white/[0.08] bg-[#211D3F] px-2.5 py-1 text-xs font-medium text-[#A29DC2] transition-colors hover:border-white/[0.16] hover:text-[#EDEAF6]"
           >
             {roomPaused ? "Возобновить" : "Пауза"}
           </button>
           <button
             type="button"
             onClick={handleCopyRoom}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#F25C54] px-2.5 py-1 text-xs font-medium text-[#F3F5F9] transition-colors hover:bg-[#FF6F68]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#3EDBC9] px-2.5 py-1 text-xs font-medium text-[#17142E] transition-colors hover:bg-[#6BE7D9]"
           >
             {roomCopied ? (
               <Check className="h-3 w-3" />
@@ -246,9 +246,9 @@ function InteractivePreviewControls({ featureId }: { featureId: VideoFeatureId }
 
   if (featureId === "profile") {
     const info = {
-      showcase: "Закреплено 4 любимых арта · Публичная витрина открыта",
-      history: "128 просмотренных серий · Прогресс синхронизирован",
-      duo: "Duo-связка: Кира × Рен · 142 дня вместе",
+      showcase: "Закреплено 4 любимых арта, Публичная витрина открыта",
+      history: "128 просмотренных серий, Прогресс синхронизирован",
+      duo: "Duo-связка: Кира × Рен, 142 дня вместе",
     }[profileTab];
 
     return (
@@ -267,15 +267,15 @@ function InteractivePreviewControls({ featureId }: { featureId: VideoFeatureId }
               onClick={() => setProfileTab(pill.id)}
               className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors duration-200 ${
                 profileTab === pill.id
-                  ? "border-[#F25C54] bg-[#F25C54] text-[#F3F5F9]"
-                  : "border-white/[0.08] bg-[#0C0E13] text-[#8E96A8] hover:border-white/[0.16] hover:text-[#F3F5F9]"
+                  ? "border-[#3EDBC9] bg-[#3EDBC9] text-[#17142E]"
+                  : "border-white/[0.08] bg-[#17142E] text-[#A29DC2] hover:border-white/[0.16] hover:text-[#EDEAF6]"
               }`}
             >
               {pill.label}
             </button>
           ))}
         </div>
-        <p className="rounded-xl border border-white/[0.08] bg-[#0C0E13] px-3.5 py-2.5 text-xs text-[#F3F5F9]">
+        <p className="rounded-md border border-white/[0.08] bg-[#17142E] px-3.5 py-2.5 text-xs text-[#EDEAF6]">
           {info}
         </p>
       </div>
@@ -283,12 +283,12 @@ function InteractivePreviewControls({ featureId }: { featureId: VideoFeatureId }
   }
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#0C0E13] px-3.5 py-2.5">
+    <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-white/[0.08] bg-[#17142E] px-3.5 py-2.5">
       <div className="text-xs">
-        <span className="font-medium text-[#F3F5F9]">
+        <span className="font-medium text-[#EDEAF6]">
           Режим «Картинка в картинке»
         </span>
-        <span className="ml-2 text-[#8E96A8]">{votes} голосов</span>
+        <span className="ml-2 text-[#A29DC2]">{votes} голосов</span>
       </div>
       <button
         type="button"
@@ -300,8 +300,8 @@ function InteractivePreviewControls({ featureId }: { featureId: VideoFeatureId }
         }}
         className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors duration-200 ${
           voted
-            ? "border border-white/[0.08] bg-[#13161F] text-[#8E96A8]"
-            : "bg-[#F25C54] text-[#F3F5F9] hover:bg-[#FF6F68]"
+            ? "border border-white/[0.08] bg-[#211D3F] text-[#A29DC2]"
+            : "bg-[#3EDBC9] text-[#17142E] hover:bg-[#6BE7D9]"
         }`}
       >
         {voted ? "Голос учтён" : "Поддержать идею"}
@@ -315,7 +315,7 @@ function VideoStagePlayer({ feature }: { feature: VideoFeatureTab }) {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0C0E13]">
+    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md border border-white/[0.08] bg-[#17142E]">
       {!videoFailed ? (
         <video
           key={feature.videoSrc}
@@ -332,31 +332,31 @@ function VideoStagePlayer({ feature }: { feature: VideoFeatureTab }) {
           className="relative flex h-full w-full flex-col justify-between p-5 sm:p-7"
           style={{
             background:
-              "radial-gradient(360px circle at 82% 76%, rgba(242, 92, 84, 0.1), transparent 65%), linear-gradient(160deg, #1A1E29 0%, #0C0E13 100%)",
+              "radial-gradient(360px circle at 82% 76%, rgba(62, 219, 201, 0.1), transparent 65%), linear-gradient(160deg, #2B2650 0%, #17142E 100%)",
           }}
         >
           <div className="relative z-10 flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#13161F] px-3 py-1 text-xs font-medium text-[#8E96A8]">
-              <Film className="h-3.5 w-3.5 text-[#F3F5F9]" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#211D3F] px-3 py-1 text-xs font-medium text-[#A29DC2]">
+              <Film className="h-3.5 w-3.5 text-[#EDEAF6]" />
               <span>Превью функции</span>
             </span>
-            <span className="text-xs font-medium text-[#8E96A8]">
+            <span className="text-xs font-medium text-[#A29DC2]">
               {feature.tabLabel}
             </span>
           </div>
 
           <div className="relative z-10 my-auto flex flex-col items-center gap-5 py-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-md text-center sm:text-left">
-              <h3 className="font-display text-xl font-bold leading-snug text-[#F3F5F9] sm:text-2xl">
+              <h3 className="font-display text-xl font-bold leading-snug text-[#EDEAF6] sm:text-2xl">
                 {feature.headline}
               </h3>
-              <p className="mt-2.5 text-xs leading-relaxed text-[#8E96A8] sm:text-sm">
+              <p className="mt-2.5 text-xs leading-relaxed text-[#A29DC2] sm:text-sm">
                 {feature.description}
               </p>
             </div>
 
             <motion.div
-              animate={prefersReducedMotion ? undefined : { y: [-5, 5, -5] }}
+              animate={prefersReducedMotion ? undefined : undefined}
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
               className="h-32 w-32 shrink-0 sm:h-40 sm:w-40"
             >
@@ -364,9 +364,9 @@ function VideoStagePlayer({ feature }: { feature: VideoFeatureTab }) {
             </motion.div>
           </div>
 
-          <div className="relative z-10 flex items-center justify-between border-t border-white/[0.08] pt-3 text-xs text-[#8E96A8]">
-            <span>SyncPai · Android и Windows</span>
-            <span className="font-mono-code text-[#F3F5F9]">Full HD</span>
+          <div className="relative z-10 flex items-center justify-between border-t border-white/[0.08] pt-3 text-xs text-[#A29DC2]">
+            <span>SyncPai, Android и Windows</span>
+            <span className="font-mono-code text-[#EDEAF6]">Full HD</span>
           </div>
         </div>
       )}
@@ -388,12 +388,12 @@ export function CoreFeaturesShowcase() {
       <SectionReveal className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <RevealItem role="headline">
-            <h2 className="font-display text-3xl font-bold tracking-[-0.025em] text-[#F3F5F9] sm:text-5xl">
+            <h2 className="font-display text-3xl font-bold text-[#EDEAF6] sm:text-5xl">
               Всё, что умеет SyncPai
             </h2>
           </RevealItem>
           <RevealItem role="description">
-            <p className="mt-3 text-base text-[#8E96A8] sm:text-lg">
+            <p className="mt-3 text-base text-[#A29DC2] sm:text-lg">
               Выбери нужную возможность и протестируй интерактивные режимы прямо
               в окне превью.
             </p>
@@ -421,10 +421,10 @@ export function CoreFeaturesShowcase() {
                     whileTap={{ scale: 0.98 }}
                     transition={{ duration: 0.2, ease: SMOOTH_EASE }}
                     onClick={() => setActiveId(feature.id)}
-                    className={`relative w-full overflow-hidden rounded-2xl border px-4 py-4 text-left transition-colors duration-200 sm:px-5 ${
+                    className={`relative w-full overflow-hidden rounded-md border px-4 py-4 text-left transition-colors duration-200 sm:px-5 ${
                       isSelected
-                        ? "border-white/[0.12] text-[#F3F5F9]"
-                        : "border-white/[0.08] bg-transparent text-[#8E96A8] hover:border-white/[0.16] hover:bg-[#13161F]/55 hover:text-[#F3F5F9]"
+                        ? "border-white/[0.12] text-[#EDEAF6]"
+                        : "border-white/[0.08] bg-transparent text-[#A29DC2] hover:border-white/[0.16] hover:bg-[#211D3F]/55 hover:text-[#EDEAF6]"
                     }`}
                   >
                     {isSelected && (
@@ -435,23 +435,23 @@ export function CoreFeaturesShowcase() {
                           stiffness: 360,
                           damping: 32,
                         }}
-                        className="pointer-events-none absolute inset-0 rounded-2xl bg-[#13161F]"
+                        className="pointer-events-none absolute inset-0 rounded-md bg-[#211D3F]"
                       >
-                        <span className="absolute top-3 bottom-3 left-0 w-[3px] rounded-r-full bg-[#F25C54]" />
+                        <span className="absolute top-3 bottom-3 left-0 w-[3px] rounded-r-full bg-[#3EDBC9]" />
                       </motion.div>
                     )}
 
                     <div className="relative z-10 flex items-center gap-3">
                       <span
-                        className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border transition-colors duration-200 ${
+                        className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border transition-colors duration-200 ${
                           isSelected
-                            ? "border-[#F25C54]/40 bg-[#F25C54]/12 text-[#F25C54]"
-                            : "border-white/[0.08] bg-[#13161F] text-[#8E96A8]"
+                            ? "border-[#3EDBC9]/40 bg-[#3EDBC9]/12 text-[#3EDBC9]"
+                            : "border-white/[0.08] bg-[#211D3F] text-[#A29DC2]"
                         }`}
                       >
                         <Icon className="h-4 w-4" />
                       </span>
-                      <span className="font-display text-base font-bold text-[#F3F5F9]">
+                      <span className="font-display text-base font-bold text-[#EDEAF6]">
                         {feature.tabLabel}
                       </span>
                     </div>
@@ -461,7 +461,7 @@ export function CoreFeaturesShowcase() {
                         initial={{ opacity: 0, y: 4 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.24, ease: SMOOTH_EASE }}
-                        className="relative z-10 mt-2.5 pl-11 text-xs leading-relaxed text-[#8E96A8] sm:text-sm"
+                        className="relative z-10 mt-2.5 pl-11 text-xs leading-relaxed text-[#A29DC2] sm:text-sm"
                       >
                         {feature.description}
                       </motion.p>
@@ -473,22 +473,23 @@ export function CoreFeaturesShowcase() {
 
             {/* Right: SpotlightCard Interactive Preview (Zero Duplicate Copy) */}
             <div className="lg:col-span-7">
-              <SpotlightCard className="rounded-2xl border border-white/[0.08] bg-[#13161F] p-4 hover:border-white/[0.16] sm:p-6">
+              <SpotlightCard className="rounded-md border border-white/[0.08] bg-[#211D3F] p-4 hover:border-white/[0.16] sm:p-6">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={current.id}
                     initial={
                       prefersReducedMotion
                         ? { opacity: 0 }
-                        : { opacity: 0, y: 12, scale: 0.985 }
+                        : { opacity: 1, clipPath: "polygon(108% 0, 108% 0, 100% 100%, 100% 100%)" }
                     }
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    // смена панели — косой «перелист», как переход между кадрами манги
+                    animate={{ opacity: 1, clipPath: "polygon(0 0, 108% 0, 100% 100%, -8% 100%)" }}
                     exit={
                       prefersReducedMotion
                         ? { opacity: 0 }
-                        : { opacity: 0, y: -10, scale: 0.99 }
+                        : { opacity: 1, clipPath: "polygon(0 0, 0 0, -8% 100%, -8% 100%)" }
                     }
-                    transition={{ duration: 0.28, ease: SMOOTH_EASE }}
+                    transition={{ duration: 0.32, ease: [0.7, 0, 0.3, 1] }}
                     className="space-y-4"
                   >
                     <VideoStagePlayer feature={current} />
