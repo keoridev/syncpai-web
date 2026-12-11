@@ -96,12 +96,12 @@ export function InstallGuide({ os }: InstallGuideProps) {
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
             <RevealItem role="headline">
-              <h2 className="font-display text-3xl font-bold tracking-[-0.025em] text-[#F3F5F9] sm:text-4xl">
+              <h2 className="font-display text-3xl font-bold text-[#EDEAF6] sm:text-4xl">
                 Как установить за минуту
               </h2>
             </RevealItem>
             <RevealItem role="description">
-              <p className="mt-2.5 max-w-lg text-base text-[#8E96A8]">
+              <p className="mt-2.5 max-w-lg text-base text-[#A29DC2]">
                 Три коротких шага для Android и Windows, если система спросит
                 подтверждение запуска.
               </p>
@@ -113,7 +113,7 @@ export function InstallGuide({ os }: InstallGuideProps) {
             <div
               role="tablist"
               aria-label="Выбор инструкции по платформе"
-              className="inline-flex shrink-0 gap-1 rounded-full border border-white/[0.08] bg-[#13161F] p-1"
+              className="inline-flex shrink-0 gap-1 rounded-full border border-white/[0.08] bg-[#211D3F] p-1"
             >
               {(
                 [
@@ -137,8 +137,8 @@ export function InstallGuide({ os }: InstallGuideProps) {
                     onClick={() => handleTabChange(tab.id)}
                     className={`relative inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium transition-colors duration-200 sm:text-sm ${
                       isSelected
-                        ? "text-[#F3F5F9]"
-                        : "text-[#8E96A8] hover:text-[#F3F5F9]"
+                        ? "text-[#17142E]"
+                        : "text-[#A29DC2] hover:text-[#EDEAF6]"
                     }`}
                   >
                     {isSelected && (
@@ -149,7 +149,7 @@ export function InstallGuide({ os }: InstallGuideProps) {
                           stiffness: 400,
                           damping: 32,
                         }}
-                        className="absolute inset-0 rounded-full bg-[#F25C54]"
+                        className="absolute inset-0 rounded-full bg-[#3EDBC9]"
                       />
                     )}
                     <Icon className="relative z-10 h-4 w-4" />
@@ -210,18 +210,18 @@ export function InstallGuide({ os }: InstallGuideProps) {
                       <div className="flex items-center gap-4">
                         <span
                           className={`font-mono-code text-sm font-semibold transition-colors duration-200 ${
-                            isOpen ? "text-[#F3F5F9]" : "text-[#8E96A8]"
+                            isOpen ? "text-[#EDEAF6]" : "text-[#A29DC2]"
                           }`}
                         >
                           {step.number}
                         </span>
-                        <span className="font-display text-base font-bold text-[#F3F5F9] sm:text-lg">
+                        <span className="font-display text-base font-bold text-[#EDEAF6] sm:text-lg">
                           {step.title}
                         </span>
                       </div>
                       <ChevronDown
-                        className={`h-4 w-4 shrink-0 text-[#8E96A8] transition-transform duration-200 ${
-                          isOpen ? "rotate-180 text-[#F3F5F9]" : ""
+                        className={`h-4 w-4 shrink-0 text-[#A29DC2] transition-transform duration-200 ${
+                          isOpen ? "rotate-180 text-[#EDEAF6]" : ""
                         }`}
                       />
                     </button>
@@ -236,10 +236,10 @@ export function InstallGuide({ os }: InstallGuideProps) {
                           className="overflow-hidden"
                         >
                           <div className="pb-6 pl-9">
-                            <p className="max-w-2xl text-sm leading-relaxed text-[#8E96A8] sm:text-base">
+                            <p className="max-w-2xl text-sm leading-relaxed text-[#A29DC2] sm:text-base">
                               {step.description}
                             </p>
-                            <p className="mt-3 text-xs font-medium text-[#F3F5F9]/80">
+                            <p className="mt-3 text-xs font-medium text-[#EDEAF6]/80">
                               {step.hint}
                             </p>
                           </div>

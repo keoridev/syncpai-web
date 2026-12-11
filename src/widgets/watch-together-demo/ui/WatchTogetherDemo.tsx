@@ -205,7 +205,7 @@ export function WatchTogetherDemo() {
         kind: "message",
         user: "Вы",
         initials: "ВЫ",
-        platform: "Сейчас",
+        platform: "этого устройства",
         text: `Синхронно на ${tc} — идеальный момент!`,
         timecode: tc,
       },
@@ -225,12 +225,12 @@ export function WatchTogetherDemo() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <RevealItem role="headline">
-              <h2 className="font-display text-3xl font-bold tracking-[-0.025em] text-[#F3F5F9] sm:text-5xl">
+              <h2 className="font-display text-3xl font-bold text-[#EDEAF6] sm:text-5xl">
                 Смотрите вместе, секунда в секунду
               </h2>
             </RevealItem>
             <RevealItem role="description">
-              <p className="mt-4 text-base leading-relaxed text-[#8E96A8] sm:text-lg">
+              <p className="mt-4 text-base leading-relaxed text-[#A29DC2] sm:text-lg">
                 Создай комнату за пару секунд и позови друзей. Пауза, перемотка,
                 смена серии, чат и стикеры Пай-тян работают синхронно на Android
                 и Windows.
@@ -240,15 +240,15 @@ export function WatchTogetherDemo() {
                 {FRIENDS.map((friend) => (
                   <div
                     key={friend.name}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#13161F] py-1 pr-3 pl-1.5"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#211D3F] py-1 pr-3 pl-1.5"
                   >
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full border border-white/[0.1] bg-[#1A1E29] text-[10px] font-semibold text-[#F3F5F9]">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full border border-white/[0.1] bg-[#2B2650] text-[10px] font-semibold text-[#EDEAF6]">
                       {friend.initials}
                     </span>
-                    <span className="text-xs font-medium text-[#F3F5F9]">
+                    <span className="text-xs font-medium text-[#EDEAF6]">
                       {friend.name}
                     </span>
-                    <span className="text-[11px] text-[#8E96A8]">
+                    <span className="text-[11px] text-[#A29DC2]">
                       {friend.device}
                     </span>
                   </div>
@@ -263,7 +263,7 @@ export function WatchTogetherDemo() {
           >
             <motion.div style={{ y: mascotParallaxY }}>
               <motion.div
-                animate={prefersReducedMotion ? undefined : { y: [-5, 5, -5] }}
+                animate={undefined}
                 transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
               >
                 <PaiMascot variant="watch" className="h-auto w-full" />
@@ -276,40 +276,40 @@ export function WatchTogetherDemo() {
           <div className="relative mt-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Watch Together SpotlightCard Player */}
             <div className="relative lg:col-span-7">
-              <SpotlightCard className="rounded-2xl border border-white/[0.08] bg-[#13161F] hover:border-white/[0.16]">
+              <SpotlightCard className="rounded-md border border-white/[0.08] bg-[#211D3F] hover:border-white/[0.16]">
                 <div
                   className="relative flex aspect-[16/10] w-full flex-col justify-between p-5 sm:p-6"
                   style={{
                     background:
-                      "radial-gradient(380px circle at 80% 74%, rgba(242, 92, 84, 0.1), transparent 65%), linear-gradient(160deg, #1A1E29 0%, #0C0E13 100%)",
+                      "radial-gradient(380px circle at 80% 74%, rgba(62, 219, 201, 0.1), transparent 65%), linear-gradient(160deg, #2B2650 0%, #17142E 100%)",
                   }}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <span
                         className={`h-2 w-2 rounded-full transition-colors duration-200 ${
-                          isPlaying ? "bg-[#F25C54]" : "bg-[#8E96A8]"
+                          isPlaying ? "bg-[#3EDBC9]" : "bg-[#A29DC2]"
                         }`}
                       />
-                      <span className="text-xs font-medium text-[#F3F5F9]">
+                      <span className="text-xs font-medium text-[#EDEAF6]">
                         {isPlaying
-                          ? "Идёт просмотр · 4 участника"
-                          : "На паузе · 4 участника"}
+                          ? "Идёт просмотр, в комнате четверо"
+                          : "На паузе, в комнате четверо"}
                       </span>
                     </div>
-                    <span className="font-mono-code rounded-md border border-white/[0.08] bg-[#0C0E13]/85 px-2.5 py-1 text-[11px] text-[#8E96A8]">
+                    <span className="font-mono-code rounded-md border border-white/[0.08] bg-[#17142E]/85 px-2.5 py-1 text-[11px] text-[#A29DC2]">
                       Full HD
                     </span>
                   </div>
 
                   <div className="my-auto py-4">
-                    <p className="text-xs font-medium text-[#8E96A8]">
-                      Серия 8 · Выбор озвучки и субтитров
+                    <p className="text-xs font-medium text-[#A29DC2]">
+                      Серия 8, озвучка на выбор
                     </p>
-                    <h3 className="mt-1 font-display text-2xl font-bold text-[#F3F5F9] sm:text-3xl">
+                    <h3 className="mt-1 font-display text-2xl font-bold text-[#EDEAF6] sm:text-3xl">
                       Подземелье вкусностей
                     </h3>
-                    <p className="mt-2 max-w-md text-xs leading-relaxed text-[#8E96A8] sm:text-sm">
+                    <p className="mt-2 max-w-md text-xs leading-relaxed text-[#A29DC2] sm:text-sm">
                       {isPlaying
                         ? "Таймкод идёт в реальном времени — попробуй поставить паузу или отправить стикер-реакцию ниже."
                         : "Комната на паузе — событие синхронизации сразу появилось в чате у всех участников."}
@@ -340,7 +340,7 @@ export function WatchTogetherDemo() {
                             ease: [0.22, 1, 0.36, 1],
                             times: [0, 0.14, 0.76, 1],
                           }}
-                          className="absolute inline-flex items-center gap-2 rounded-full border border-white/[0.14] bg-[#13161F]/95 py-1 pr-3 pl-1.5 backdrop-blur-md"
+                          className="absolute inline-flex items-center gap-2 rounded-full border border-white/[0.14] bg-[#211D3F]/95 py-1 pr-3 pl-1.5 backdrop-blur-md"
                         >
                           <img
                             src={BRAND_ASSETS.stickers[item.sticker]}
@@ -348,7 +348,7 @@ export function WatchTogetherDemo() {
                             className="h-7 w-7 rounded-full object-cover"
                             draggable={false}
                           />
-                          <span className="text-xs font-medium text-[#F3F5F9]">
+                          <span className="text-xs font-medium text-[#EDEAF6]">
                             {item.label}
                           </span>
                         </motion.div>
@@ -359,30 +359,30 @@ export function WatchTogetherDemo() {
                   {/* Active Coral Progress Bar */}
                   <div>
                     <div className="mb-2 flex items-center justify-between font-mono-code text-xs">
-                      <span className="text-[#F3F5F9]">
+                      <span className="text-[#EDEAF6]">
                         {formatTimecode(seconds)}
                       </span>
-                      <span className="text-[#8E96A8]">24:10</span>
+                      <span className="text-[#A29DC2]">24:10</span>
                     </div>
                     <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.12]">
                       <motion.div
                         animate={{ width: `${progressPercent}%` }}
                         transition={{ duration: 0.35, ease: "linear" }}
-                        className="h-full rounded-full bg-[#F25C54]"
+                        className="h-full rounded-full bg-[#3EDBC9]"
                       />
                     </div>
                   </div>
                 </div>
 
                 {/* Controls + 5 Distinct Clickable Reaction Pills */}
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] bg-[#13161F] px-5 py-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] bg-[#211D3F] px-5 py-3.5">
                   <div className="flex items-center gap-2.5">
                     <motion.button
                       type="button"
                       whileTap={{ scale: 0.98 }}
                       transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                       onClick={handleTogglePlay}
-                      className="inline-flex items-center gap-2 rounded-xl bg-[#F25C54] px-4 py-2 text-xs font-medium text-[#F3F5F9] transition-colors duration-200 hover:bg-[#FF6F68]"
+                      className="inline-flex items-center gap-2 rounded-md bg-[#3EDBC9] px-4 py-2 text-xs font-medium text-[#17142E] transition-colors duration-200 hover:bg-[#6BE7D9]"
                     >
                       {isPlaying ? (
                         <>
@@ -400,7 +400,7 @@ export function WatchTogetherDemo() {
                     <button
                       type="button"
                       onClick={handleResetTo1428}
-                      className="inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium text-[#8E96A8] transition-colors duration-200 hover:bg-[#1A1E29] hover:text-[#F3F5F9]"
+                      className="inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-xs font-medium text-[#A29DC2] transition-colors duration-200 hover:bg-[#2B2650] hover:text-[#EDEAF6]"
                     >
                       <RotateCcw className="h-3.5 w-3.5" />
                       <span>К 14:28</span>
@@ -417,7 +417,7 @@ export function WatchTogetherDemo() {
                         onClick={() => spawnReaction(btn.key, btn.label)}
                         title={btn.label}
                         aria-label={`Отправить реакцию: ${btn.label}`}
-                        className="h-9 w-9 overflow-hidden rounded-xl border border-white/[0.08] bg-[#0C0E13] p-0.5 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#1A1E29]"
+                        className="h-9 w-9 overflow-hidden rounded-md border border-white/[0.08] bg-[#17142E] p-0.5 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#2B2650]"
                       >
                         <img
                           src={BRAND_ASSETS.stickers[btn.key]}
@@ -436,10 +436,10 @@ export function WatchTogetherDemo() {
             <div className="flex flex-col justify-between lg:col-span-5 lg:border-l lg:border-white/[0.08] lg:pl-8">
               <div>
                 <div className="flex items-center justify-between border-b border-white/[0.08] pb-3.5">
-                  <h3 className="font-display text-lg font-bold text-[#F3F5F9]">
+                  <h3 className="font-display text-lg font-bold text-[#EDEAF6]">
                     Живой чат комнаты
                   </h3>
-                  <span className="font-mono-code text-xs text-[#8E96A8]">
+                  <span className="font-mono-code text-xs text-[#A29DC2]">
                     {formatTimecode(seconds)}
                   </span>
                 </div>
@@ -458,13 +458,13 @@ export function WatchTogetherDemo() {
                             duration: 0.22,
                             ease: [0.22, 1, 0.36, 1],
                           }}
-                          className="flex items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#13161F] px-3 py-2 text-xs text-[#8E96A8]"
+                          className="speech-event flex items-center justify-between gap-2 px-3 py-2 text-xs text-[#A29DC2]"
                         >
                           <span className="inline-flex items-center gap-2">
-                            <Activity className="h-3.5 w-3.5 shrink-0 text-[#F25C54]" />
-                            <span className="text-[#F3F5F9]">{msg.text}</span>
+                            <Activity className="h-3.5 w-3.5 shrink-0 text-[#3EDBC9]" />
+                            <span className="text-[#EDEAF6]">{msg.text}</span>
                           </span>
-                          <span className="font-mono-code shrink-0 text-[11px] text-[#8E96A8]">
+                          <span className="font-mono-code shrink-0 text-[11px] text-[#A29DC2]">
                             {msg.timecode}
                           </span>
                         </motion.div>
@@ -472,34 +472,27 @@ export function WatchTogetherDemo() {
                         <motion.div
                           key={msg.id}
                           layout
-                          initial={{ opacity: 0, y: 12 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -8 }}
-                          transition={{
-                            duration: 0.25,
-                            ease: [0.22, 1, 0.36, 1],
-                          }}
-                          className="flex items-start gap-3 border-b border-white/[0.08] pb-3.5 last:border-b-0"
+                          initial={
+                            prefersReducedMotion
+                              ? { opacity: 0 }
+                              : { opacity: 0, scale: 0.5 }
+                          }
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.8, transition: { duration: 0.15 } }}
+                          transition={{ type: "spring", stiffness: 520, damping: 22 }}
+                          style={{ transformOrigin: "0% 100%" }}
+                          className="flex items-end gap-3"
                         >
-                          <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/[0.1] bg-[#1A1E29] text-[11px] font-semibold text-[#F3F5F9]">
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-[#0B0A1A] bg-[#3EDBC9] text-[11px] font-bold text-[#17142E]">
                             {msg.initials}
                           </span>
 
                           <div className="min-w-0 flex-1">
-                            <div className="flex items-center justify-between gap-2">
-                              <div className="flex items-center gap-2">
-                                <span className="text-sm font-medium text-[#F3F5F9]">
-                                  {msg.user}
-                                </span>
-                                <span className="text-xs text-[#8E96A8]">
-                                  · {msg.platform}
-                                </span>
-                              </div>
-                              <span className="font-mono-code text-[11px] text-[#8E96A8]">
-                                {msg.timecode}
-                              </span>
-                            </div>
-                            <p className="mt-1 text-sm leading-relaxed text-[#8E96A8]">
+                            <p className="mb-1 pl-1 text-xs text-[#A29DC2]">
+                              <span className="font-semibold text-[#EDEAF6]">{msg.user}</span>{" "}
+                              с {msg.platform}, на {msg.timecode}
+                            </p>
+                            <p className="speech inline-block px-3.5 py-2 text-sm leading-snug font-medium">
                               {msg.text}
                             </p>
                           </div>
@@ -515,9 +508,9 @@ export function WatchTogetherDemo() {
                 whileTap={{ scale: 0.98 }}
                 transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                 onClick={handleSendUserMessage}
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/[0.08] bg-[#13161F] px-4 py-3 text-sm font-medium text-[#F3F5F9] transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#1A1E29]"
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md border border-white/[0.08] bg-[#211D3F] px-4 py-3 text-sm font-medium text-[#EDEAF6] transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#2B2650]"
               >
-                <Send className="h-4 w-4 text-[#8E96A8]" />
+                <Send className="h-4 w-4 text-[#A29DC2]" />
                 <span>Отправить сообщение и реакцию</span>
               </motion.button>
             </div>

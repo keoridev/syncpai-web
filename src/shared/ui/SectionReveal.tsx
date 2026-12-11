@@ -1,8 +1,6 @@
 import type { ReactNode } from "react";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 
-const SMOOTH_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-
 export type RevealRole =
   | "eyebrow"
   | "headline"
@@ -26,7 +24,7 @@ export function SectionReveal({ children, className }: SectionRevealProps) {
       variants={SECTION_VARIANTS}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.18 }}
+      viewport={{ once: true, amount: 0.15 }}
       className={className}
     >
       {children}
@@ -40,66 +38,67 @@ interface RevealItemProps {
   className?: string;
 }
 
+const FADE: Variants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { duration: 0.3, ease: "easeOut" } },
+};
+
+/*
+  Заголовок проявляется как мазок кисти слева направо (clip-path),
+  маскот выпрыгивает с перелётом, всё остальное — просто проявление.
+  Никаких blur и одинаковых «выездов снизу» на каждой секции.
+*/
+const ROLE_VARIANTS: Record<RevealRole, Variants> = {
+  eyebrow: FADE,
+  description: {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { duration: 0.4, delay: 0.25, ease: "easeOut" },
+    },
+  },
+  headline: {
+    hidden: { clipPath: "inset(-10% 100% -10% 0%)" },
+    visible: {
+      clipPath: "inset(-10% 0% -10% 0%)",
+      transition: { duration: 0.55, ease: [0.65, 0, 0.35, 1] },
+    },
+  },
+  stage: {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { duration: 0.5, delay: 0.15, ease: "easeOut" },
+    },
+  },
+  mascot: {
+    hidden: { opacity: 0, y: 40, scaleY: 0.85, scaleX: 1.1 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      scaleY: 1,
+      scaleX: 1,
+      transition: {
+        type: "spring",
+        stiffness: 520,
+        damping: 14,
+        mass: 0.8,
+        delay: 0.35,
+      },
+    },
+  },
+};
+
 export function RevealItem({ role, children, className }: RevealItemProps) {
   const prefersReducedMotion = useReducedMotion();
-
-  const variants: Variants = prefersReducedMotion
-    ? {
-        hidden: { opacity: 0 },
-        visible: {
-          opacity: 1,
-          transition: { duration: 0.25, ease: SMOOTH_EASE },
-        },
-      }
-    : role === "eyebrow"
-      ? {
-          hidden: { opacity: 0, y: 10 },
-          visible: {
-            opacity: 1,
-            y: 0,
-            transition: { duration: 0.4, delay: 0, ease: SMOOTH_EASE },
-          },
-        }
-      : role === "headline"
-        ? {
-            hidden: { opacity: 0, y: 22, filter: "blur(4px)" },
-            visible: {
-              opacity: 1,
-              y: 0,
-              filter: "blur(0px)",
-              transition: { duration: 0.52, delay: 0.06, ease: SMOOTH_EASE },
-            },
-          }
-        : role === "description"
-          ? {
-              hidden: { opacity: 0, y: 16 },
-              visible: {
-                opacity: 1,
-                y: 0,
-                transition: { duration: 0.48, delay: 0.12, ease: SMOOTH_EASE },
-              },
-            }
-          : role === "stage"
-            ? {
-                hidden: { opacity: 0, y: 20, scale: 0.97 },
-                visible: {
-                  opacity: 1,
-                  y: 0,
-                  scale: 1,
-                  transition: { duration: 0.54, delay: 0.18, ease: SMOOTH_EASE },
-                },
-              }
-            : {
-                hidden: { opacity: 0, x: 18 },
-                visible: {
-                  opacity: 1,
-                  x: 0,
-                  transition: { duration: 0.52, delay: 0.26, ease: SMOOTH_EASE },
-                },
-              };
+  const variants = prefersReducedMotion ? FADE : ROLE_VARIANTS[role];
 
   return (
-    <motion.div variants={variants} className={className}>
+    <motion.div
+      variants={variants}
+      className={className}
+      style={role === "mascot" ? { transformOrigin: "50% 100%" } : undefined}
+    >
       {children}
     </motion.div>
   );

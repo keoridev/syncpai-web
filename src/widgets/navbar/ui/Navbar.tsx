@@ -85,18 +85,18 @@ export function Navbar({
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-white/[0.08] bg-[#0C0E13]/92 backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full border-b border-white/[0.08] bg-[#17142E]/92 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a
           href="#top"
           onClick={(e) => scrollToSection(e, "top")}
-          className="flex items-center gap-2.5 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F25C54]"
+          className="flex items-center gap-2.5 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3EDBC9]"
         >
           <SyncPaiLogo className="h-8 w-8 shrink-0" />
-          <span className="font-display text-lg font-bold tracking-tight text-[#F3F5F9]">
+          <span className="font-display text-lg font-bold tracking-tight text-[#EDEAF6]">
             SyncPai
           </span>
-          <span className="font-mono-code hidden rounded-md border border-white/[0.08] bg-[#13161F] px-2 py-0.5 text-[11px] font-medium text-[#8E96A8] sm:inline-flex">
+          <span className="font-mono-code hidden rounded-md border border-white/[0.08] bg-[#211D3F] px-2 py-0.5 text-[11px] font-medium text-[#A29DC2] sm:inline-flex">
             {latestVersion}
           </span>
         </a>
@@ -114,8 +114,8 @@ export function Navbar({
                 onClick={(e) => scrollToSection(e, link.id)}
                 className={`relative py-1.5 text-sm font-medium transition-colors duration-200 ${
                   isActive
-                    ? "text-[#F3F5F9]"
-                    : "text-[#8E96A8] hover:text-[#F3F5F9]"
+                    ? "text-[#EDEAF6]"
+                    : "text-[#A29DC2] hover:text-[#EDEAF6]"
                 }`}
               >
                 <span>{link.label}</span>
@@ -127,7 +127,7 @@ export function Navbar({
                       stiffness: 380,
                       damping: 32,
                     }}
-                    className="absolute right-0 -bottom-0.5 left-0 h-[2px] rounded-full bg-[#F25C54]"
+                    className="absolute right-0 -bottom-0.5 left-0 h-[2px] rounded-full bg-[#3EDBC9]"
                   />
                 )}
               </a>
@@ -147,7 +147,7 @@ export function Navbar({
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-[#13161F] text-[#F3F5F9] transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#1A1E29] md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/[0.08] bg-[#211D3F] text-[#EDEAF6] transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#2B2650] md:hidden"
             aria-label={mobileOpen ? "Закрыть меню" : "Открыть меню"}
             aria-expanded={mobileOpen}
           >
@@ -167,7 +167,7 @@ export function Navbar({
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-white/[0.08] bg-[#0C0E13] md:hidden"
+            className="overflow-hidden border-t border-white/[0.08] bg-[#17142E] md:hidden"
           >
             <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4">
               {NAV_LINKS.map((link) => {
@@ -179,8 +179,8 @@ export function Navbar({
                     onClick={(e) => scrollToSection(e, link.id)}
                     className={`rounded-lg px-3 py-2.5 text-sm font-medium transition-colors duration-200 ${
                       isActive
-                        ? "bg-[#13161F] text-[#F3F5F9]"
-                        : "text-[#8E96A8] hover:bg-[#13161F] hover:text-[#F3F5F9]"
+                        ? "bg-[#211D3F] text-[#EDEAF6]"
+                        : "text-[#A29DC2] hover:bg-[#211D3F] hover:text-[#EDEAF6]"
                     }`}
                   >
                     {link.label}
