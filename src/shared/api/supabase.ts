@@ -6,6 +6,7 @@ export interface PlatformRelease {
   platform: PlatformKey;
   latestVersion: string;
   downloadUrl: string;
+  // Пустая строка = данных нет, такие поля на сайте не показываются
   releaseDate: string;
   fileSize: string;
   checksum: string;
@@ -19,10 +20,6 @@ export interface ReleasesMap {
   source: "supabase" | "fallback";
 }
 
-function getTodayIsoDate(): string {
-  return new Date().toISOString().slice(0, 10);
-}
-
 export const DEFAULT_RELEASES: ReleasesMap = {
   source: "fallback",
   android: {
@@ -30,9 +27,9 @@ export const DEFAULT_RELEASES: ReleasesMap = {
     latestVersion: "v1.0.2",
     downloadUrl:
       "https://github.com/keoridev/syncpai-releases/releases/latest/download/SyncPai-arm64.apk",
-    releaseDate: getTodayIsoDate(),
-    fileSize: "42.8 MB",
-    checksum: "8f4c9a2e1b7d03c6e5a84f92d1c0b3e7",
+    releaseDate: "",
+    fileSize: "",
+    checksum: "",
     changelog: [
       "Ускорена синхронизация совместных комнат даже при нестабильном мобильном интернете.",
       "Плавное воспроизведение в Full HD с пониженным расходом заряда батареи.",
@@ -46,9 +43,9 @@ export const DEFAULT_RELEASES: ReleasesMap = {
     latestVersion: "v1.0.2",
     downloadUrl:
       "https://github.com/keoridev/syncpai-releases/releases/latest/download/SyncPai-Setup.exe",
-    releaseDate: getTodayIsoDate(),
-    fileSize: "64.2 MB",
-    checksum: "3b91e7f4a20d8c51f6e29a4b7d80c1e4",
+    releaseDate: "",
+    fileSize: "",
+    checksum: "",
     changelog: [
       "Мгновенный запуск серий в Full HD и удобные горячие клавиши для управления комнатой.",
       "Добавлены Duo-профили, витрины любимых тайтлов и живой статус просмотра друзей.",
@@ -122,7 +119,7 @@ function parseChangelog(
   return lines.length > 0 ? lines : fallback;
 }
 
-function normalizeDate(raw?: string | null, fallback = getTodayIsoDate()): string {
+function normalizeDate(raw?: string | null, fallback = ""): string {
   if (!raw) return fallback;
   const parsed = new Date(raw);
   if (Number.isNaN(parsed.getTime())) return raw;

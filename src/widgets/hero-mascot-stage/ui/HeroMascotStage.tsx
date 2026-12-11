@@ -138,14 +138,14 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
       <div className="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
         {/* Текст */}
         <div className="lg:col-span-5">
-          <p className="mb-6 text-sm text-[#A29DC2]">
+          <p className="mb-6 text-sm text-[#9AABB8]">
             SyncPai для Android и Windows, версия{" "}
-            <span className="font-mono-code text-[#EDEAF6]">
+            <span className="font-mono-code text-[#F3ECE6]">
               {primaryRelease.latestVersion}
             </span>
           </p>
 
-          <h1 className="font-display text-[clamp(2.1rem,3.9vw,3.4rem)] leading-[1.1] whitespace-nowrap text-[#EDEAF6]">
+          <h1 className="font-display text-[clamp(2.1rem,3.9vw,3.4rem)] leading-[1.1] whitespace-nowrap text-[#F3ECE6]">
             {["Смотри аниме,", "читай мангу,", "зови друзей."].map((line, i) => (
               <motion.span
                 key={line}
@@ -167,7 +167,7 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.45 }}
-            className="mt-6 max-w-md text-base leading-relaxed text-[#A29DC2] sm:text-lg"
+            className="mt-6 max-w-md text-base leading-relaxed text-[#9AABB8] sm:text-lg"
           >
             Тайтлы в Full HD, читалка манги и комнаты, где пауза и перемотка
             происходят у всех сразу. Бесплатно и без рекламы.
@@ -194,7 +194,7 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
 
             <a
               href={secondaryRelease.downloadUrl}
-              className="inline-flex items-center gap-2 py-2 text-sm font-medium text-[#A29DC2] underline decoration-[#A29DC2]/40 decoration-wavy decoration-1 underline-offset-[6px] transition-colors hover:text-[#EDEAF6] hover:decoration-[#3EDBC9]"
+              className="inline-flex items-center gap-2 py-2 text-sm font-medium text-[#9AABB8] underline decoration-[#9AABB8]/40 decoration-wavy decoration-1 underline-offset-[6px] transition-colors hover:text-[#F3ECE6] hover:decoration-[#3FE3CF]"
             >
               {isAndroid ? (
                 <WindowsIcon className="h-4 w-4" />
@@ -204,6 +204,19 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
               <span>{isAndroid ? "или версия для Windows" : "или APK для Android"}</span>
             </a>
           </motion.div>
+
+          {os !== "android" && os !== "windows" && (
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.4, delay: 0.7 }}
+              className="mt-5 max-w-md border-l-2 border-[#FF8A80] pl-3 text-sm leading-relaxed text-[#9AABB8]"
+            >
+              {os === "apple"
+                ? "На iPhone и Mac SyncPai пока не работает. Есть версии для Android и Windows: ссылку можно открыть на другом устройстве."
+                : "SyncPai пока есть только для Android и Windows."}
+            </motion.p>
+          )}
         </div>
 
         {/* Страница манги */}
@@ -222,7 +235,7 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
                 className="absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(170deg, #2B2650 0%, #211D3F 55%, #17142E 100%)",
+                    "linear-gradient(170deg, #0A4654 0%, #29323C 58%, #1E252D 100%)",
                 }}
               />
               <div className="screentone screentone-fade absolute inset-0" />
@@ -235,32 +248,32 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
                       animate={{ opacity: 1, x: 0 }}
                       exit={{ opacity: 0, x: 6 }}
                       transition={{ duration: 0.18 }}
-                      className="truncate text-[#A29DC2]"
+                      className="truncate text-[#9AABB8]"
                     >
                       Серия {episode.num}: {episode.title}
                     </motion.span>
                   </AnimatePresence>
-                  <span className="shrink-0 text-[#EDEAF6]">Кира и Рен смотрят с тобой</span>
+                  <span className="shrink-0 text-[#F3ECE6]">Кира и Рен смотрят с тобой</span>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-[#0B0A1A] bg-[#3EDBC9] text-[#17142E] shadow-[3px_3px_0_0_#0B0A1A] sm:h-12 sm:w-12">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-[#0E1318] bg-[#3FE3CF] text-[#1E252D] shadow-[3px_3px_0_0_#0E1318] sm:h-12 sm:w-12">
                     <Play className="ml-0.5 h-4 w-4 fill-current sm:h-5 sm:w-5" />
                   </span>
-                  <p className="font-display text-sm leading-tight text-[#EDEAF6] sm:text-xl">
+                  <p className="font-display text-sm leading-tight text-[#F3ECE6] sm:text-xl">
                     Фрирен, провожающая в последний путь
                   </p>
                 </div>
 
                 <div className="w-[88%]">
-                  <div className="h-[3px] w-full bg-[#EDEAF6]/15">
+                  <div className="h-[3px] w-full bg-[#F3ECE6]/15">
                     <div
-                      className="h-full bg-[#3EDBC9] transition-[width] duration-1000 ease-linear"
+                      className="h-full bg-[#3FE3CF] transition-[width] duration-1000 ease-linear"
                       style={{ width: `${(seconds / 1450) * 100}%` }}
                     />
                   </div>
-                  <p className="font-mono-code mt-1.5 text-[11px] text-[#A29DC2]">
-                    <span className="text-[#EDEAF6]">{fmt(seconds)}</span> из 24:10
+                  <p className="font-mono-code mt-1.5 text-[11px] text-[#9AABB8]">
+                    <span className="text-[#F3ECE6]">{fmt(seconds)}</span> из 24:10
                   </p>
                 </div>
               </div>
@@ -268,7 +281,7 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
 
             {/* Панель 2 — чат пузырями */}
             <Panel id="chat" delay={frameDelay("chat")} reduced={!!reduced}>
-              <div className="absolute inset-0 bg-[#211D3F]" />
+              <div className="absolute inset-0 bg-[#29323C]" />
               <div className="absolute top-[60%] right-[52%] bottom-[4%] left-[4%] flex flex-col justify-end gap-2 pl-2">
                 <AnimatePresence>
                   {chatStep === 1 && (
@@ -292,7 +305,7 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
 
             {/* Панель 3 — фон для Пай-тян */}
             <Panel id="pai" delay={frameDelay("pai")} reduced={!!reduced}>
-              <div className="absolute inset-0 bg-[#2B2650]" />
+              <div className="absolute inset-0 bg-[#35414D]" />
               <motion.div
                 className="absolute top-[50%] right-0 bottom-0 left-[52%]"
                 initial={{ opacity: 0 }}
@@ -318,7 +331,7 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
                   key={id}
                   d={toPath(PANELS[id])}
                   fill="none"
-                  stroke="#EDEAF6"
+                  stroke="#F3ECE6"
                   strokeWidth={2.5}
                   strokeLinejoin="round"
                   vectorEffect="non-scaling-stroke"
@@ -352,16 +365,16 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
               }}
             >
               <motion.div style={{ rotate: lean, transformOrigin: "50% 100%" }}>
-                <PaiMascot variant="hero" className="h-auto w-full drop-shadow-[6px_6px_0_#0B0A1A]" />
+                <PaiMascot variant="hero" className="h-auto w-full drop-shadow-[6px_6px_0_#0E1318]" />
               </motion.div>
             </motion.div>
 
             {/* Звук удара — как надпись в манге */}
             <motion.span
               aria-hidden="true"
-              className="pointer-events-none absolute top-[44%] right-[36%] z-30 font-display text-[clamp(1.4rem,3.4vw,2.4rem)] text-[#FF7BA9] select-none"
+              className="pointer-events-none absolute top-[44%] right-[36%] z-30 font-display text-[clamp(1.4rem,3.4vw,2.4rem)] text-[#FF8A80] select-none"
               style={{
-                WebkitTextStroke: "2px #0B0A1A",
+                WebkitTextStroke: "2px #0E1318",
                 paintOrder: "stroke fill",
               }}
               initial={{ opacity: 0, scale: 0, rotate: -24 }}
@@ -383,7 +396,7 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
             transition={{ duration: 0.4, delay: 1.2 }}
             className="mx-auto mt-6 flex max-w-[600px] flex-wrap items-center gap-2 text-xs"
           >
-            <span className="mr-1 text-[#A29DC2]">Переключи серию:</span>
+            <span className="mr-1 text-[#9AABB8]">Переключи серию:</span>
             {EPISODES.map((ep) => {
               const active = ep.num === selectedEpisode;
               return (
@@ -394,8 +407,8 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
                   aria-pressed={active}
                   className={`rounded-md border-2 px-2.5 py-1 font-medium transition-[transform,box-shadow,background-color,color] duration-150 ${
                     active
-                      ? "-translate-x-[2px] -translate-y-[2px] border-[#0B0A1A] bg-[#EDEAF6] text-[#17142E] shadow-[3px_3px_0_0_#3EDBC9]"
-                      : "border-[#EDEAF6]/15 text-[#A29DC2] hover:border-[#EDEAF6]/40 hover:text-[#EDEAF6]"
+                      ? "-translate-x-[2px] -translate-y-[2px] border-[#0E1318] bg-[#F3ECE6] text-[#1E252D] shadow-[3px_3px_0_0_#FF8A80]"
+                      : "border-[#F3ECE6]/15 text-[#9AABB8] hover:border-[#F3ECE6]/40 hover:text-[#F3ECE6]"
                   }`}
                 >
                   {ep.num}
@@ -464,7 +477,7 @@ function Bubble({
           initial={{ rotate: -30, scale: 0 }}
           animate={{ rotate: 8, scale: 1 }}
           transition={{ type: "spring", stiffness: 500, damping: 12, delay: 0.15 }}
-          className="h-8 w-8 shrink-0 rounded-md border-2 border-[#0B0A1A] object-cover sm:h-10 sm:w-10"
+          className="h-8 w-8 shrink-0 rounded-md border-2 border-[#0E1318] object-cover sm:h-10 sm:w-10"
         />
       )}
     </motion.div>
@@ -477,7 +490,7 @@ function TypingDots() {
       {[0, 1, 2].map((i) => (
         <motion.span
           key={i}
-          className="h-1.5 w-1.5 rounded-full bg-[#17142E]"
+          className="h-1.5 w-1.5 rounded-full bg-[#1E252D]"
           animate={{ y: [0, -3, 0] }}
           transition={{ duration: 0.5, repeat: Infinity, delay: i * 0.12 }}
         />

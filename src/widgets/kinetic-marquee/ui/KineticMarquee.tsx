@@ -55,7 +55,7 @@ export function KineticMarquee() {
 
   return (
     <div aria-hidden="true" className="relative z-20 -my-3 overflow-hidden py-6 select-none">
-      <div className="-mx-4 -rotate-[1.6deg] border-y-2 border-[#0B0A1A] bg-[#3EDBC9] py-3 shadow-[0_6px_0_0_#0B0A1A]">
+      <div className="-mx-4 -rotate-[1.6deg] border-y-2 border-[#0E1318] bg-[#3FE3CF] py-3 shadow-[0_6px_0_0_#0E1318]">
         <motion.div style={{ x }} className="flex w-max">
           {[0, 1].map((copy) => (
             <div key={copy} className="flex shrink-0 items-center gap-5 pr-5">
@@ -63,14 +63,14 @@ export function KineticMarquee() {
                 item.kind === "word" ? (
                   <span
                     key={`${copy}-${item.key}`}
-                    className="font-display text-lg whitespace-nowrap text-[#17142E] sm:text-xl"
+                    className="font-display text-lg whitespace-nowrap text-[#1E252D] sm:text-xl"
                   >
                     {item.text}
                   </span>
                 ) : (
                   <span
                     key={`${copy}-${item.key}`}
-                    className="inline-block -rotate-6 font-display text-sm whitespace-nowrap text-[#17142E]/45"
+                    className="inline-block -rotate-6 font-display text-sm whitespace-nowrap text-[#1E252D]/45"
                   >
                     {item.text}
                   </span>

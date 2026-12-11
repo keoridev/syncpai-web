@@ -25,7 +25,7 @@ export function HomePage() {
   const primaryNavbarLabel = isAndroid ? "Скачать APK" : "Скачать Windows";
 
   return (
-    <div className="min-h-screen w-full overflow-x-clip bg-[#17142E] text-[#EDEAF6]">
+    <div className="min-h-screen w-full overflow-x-clip bg-[#1E252D] text-[#F3ECE6]">
 
       <Navbar
         latestVersion={primaryRelease.latestVersion}

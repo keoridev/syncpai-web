@@ -35,12 +35,12 @@ export function ChangelogSection({ releases }: ChangelogSectionProps) {
       <SectionReveal className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <RevealItem role="headline">
-            <h2 className="font-display text-3xl font-bold text-[#EDEAF6] sm:text-4xl">
+            <h2 className="font-display text-3xl font-bold text-[#F3ECE6] sm:text-4xl">
               Что нового в последнем обновлении
             </h2>
           </RevealItem>
           <RevealItem role="description">
-            <p className="mt-2.5 text-base text-[#A29DC2]">
+            <p className="mt-2.5 text-base text-[#9AABB8]">
               Актуальный список изменений для Windows и Android.
             </p>
           </RevealItem>
@@ -61,26 +61,28 @@ export function ChangelogSection({ releases }: ChangelogSectionProps) {
                 >
                   <div className="flex items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
                     <div className="flex items-center gap-3">
-                      <Icon className="h-5 w-5 text-[#EDEAF6]" />
-                      <h3 className="font-display text-xl font-bold text-[#EDEAF6]">
+                      <Icon className="h-5 w-5 text-[#F3ECE6]" />
+                      <h3 className="font-display text-xl font-bold text-[#F3ECE6]">
                         {entry.label}
                       </h3>
-                      <span className="font-mono-code text-sm font-medium text-[#A29DC2]">
+                      <span className="font-mono-code text-sm font-medium text-[#9AABB8]">
                         {entry.release.latestVersion}
                       </span>
                     </div>
-                    <span className="text-xs text-[#A29DC2]">
-                      {formatReleaseDateRu(entry.release.releaseDate)}
-                    </span>
+                    {entry.release.releaseDate && (
+                      <span className="text-xs text-[#9AABB8]">
+                        {formatReleaseDateRu(entry.release.releaseDate)}
+                      </span>
+                    )}
                   </div>
 
                   <ul className="mt-6 space-y-3.5">
                     {entry.release.changelog.map((note, noteIdx) => (
                       <li
                         key={`${entry.key}-${noteIdx}`}
-                        className="flex items-start gap-3 text-sm leading-relaxed text-[#A29DC2] sm:text-base"
+                        className="flex items-start gap-3 text-sm leading-relaxed text-[#9AABB8] sm:text-base"
                       >
-                        <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#A29DC2]" />
+                        <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#9AABB8]" />
                         <span>{note}</span>
                       </li>
                     ))}

@@ -124,17 +124,17 @@ export function LegalModal({ docId, onClose }: LegalModalProps) {
             exit={{ opacity: 0, y: 10, scale: 0.98 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="flex max-h-[84vh] w-full max-w-2xl flex-col overflow-hidden rounded-md border border-white/[0.1] bg-[#211D3F]"
+            className="flex max-h-[84vh] w-full max-w-2xl flex-col overflow-hidden rounded-md border border-white/[0.1] bg-[#29323C]"
           >
             <div className="flex items-center justify-between gap-4 border-b border-white/[0.08] px-6 py-4">
               <div>
                 <h2
                   id="legal-modal-title"
-                  className="font-display text-xl font-bold text-[#EDEAF6]"
+                  className="font-display text-xl font-bold text-[#F3ECE6]"
                 >
                   {content.title}
                 </h2>
-                <p className="mt-0.5 text-xs text-[#A29DC2]">
+                <p className="mt-0.5 text-xs text-[#9AABB8]">
                   {content.updated}
                 </p>
               </div>
@@ -142,7 +142,7 @@ export function LegalModal({ docId, onClose }: LegalModalProps) {
                 type="button"
                 onClick={onClose}
                 aria-label="Закрыть окно"
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-white/[0.08] bg-[#2B2650] text-[#A29DC2] transition-colors duration-200 hover:border-white/[0.16] hover:text-[#EDEAF6]"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-white/[0.08] bg-[#35414D] text-[#9AABB8] transition-colors duration-200 hover:border-white/[0.16] hover:text-[#F3ECE6]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -151,10 +151,10 @@ export function LegalModal({ docId, onClose }: LegalModalProps) {
             <div className="space-y-6 overflow-y-auto px-6 py-5">
               {content.sections.map((section) => (
                 <div key={section.heading}>
-                  <h3 className="font-display text-base font-bold text-[#EDEAF6]">
+                  <h3 className="font-display text-base font-bold text-[#F3ECE6]">
                     {section.heading}
                   </h3>
-                  <div className="mt-2 space-y-2.5 text-sm leading-relaxed text-[#A29DC2]">
+                  <div className="mt-2 space-y-2.5 text-sm leading-relaxed text-[#9AABB8]">
                     {section.paragraphs.map((text, idx) => (
                       <p key={idx}>{text}</p>
                     ))}
@@ -163,12 +163,12 @@ export function LegalModal({ docId, onClose }: LegalModalProps) {
               ))}
             </div>
 
-            <div className="flex items-center justify-between gap-4 border-t border-white/[0.08] bg-[#17142E]/60 px-6 py-3.5 text-xs text-[#A29DC2]">
+            <div className="flex items-center justify-between gap-4 border-t border-white/[0.08] bg-[#1E252D]/60 px-6 py-3.5 text-xs text-[#9AABB8]">
               <span>
                 Контакт:{" "}
                 <a
                   href="mailto:legal@syncpai.app"
-                  className="text-[#EDEAF6] underline decoration-white/25 underline-offset-4 hover:decoration-white/60"
+                  className="text-[#F3ECE6] underline decoration-white/25 underline-offset-4 hover:decoration-white/60"
                 >
                   legal@syncpai.app
                 </a>
@@ -176,7 +176,7 @@ export function LegalModal({ docId, onClose }: LegalModalProps) {
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg border border-white/[0.08] bg-[#2B2650] px-3.5 py-1.5 font-medium text-[#EDEAF6] transition-colors duration-200 hover:border-white/[0.16]"
+                className="rounded-lg border border-white/[0.08] bg-[#35414D] px-3.5 py-1.5 font-medium text-[#F3ECE6] transition-colors duration-200 hover:border-white/[0.16]"
               >
                 Закрыть
               </button>

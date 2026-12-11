@@ -82,12 +82,12 @@ export function DownloadHub({ os, releases }: DownloadHubProps) {
       <SectionReveal className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <RevealItem role="headline">
-            <h2 className="font-display text-3xl font-bold text-[#EDEAF6] sm:text-5xl">
+            <h2 className="font-display text-3xl font-bold text-[#F3ECE6] sm:text-5xl">
               Скачать SyncPai
             </h2>
           </RevealItem>
           <RevealItem role="description">
-            <p className="mt-3 text-base text-[#A29DC2] sm:text-lg">
+            <p className="mt-3 text-base text-[#9AABB8] sm:text-lg">
               Выбери свою платформу — свежие релизы подтягиваются автоматически,
               а дальнейшие обновления приходят прямо внутри приложения.
             </p>
@@ -103,9 +103,9 @@ export function DownloadHub({ os, releases }: DownloadHubProps) {
               return (
                 <SpotlightCard
                   key={panel.release.platform}
-                  className={`flex h-full flex-col justify-between rounded-md border bg-[#211D3F] p-7 sm:p-9 ${
+                  className={`flex h-full flex-col justify-between rounded-md border bg-[#29323C] p-7 sm:p-9 ${
                     panel.recommended
-                      ? "border-[#3EDBC9]/45"
+                      ? "border-[#3FE3CF]/45"
                       : "border-white/[0.08] hover:border-white/[0.16]"
                   }`}
                 >
@@ -113,15 +113,15 @@ export function DownloadHub({ os, releases }: DownloadHubProps) {
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-3.5">
                         {isAndroidPanel ? (
-                          <AndroidIcon className="h-7 w-7 text-[#EDEAF6]" />
+                          <AndroidIcon className="h-7 w-7 text-[#F3ECE6]" />
                         ) : (
-                          <WindowsIcon className="h-7 w-7 text-[#EDEAF6]" />
+                          <WindowsIcon className="h-7 w-7 text-[#F3ECE6]" />
                         )}
                         <div>
-                          <h3 className="font-display text-2xl font-bold text-[#EDEAF6]">
+                          <h3 className="font-display text-2xl font-bold text-[#F3ECE6]">
                             {panel.title}
                           </h3>
-                          <p className="text-xs text-[#A29DC2]">
+                          <p className="text-xs text-[#9AABB8]">
                             {panel.requirement}
                           </p>
                         </div>
@@ -129,41 +129,46 @@ export function DownloadHub({ os, releases }: DownloadHubProps) {
 
                       <div className="flex items-center gap-2">
                         {panel.recommended && (
-                          <span className="rounded-full border border-white/[0.08] bg-[#2B2650] px-3 py-1 text-xs font-medium text-[#EDEAF6]">
+                          <span className="rounded-full border border-white/[0.08] bg-[#35414D] px-3 py-1 text-xs font-medium text-[#F3ECE6]">
                             Рекомендуем
                           </span>
                         )}
-                        <span className="font-mono-code text-sm font-medium text-[#A29DC2]">
+                        <span className="font-mono-code text-sm font-medium text-[#9AABB8]">
                           {panel.release.latestVersion}
                         </span>
                       </div>
                     </div>
 
-                    <p className="mt-5 text-sm leading-relaxed text-[#A29DC2] sm:text-base">
+                    <p className="mt-5 text-sm leading-relaxed text-[#9AABB8] sm:text-base">
                       {panel.subtitle}
                     </p>
 
                     <dl className="mt-7 divide-y divide-white/[0.08] border-y border-white/[0.08] text-sm">
                       <div className="flex items-center justify-between py-3">
-                        <dt className="text-[#A29DC2]">Файл</dt>
-                        <dd className="font-mono-code text-xs text-[#EDEAF6]">
+                        <dt className="text-[#9AABB8]">Файл</dt>
+                        <dd className="font-mono-code text-xs text-[#F3ECE6]">
                           {panel.artifactName}
                         </dd>
                       </div>
+                      {panel.release.releaseDate && (
                       <div className="flex items-center justify-between py-3">
-                        <dt className="text-[#A29DC2]">Дата релиза</dt>
-                        <dd className="font-medium text-[#EDEAF6]">
+                        <dt className="text-[#9AABB8]">Дата релиза</dt>
+                        <dd className="font-medium text-[#F3ECE6]">
                           {formatReleaseDateRu(panel.release.releaseDate)}
                         </dd>
                       </div>
+                      )}
+                      {panel.release.fileSize && (
                       <div className="flex items-center justify-between py-3">
-                        <dt className="text-[#A29DC2]">Размер</dt>
-                        <dd className="font-mono-code text-xs text-[#EDEAF6]">
+                        <dt className="text-[#9AABB8]">Размер</dt>
+                        <dd className="font-mono-code text-xs text-[#F3ECE6]">
                           {panel.release.fileSize}
                         </dd>
                       </div>
+                      )}
+                      {panel.release.checksum && (
                       <div className="flex items-center justify-between py-3">
-                        <dt className="text-[#A29DC2]">SHA-256</dt>
+                        <dt className="text-[#9AABB8]">SHA-256</dt>
                         <dd>
                           <button
                             type="button"
@@ -173,19 +178,20 @@ export function DownloadHub({ os, releases }: DownloadHubProps) {
                                 panel.release.checksum
                               )
                             }
-                            className="font-mono-code inline-flex items-center gap-1.5 text-xs text-[#A29DC2] transition-colors duration-200 hover:text-[#EDEAF6]"
+                            className="font-mono-code inline-flex items-center gap-1.5 text-xs text-[#9AABB8] transition-colors duration-200 hover:text-[#F3ECE6]"
                           >
                             <span>
                               {panel.release.checksum.slice(0, 14)}...
                             </span>
                             {isCopied ? (
-                              <Check className="h-3.5 w-3.5 text-[#EDEAF6]" />
+                              <Check className="h-3.5 w-3.5 text-[#F3ECE6]" />
                             ) : (
                               <Copy className="h-3.5 w-3.5" />
                             )}
                           </button>
                         </dd>
                       </div>
+                      )}
                     </dl>
                   </div>
 
@@ -203,7 +209,7 @@ export function DownloadHub({ os, releases }: DownloadHubProps) {
                         href={panel.release.downloadUrl}
                         whileTap={{ scale: 0.98 }}
                         transition={{ duration: 0.2, ease: SMOOTH_EASE }}
-                        className="inline-flex w-full items-center justify-center gap-2.5 rounded-md border border-white/[0.08] bg-[#2B2650] px-6 py-4 text-sm font-medium text-[#EDEAF6] transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#353060] sm:text-base"
+                        className="inline-flex w-full items-center justify-center gap-2.5 rounded-md border border-white/[0.08] bg-[#35414D] px-6 py-4 text-sm font-medium text-[#F3ECE6] transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#3F4C59] sm:text-base"
                       >
                         <Download className="h-4 w-4" />
                         <span>{panel.ctaLabel}</span>

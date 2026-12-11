@@ -15,7 +15,7 @@ export function ScrollProgressBar() {
         scaleX,
         transformOrigin: "0%",
       }}
-      className="fixed top-0 right-0 left-0 z-[60] h-[2px] bg-[#3EDBC9]"
+      className="fixed top-0 right-0 left-0 z-[60] h-[2px] bg-[#3FE3CF]"
     />
   );
 }

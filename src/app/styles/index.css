@@ -2,21 +2,21 @@
 @import "tw-animate-css";
 
 /*
-  SyncPai — «ночной том манги».
-  Индиго как ночная комната, бирюза — волосы Пай-тян, сакура — только для реакций.
+  SyncPai — «манга в цветах Пай-тян».
+  Графит — её толстовка, бирюза — волосы (и тёмная бирюза их тени), коралл — шнурки и наушники.
   Рамки панелей как тушь: плотные, с жёсткой тенью-сдвигом, а не мягкие карточки.
 */
 
 @theme {
-  --color-canvas: #17142E;
-  --color-surface: #211D3F;
-  --color-surface-elevated: #2B2650;
-  --color-accent: #3EDBC9;
-  --color-accent-hover: #6BE7D9;
-  --color-sakura: #FF7BA9;
-  --color-text-primary: #EDEAF6;
-  --color-text-muted: #A29DC2;
-  --color-ink: #0B0A1A;
+  --color-canvas: #1E252D;
+  --color-surface: #29323C;
+  --color-surface-elevated: #35414D;
+  --color-accent: #3FE3CF;
+  --color-accent-hover: #74EEDE;
+  --color-coral: #FF8A80;
+  --color-text-primary: #F3ECE6;
+  --color-text-muted: #9AABB8;
+  --color-ink: #0E1318;
 
   --font-display: "Dela Gothic One", "Golos Text", system-ui, sans-serif;
   --font-sans: "Golos Text", system-ui, -apple-system, sans-serif;
@@ -24,17 +24,17 @@
 
 :root {
   color-scheme: dark;
-  --sp-canvas: #17142E;
-  --sp-surface: #211D3F;
-  --sp-surface-elevated: #2B2650;
-  --sp-ink: #0B0A1A;
-  --sp-border: rgba(237, 234, 246, 0.12);
-  --sp-border-hover: rgba(237, 234, 246, 0.24);
-  --accent-primary: #3EDBC9;
-  --accent-primary-hover: #6BE7D9;
-  --sakura: #FF7BA9;
-  --sp-text: #EDEAF6;
-  --sp-muted: #A29DC2;
+  --sp-canvas: #1E252D;
+  --sp-surface: #29323C;
+  --sp-surface-elevated: #35414D;
+  --sp-ink: #0E1318;
+  --sp-border: rgba(243, 236, 230, 0.12);
+  --sp-border-hover: rgba(243, 236, 230, 0.24);
+  --accent-primary: #3FE3CF;
+  --accent-primary-hover: #74EEDE;
+  --coral: #FF8A80;
+  --sp-text: #F3ECE6;
+  --sp-muted: #9AABB8;
 }
 
 html {
@@ -70,8 +70,8 @@ h3 {
 }
 
 ::selection {
-  background-color: #FF7BA9;
-  color: #17142E;
+  background-color: #FF8A80;
+  color: #1E252D;
 }
 
 .font-display {
@@ -104,7 +104,7 @@ span.font-display {
 .screentone {
   background-image: radial-gradient(
     circle at center,
-    rgba(237, 234, 246, 0.16) 1px,
+    rgba(243, 236, 230, 0.16) 1px,
     transparent 1.3px
   );
   background-size: 7px 7px;
@@ -119,15 +119,15 @@ span.font-display {
 .ink-panel {
   border: 2px solid var(--sp-ink);
   box-shadow:
-    0 0 0 1px rgba(237, 234, 246, 0.1),
+    0 0 0 1px rgba(243, 236, 230, 0.1),
     6px 6px 0 0 var(--sp-ink);
 }
 
 /* Речевой пузырь с хвостиком слева */
 .speech {
   position: relative;
-  background: #EDEAF6;
-  color: #17142E;
+  background: #F3ECE6;
+  color: #1E252D;
   border-radius: 18px 18px 18px 4px;
 }
 
@@ -144,8 +144,8 @@ span.font-display {
 
 .speech-event {
   background: transparent;
-  color: #EDEAF6;
-  border: 1.5px dashed rgba(237, 234, 246, 0.35);
+  color: #F3ECE6;
+  border: 1.5px dashed rgba(243, 236, 230, 0.35);
   border-radius: 6px;
 }
 
@@ -153,7 +153,7 @@ span.font-display {
 .speedlines {
   background: repeating-conic-gradient(
     from 0deg at 50% 50%,
-    rgba(237, 234, 246, 0.28) 0deg 1.2deg,
+    rgba(243, 236, 230, 0.28) 0deg 1.2deg,
     transparent 1.2deg 7deg
   );
   -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 22%, #000 60%);
