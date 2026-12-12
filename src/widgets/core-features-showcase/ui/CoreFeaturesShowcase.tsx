@@ -312,7 +312,6 @@ function InteractivePreviewControls({ featureId }: { featureId: VideoFeatureId }
 
 function VideoStagePlayer({ feature }: { feature: VideoFeatureTab }) {
   const [videoFailed, setVideoFailed] = useState(false);
-  const prefersReducedMotion = useReducedMotion();
 
   return (
     <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md border border-white/[0.08] bg-[#1E252D]">
@@ -356,9 +355,7 @@ function VideoStagePlayer({ feature }: { feature: VideoFeatureTab }) {
             </div>
 
             <motion.div
-              animate={prefersReducedMotion ? undefined : undefined}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              className="h-32 w-32 shrink-0 sm:h-40 sm:w-40"
+              className="mascot-plate h-32 w-32 shrink-0 sm:h-40 sm:w-40"
             >
               <PaiMascot variant={feature.mascot} className="h-full w-full" />
             </motion.div>

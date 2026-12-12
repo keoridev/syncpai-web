@@ -224,7 +224,7 @@ export function WatchTogetherDemo() {
       <SectionReveal className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <RevealItem role="headline">
+            <RevealItem role="headline" brush>
               <h2 className="font-display text-3xl font-bold text-[#F3ECE6] sm:text-5xl">
                 Смотрите вместе, секунда в секунду
               </h2>
@@ -263,10 +263,8 @@ export function WatchTogetherDemo() {
           >
             <motion.div style={{ y: mascotParallaxY }}>
               <motion.div
-                animate={undefined}
-                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
               >
-                <PaiMascot variant="watch" className="h-auto w-full" />
+                <div className="mascot-plate"><PaiMascot variant="watch" className="h-auto w-full" /></div>
               </motion.div>
             </motion.div>
           </RevealItem>

@@ -123,6 +123,36 @@ span.font-display {
     6px 6px 0 0 var(--sp-ink);
 }
 
+/*
+  Подложка под Пай-тян: косая плашка цвета тени её волос со скринтоном.
+  Без неё графитовая толстовка сливается с таким же графитовым фоном.
+*/
+.mascot-plate {
+  position: relative;
+  isolation: isolate;
+}
+
+.mascot-plate::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 10%;
+  right: 6%;
+  bottom: 3%;
+  height: 64%;
+  border: 2px solid var(--sp-ink);
+  border-radius: 6px;
+  background-color: #0A4654;
+  background-image: radial-gradient(
+    circle at center,
+    rgba(63, 227, 207, 0.22) 1px,
+    transparent 1.3px
+  );
+  background-size: 7px 7px;
+  box-shadow: 5px 5px 0 0 var(--sp-ink);
+  transform: rotate(-4deg);
+}
+
 /* Речевой пузырь с хвостиком слева */
 .speech {
   position: relative;

@@ -36,6 +36,8 @@ interface RevealItemProps {
   role: RevealRole;
   children: ReactNode;
   className?: string;
+  /** Мазок кисти для заголовка. Включать только у двух-трёх ключевых секций. */
+  brush?: boolean;
 }
 
 const FADE: Variants = {
@@ -44,7 +46,7 @@ const FADE: Variants = {
 };
 
 /*
-  Заголовок проявляется как мазок кисти слева направо (clip-path),
+  Ключевой заголовок (brush) проявляется мазком кисти (clip-path),
   маскот выпрыгивает с перелётом, всё остальное — просто проявление.
   Никаких blur и одинаковых «выездов снизу» на каждой секции.
 */
@@ -89,9 +91,12 @@ const ROLE_VARIANTS: Record<RevealRole, Variants> = {
   },
 };
 
-export function RevealItem({ role, children, className }: RevealItemProps) {
+export function RevealItem({ role, children, className, brush }: RevealItemProps) {
   const prefersReducedMotion = useReducedMotion();
-  const variants = prefersReducedMotion ? FADE : ROLE_VARIANTS[role];
+  const variants =
+    prefersReducedMotion || (role === "headline" && !brush)
+      ? FADE
+      : ROLE_VARIANTS[role];
 
   return (
     <motion.div

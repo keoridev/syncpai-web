@@ -81,7 +81,7 @@ export function DownloadHub({ os, releases }: DownloadHubProps) {
     >
       <SectionReveal className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <RevealItem role="headline">
+          <RevealItem role="headline" brush>
             <h2 className="font-display text-3xl font-bold text-[#F3ECE6] sm:text-5xl">
               Скачать SyncPai
             </h2>

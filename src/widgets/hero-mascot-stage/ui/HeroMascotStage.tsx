@@ -305,7 +305,7 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
 
             {/* Панель 3 — фон для Пай-тян */}
             <Panel id="pai" delay={frameDelay("pai")} reduced={!!reduced}>
-              <div className="absolute inset-0 bg-[#35414D]" />
+              <div className="absolute inset-0 bg-[#0A4654]" />
               <motion.div
                 className="absolute top-[50%] right-0 bottom-0 left-[52%]"
                 initial={{ opacity: 0 }}

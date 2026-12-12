@@ -160,7 +160,7 @@ export function FeaturesBento() {
       >
         <SectionReveal className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
           <div className="lg:col-span-6">
-            <RevealItem role="headline">
+            <RevealItem role="headline" brush>
               <h2 className="font-display text-3xl font-bold leading-[1.12] text-[#F3ECE6] sm:text-5xl">
                 Каталог аниме и читалка манги в одном окне
               </h2>
@@ -297,10 +297,9 @@ export function FeaturesBento() {
                         exit={{ opacity: 0, y: -8 }}
                         transition={{ duration: 0.25, ease: SMOOTH_EASE }}
                       >
-                        <PaiMascot
-                          variant={currentMode.mascot}
-                          className="h-auto w-full"
-                        />
+                        <div className="mascot-plate">
+                          <PaiMascot variant={currentMode.mascot} className="h-auto w-full" />
+                        </div>
                       </motion.div>
                     </AnimatePresence>
                   </motion.div>
