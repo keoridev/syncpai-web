@@ -405,7 +405,7 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
                   type="button"
                   onClick={() => setSelectedEpisode(ep.num)}
                   aria-pressed={active}
-                  className={`rounded-md border-2 px-2.5 py-1 font-medium transition-[transform,box-shadow,background-color,color] duration-150 ${
+                  className={`inline-flex min-h-10 min-w-10 items-center justify-center rounded-md border-2 px-3 font-medium transition-[transform,box-shadow,background-color,color] duration-150 ${
                     active
                       ? "-translate-x-[2px] -translate-y-[2px] border-[#0E1318] bg-[#F3ECE6] text-[#1E252D] shadow-[3px_3px_0_0_#FF8A80]"
                       : "border-[#F3ECE6]/15 text-[#9AABB8] hover:border-[#F3ECE6]/40 hover:text-[#F3ECE6]"

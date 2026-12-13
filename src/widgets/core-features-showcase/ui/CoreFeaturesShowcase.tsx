@@ -127,7 +127,7 @@ function InteractivePreviewControls({ featureId }: { featureId: VideoFeatureId }
               key={pill.id}
               type="button"
               onClick={() => setPlayerMode(pill.id)}
-              className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors duration-200 ${
+              className={`min-h-10 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors duration-200 ${
                 playerMode === pill.id
                   ? "border-[#3FE3CF] bg-[#3FE3CF] text-[#1E252D]"
                   : "border-white/[0.08] bg-[#1E252D] text-[#9AABB8] hover:border-white/[0.16] hover:text-[#F3ECE6]"
@@ -164,7 +164,7 @@ function InteractivePreviewControls({ featureId }: { featureId: VideoFeatureId }
           <button
             type="button"
             onClick={() => setMangaJumped((prev) => !prev)}
-            className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors duration-200 ${
+            className={`min-h-10 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors duration-200 ${
               mangaJumped
                 ? "border-[#3FE3CF] bg-[#3FE3CF] text-[#1E252D]"
                 : "border-white/[0.08] bg-[#1E252D] text-[#F3ECE6] hover:border-white/[0.16]"
@@ -182,7 +182,7 @@ function InteractivePreviewControls({ featureId }: { featureId: VideoFeatureId }
                 prev === "vertical" ? "paged" : "vertical"
               )
             }
-            className="rounded-lg border border-white/[0.08] bg-[#1E252D] px-3 py-1.5 text-xs font-medium text-[#9AABB8] transition-colors duration-200 hover:border-white/[0.16] hover:text-[#F3ECE6]"
+            className="min-h-10 rounded-lg border border-white/[0.08] bg-[#1E252D] px-3 py-1.5 text-xs font-medium text-[#9AABB8] transition-colors duration-200 hover:border-white/[0.16] hover:text-[#F3ECE6]"
           >
             Режим: {readerMode === "vertical" ? "Вертикально" : "Постранично"}
           </button>
@@ -223,14 +223,14 @@ function InteractivePreviewControls({ featureId }: { featureId: VideoFeatureId }
           <button
             type="button"
             onClick={() => setRoomPaused((p) => !p)}
-            className="rounded-lg border border-white/[0.08] bg-[#29323C] px-2.5 py-1 text-xs font-medium text-[#9AABB8] transition-colors hover:border-white/[0.16] hover:text-[#F3ECE6]"
+            className="rounded-lg border border-white/[0.08] bg-[#29323C] min-h-10 px-3 text-xs font-medium text-[#9AABB8] transition-colors hover:border-white/[0.16] hover:text-[#F3ECE6]"
           >
             {roomPaused ? "Возобновить" : "Пауза"}
           </button>
           <button
             type="button"
             onClick={handleCopyRoom}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#3FE3CF] px-2.5 py-1 text-xs font-medium text-[#1E252D] transition-colors hover:bg-[#74EEDE]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#3FE3CF] min-h-10 px-3 text-xs font-medium text-[#1E252D] transition-colors hover:bg-[#74EEDE]"
           >
             {roomCopied ? (
               <Check className="h-3 w-3" />
@@ -265,7 +265,7 @@ function InteractivePreviewControls({ featureId }: { featureId: VideoFeatureId }
               key={pill.id}
               type="button"
               onClick={() => setProfileTab(pill.id)}
-              className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors duration-200 ${
+              className={`min-h-10 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors duration-200 ${
                 profileTab === pill.id
                   ? "border-[#3FE3CF] bg-[#3FE3CF] text-[#1E252D]"
                   : "border-white/[0.08] bg-[#1E252D] text-[#9AABB8] hover:border-white/[0.16] hover:text-[#F3ECE6]"
@@ -298,7 +298,7 @@ function InteractivePreviewControls({ featureId }: { featureId: VideoFeatureId }
           setVotes((v) => v + 1);
           toast.success("Голос за идею учтён");
         }}
-        className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors duration-200 ${
+        className={`min-h-10 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors duration-200 ${
           voted
             ? "border border-white/[0.08] bg-[#29323C] text-[#9AABB8]"
             : "bg-[#3FE3CF] text-[#1E252D] hover:bg-[#74EEDE]"

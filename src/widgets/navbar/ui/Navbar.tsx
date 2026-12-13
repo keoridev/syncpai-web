@@ -102,7 +102,7 @@ export function Navbar({
         </a>
 
         <nav
-          className="hidden items-center gap-7 md:flex"
+          className="hidden items-center gap-7 lg:flex"
           aria-label="Основная навигация"
         >
           {NAV_LINKS.map((link) => {
@@ -147,7 +147,7 @@ export function Navbar({
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/[0.08] bg-[#29323C] text-[#F3ECE6] transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#35414D] md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/[0.08] bg-[#29323C] text-[#F3ECE6] transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#35414D] lg:hidden"
             aria-label={mobileOpen ? "Закрыть меню" : "Открыть меню"}
             aria-expanded={mobileOpen}
           >
@@ -167,7 +167,7 @@ export function Navbar({
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-white/[0.08] bg-[#1E252D] md:hidden"
+            className="overflow-hidden border-t border-white/[0.08] bg-[#1E252D] lg:hidden"
           >
             <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4">
               {NAV_LINKS.map((link) => {
