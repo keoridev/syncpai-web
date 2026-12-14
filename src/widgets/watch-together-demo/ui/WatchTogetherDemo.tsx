@@ -6,14 +6,27 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import { Activity, Pause, Play, RotateCcw, Send } from "lucide-react";
+import {
+  Activity,
+  Pause,
+  Play,
+  RotateCcw,
+  Send,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
 import { BRAND_ASSETS } from "@/shared/assets";
 import {
   PaiMascot,
   RevealItem,
   SectionReveal,
   SpotlightCard,
+  YouTubeAnimeBackdrop,
+  type YouTubeAnimePlayerHandle,
 } from "@/shared/ui";
+
+// KADOKAWAanime — TVアニメ「ダンジョン飯」ノンクレジットOP（「Sleep Walking Orchestra」）
+const DUNGEON_MESHI_OP_VIDEO_ID = "60_2zt9l3Yk";
 
 interface ChatMessage {
   id: string;
@@ -112,8 +125,10 @@ export function WatchTogetherDemo() {
     prefersReducedMotion ? [0, 0] : [16, -20]
   );
 
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(!prefersReducedMotion);
+  const [isMuted, setIsMuted] = useState(true);
   const [seconds, setSeconds] = useState(868);
+  const playerRef = useRef<YouTubeAnimePlayerHandle | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([
     { ...SCRIPTED_MESSAGES[0], id: "init-0" },
     { ...SCRIPTED_MESSAGES[1], id: "init-1" },
@@ -164,22 +179,37 @@ export function WatchTogetherDemo() {
 
   const handleTogglePlay = () => {
     const tc = formatTimecode(seconds);
-    setIsPlaying((prev) => {
-      const nextPlaying = !prev;
-      pushRoomEvent(
-        nextPlaying
-          ? `Вы возобновили просмотр для всех с ${tc}`
-          : `Вы поставили серию на паузу на ${tc}`,
-        tc
-      );
-      return nextPlaying;
-    });
+    const nextPlaying = !isPlaying;
+    setIsPlaying(nextPlaying);
+    if (nextPlaying) {
+      playerRef.current?.play();
+    } else {
+      playerRef.current?.pause();
+    }
+    pushRoomEvent(
+      nextPlaying
+        ? `Вы возобновили просмотр для всех с ${tc}`
+        : `Вы поставили серию на паузу на ${tc}`,
+      tc
+    );
   };
 
   const handleResetTo1428 = () => {
     setSeconds(868);
     setIsPlaying(true);
+    playerRef.current?.seekTo(54);
     pushRoomEvent("Таймкод синхронизирован на 14:28 для всех", "14:28");
+  };
+
+  const handleToggleMute = () => {
+    if (isMuted) {
+      setIsMuted(false);
+      setIsPlaying(true);
+      playerRef.current?.unMute();
+    } else {
+      setIsMuted(true);
+      playerRef.current?.mute();
+    }
   };
 
   const spawnReaction = (sticker: StickerKey, label: string) => {
@@ -274,19 +304,43 @@ export function WatchTogetherDemo() {
           <div className="relative mt-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Watch Together SpotlightCard Player */}
             <div className="relative lg:col-span-7">
-              <SpotlightCard className="rounded-md border border-white/[0.08] bg-[#29323C] hover:border-white/[0.16]">
+              <SpotlightCard className="overflow-hidden rounded-md border border-white/[0.08] bg-[#29323C] hover:border-white/[0.16]">
                 <div
-                  className="relative flex aspect-[16/10] w-full flex-col justify-between p-5 sm:p-6"
+                  className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden p-4 sm:p-5"
                   style={{
                     background:
                       "radial-gradient(380px circle at 80% 74%, rgba(63, 227, 207, 0.1), transparent 65%), linear-gradient(160deg, #35414D 0%, #1E252D 100%)",
                   }}
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
+                  {/* Реальное аниме «Подземелье вкусностей» (KADOKAWAanime Creditless OP) */}
+                  <YouTubeAnimeBackdrop
+                    ref={playerRef}
+                    playerId="watch-dungeon-meshi"
+                    videoId={DUNGEON_MESHI_OP_VIDEO_ID}
+                    title="Подземелье вкусностей — совместный просмотр"
+                    startSeconds={4}
+                    autoPlay={!prefersReducedMotion}
+                    frameClassName="absolute top-1/2 left-1/2 aspect-video w-[124%] -translate-x-1/2 -translate-y-1/2"
+                    onPlayingChange={setIsPlaying}
+                    onMutedChange={setIsMuted}
+                  />
+
+                  {/* Тонкая краевая подложка — центр кадра полностью открыт для аниме */}
+                  <div
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, rgba(14,19,24,0.52) 0%, rgba(14,19,24,0) 24%, rgba(14,19,24,0) 60%, rgba(14,19,24,0.84) 100%)",
+                    }}
+                  />
+
+                  <div className="relative z-10 flex items-center justify-between gap-2">
+                    <div className="inline-flex items-center gap-2 rounded-md bg-[#0E1318]/75 px-2.5 py-1 backdrop-blur-xs">
                       <span
                         className={`h-2 w-2 rounded-full transition-colors duration-200 ${
-                          isPlaying ? "bg-[#3FE3CF]" : "bg-[#9AABB8]"
+                          isPlaying
+                            ? "animate-pulse bg-[#3FE3CF]"
+                            : "bg-[#9AABB8]"
                         }`}
                       />
                       <span className="text-xs font-medium text-[#F3ECE6]">
@@ -295,27 +349,13 @@ export function WatchTogetherDemo() {
                           : "На паузе, в комнате четверо"}
                       </span>
                     </div>
-                    <span className="font-mono-code rounded-md border border-white/[0.08] bg-[#1E252D]/85 px-2.5 py-1 text-[11px] text-[#9AABB8]">
+                    <span className="font-mono-code rounded-md border border-white/[0.12] bg-[#0E1318]/75 px-2.5 py-1 text-[11px] text-[#F3ECE6] backdrop-blur-xs">
                       Full HD
                     </span>
                   </div>
 
-                  <div className="my-auto py-4">
-                    <p className="text-xs font-medium text-[#9AABB8]">
-                      Серия 8, озвучка на выбор
-                    </p>
-                    <h3 className="mt-1 font-display text-2xl font-bold text-[#F3ECE6] sm:text-3xl">
-                      Подземелье вкусностей
-                    </h3>
-                    <p className="mt-2 max-w-md text-xs leading-relaxed text-[#9AABB8] sm:text-sm">
-                      {isPlaying
-                        ? "Таймкод идёт в реальном времени — попробуй поставить паузу или отправить стикер-реакцию ниже."
-                        : "Комната на паузе — событие синхронизации сразу появилось в чате у всех участников."}
-                    </p>
-                  </div>
-
                   {/* Floating Reaction Badges Layer */}
-                  <div className="pointer-events-none absolute inset-x-0 bottom-14 flex justify-center">
+                  <div className="pointer-events-none absolute inset-x-0 bottom-16 z-20 flex justify-center">
                     <AnimatePresence>
                       {reactionBadges.map((item) => (
                         <motion.div
@@ -354,33 +394,44 @@ export function WatchTogetherDemo() {
                     </AnimatePresence>
                   </div>
 
-                  {/* Active Coral Progress Bar */}
-                  <div>
-                    <div className="mb-2 flex items-center justify-between font-mono-code text-xs">
-                      <span className="text-[#F3ECE6]">
-                        {formatTimecode(seconds)}
+                  {/* Компактная нижняя панель с названием и прогрессом — не перекрывает аниме */}
+                  <div className="relative z-10 space-y-2">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="font-display text-lg font-bold text-[#F3ECE6] drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:text-xl">
+                        Подземелье вкусностей
+                      </h3>
+                      <span className="text-xs font-medium text-[#D2DCE4] drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)]">
+                        Серия 8 · OP 1 «Sleep Walking Orchestra»
                       </span>
-                      <span className="text-[#9AABB8]">24:10</span>
                     </div>
-                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.12]">
-                      <motion.div
-                        animate={{ width: `${progressPercent}%` }}
-                        transition={{ duration: 0.35, ease: "linear" }}
-                        className="h-full rounded-full bg-[#3FE3CF]"
-                      />
+
+                    <div>
+                      <div className="mb-1.5 flex items-center justify-between font-mono-code text-xs drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)]">
+                        <span className="text-[#F3ECE6]">
+                          {formatTimecode(seconds)}
+                        </span>
+                        <span className="text-[#D2DCE4]">24:10</span>
+                      </div>
+                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.22]">
+                        <motion.div
+                          animate={{ width: `${progressPercent}%` }}
+                          transition={{ duration: 0.35, ease: "linear" }}
+                          className="h-full rounded-full bg-[#3FE3CF]"
+                        />
+                      </div>
                     </div>
                   </div>
                 </div>
 
-                {/* Controls + 5 Distinct Clickable Reaction Pills */}
+                {/* Controls + Sound Toggle + 5 Distinct Clickable Reaction Pills */}
                 <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] bg-[#29323C] px-5 py-3.5">
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex flex-wrap items-center gap-2">
                     <motion.button
                       type="button"
                       whileTap={{ scale: 0.98 }}
                       transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                       onClick={handleTogglePlay}
-                      className="inline-flex items-center gap-2 rounded-md bg-[#3FE3CF] px-4 py-2 text-xs font-medium text-[#1E252D] transition-colors duration-200 hover:bg-[#74EEDE]"
+                      className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-[#3FE3CF] px-3.5 py-2 text-xs font-medium text-[#1E252D] transition-colors duration-200 hover:bg-[#74EEDE]"
                     >
                       {isPlaying ? (
                         <>
@@ -398,10 +449,29 @@ export function WatchTogetherDemo() {
                     <button
                       type="button"
                       onClick={handleResetTo1428}
-                      className="inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-xs font-medium text-[#9AABB8] transition-colors duration-200 hover:bg-[#35414D] hover:text-[#F3ECE6]"
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-2 text-xs font-medium text-[#9AABB8] transition-colors duration-200 hover:bg-[#35414D] hover:text-[#F3ECE6]"
                     >
                       <RotateCcw className="h-3.5 w-3.5" />
                       <span>К 14:28</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleToggleMute}
+                      aria-label={isMuted ? "Включить звук" : "Выключить звук"}
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-white/[0.1] bg-[#1E252D] px-3 py-2 text-xs font-medium text-[#F3ECE6] transition-colors duration-200 hover:border-[#3FE3CF]/60 hover:text-[#3FE3CF]"
+                    >
+                      {isMuted ? (
+                        <>
+                          <VolumeX className="h-3.5 w-3.5 text-[#9AABB8]" />
+                          <span>Звук</span>
+                        </>
+                      ) : (
+                        <>
+                          <Volume2 className="h-3.5 w-3.5 text-[#3FE3CF]" />
+                          <span>Со звуком</span>
+                        </>
+                      )}
                     </button>
                   </div>
 

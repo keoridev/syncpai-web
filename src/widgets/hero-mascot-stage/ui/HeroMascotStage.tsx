@@ -7,7 +7,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { Download, Play } from "lucide-react";
+import { Download, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import type { ReleasesMap } from "@/shared/api";
 import { BRAND_ASSETS } from "@/shared/assets";
 import type { VisitorOS } from "@/shared/lib";
@@ -16,6 +16,8 @@ import {
   PaiMascot,
   PrimaryCtaButton,
   WindowsIcon,
+  YouTubeAnimeBackdrop,
+  type YouTubeAnimePlayerHandle,
 } from "@/shared/ui";
 
 interface HeroMascotStageProps {
@@ -23,11 +25,14 @@ interface HeroMascotStageProps {
   releases: ReleasesMap;
 }
 
+// TOHO animation — 『葬送のフリーレン』ノンクレジットOP (YOASOBI「勇者」)
+const FRIEREN_OP_VIDEO_ID = "QoGM9hCxr4k";
+
 const EPISODES = [
-  { num: 6, title: "Герой деревни" },
-  { num: 7, title: "Как в сказке" },
-  { num: 8, title: "Фрирен-истребительница" },
-  { num: 9, title: "Аура Гильотина" },
+  { num: 6, title: "Герой деревни", seekSec: 4 },
+  { num: 7, title: "Как в сказке", seekSec: 26 },
+  { num: 8, title: "Фрирен-истребительница", seekSec: 52 },
+  { num: 9, title: "Аура Гильотина", seekSec: 68 },
 ];
 
 /*
@@ -85,6 +90,10 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
   const [selectedEpisode, setSelectedEpisode] = useState(8);
   const [seconds, setSeconds] = useState(868);
   const [chatStep, setChatStep] = useState(reduced ? 3 : 0);
+  const [isPlaying, setIsPlaying] = useState(!reduced);
+  const [isMuted, setIsMuted] = useState(true);
+
+  const playerRef = useRef<YouTubeAnimePlayerHandle | null>(null);
 
   const isAndroid = os === "android";
   const primaryRelease = isAndroid ? releases.android : releases.windows;
@@ -92,14 +101,42 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
 
   const episode = EPISODES.find((ep) => ep.num === selectedEpisode) ?? EPISODES[2];
 
-  // Таймкод в плеере идёт по-настоящему
+  const handleTogglePlay = () => {
+    if (isPlaying) {
+      setIsPlaying(false);
+      playerRef.current?.pause();
+    } else {
+      setIsPlaying(true);
+      playerRef.current?.play();
+    }
+  };
+
+  const handleToggleMute = () => {
+    if (isMuted) {
+      setIsMuted(false);
+      setIsPlaying(true);
+      playerRef.current?.unMute();
+    } else {
+      setIsMuted(true);
+      playerRef.current?.mute();
+    }
+  };
+
+  const handleSelectEpisode = (ep: (typeof EPISODES)[number]) => {
+    setSelectedEpisode(ep.num);
+    setIsPlaying(true);
+    playerRef.current?.seekTo(ep.seekSec);
+  };
+
+  // Таймкод в плеере идёт по-настоящему, пока видео играет
   useEffect(() => {
+    if (!isPlaying) return;
     const id = window.setInterval(
       () => setSeconds((s) => (s >= 1450 ? 868 : s + 1)),
       1000
     );
     return () => window.clearInterval(id);
-  }, []);
+  }, [isPlaying]);
 
   // Маленький диалог в нижней панели: «печатает…» → реплика → ответ
   useEffect(() => {
@@ -145,7 +182,7 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
             </span>
           </p>
 
-          <h1 className="font-display text-[clamp(2.1rem,3.9vw,3.4rem)] leading-[1.1] whitespace-nowrap text-[#F3ECE6]">
+          <h1 className="font-display text-[clamp(2rem,3.35vw,3.05rem)] leading-[1.1] whitespace-nowrap text-[#F3ECE6]">
             {["Смотри аниме,", "читай мангу,", "зови друзей."].map((line, i) => (
               <motion.span
                 key={line}
@@ -229,8 +266,9 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
             animate={reduced ? undefined : { x: [0, 0, -4, 4, -2, 0], y: [0, 0, 3, -2, 1, 0] }}
             transition={{ duration: 0.32, delay: T.paiJump + 0.22, times: [0, 0.01, 0.3, 0.55, 0.8, 1] }}
           >
-            {/* Панель 1 — плеер */}
+            {/* Панель 1 — плеер с реальным опенингом */}
             <Panel id="player" delay={frameDelay("player")} reduced={!!reduced}>
+              {/* Фоллбек-фон */}
               <div
                 className="absolute inset-0"
                 style={{
@@ -238,8 +276,32 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
                     "linear-gradient(170deg, #0A4654 0%, #29323C 58%, #1E252D 100%)",
                 }}
               />
-              <div className="screentone screentone-fade absolute inset-0" />
-              <div className="absolute inset-x-0 top-0 flex h-[46%] flex-col justify-between p-[4%]">
+
+              {/* Реальный аниме-опенинг Фрирен без титров (TOHO animation) */}
+              <div className="absolute inset-x-0 top-0 h-[54%] overflow-hidden">
+                <YouTubeAnimeBackdrop
+                  ref={playerRef}
+                  playerId="hero-frieren"
+                  videoId={FRIEREN_OP_VIDEO_ID}
+                  title="Фрирен, провожающая в последний путь — опенинг"
+                  startSeconds={4}
+                  autoPlay={!reduced}
+                  frameClassName="absolute top-1/2 left-1/2 aspect-video w-[122%] -translate-x-1/2 -translate-y-1/2"
+                  onPlayingChange={setIsPlaying}
+                  onMutedChange={setIsMuted}
+                />
+                {/* Только тонкая подложка у верхнего и нижнего края — центр кадра полностью открыт */}
+                <div
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, rgba(14,19,24,0.48) 0%, rgba(14,19,24,0) 26%, rgba(14,19,24,0) 62%, rgba(14,19,24,0.78) 100%)",
+                  }}
+                />
+              </div>
+
+              {/* Интерфейс плеера поверх видео */}
+              <div className="absolute inset-x-0 top-0 z-10 flex h-[46%] flex-col justify-between p-[3.5%]">
                 <div className="flex items-center justify-between gap-2 text-[11px] sm:text-xs">
                   <AnimatePresence mode="wait">
                     <motion.span
@@ -248,33 +310,71 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
                       animate={{ opacity: 1, x: 0 }}
                       exit={{ opacity: 0, x: 6 }}
                       transition={{ duration: 0.18 }}
-                      className="truncate text-[#9AABB8]"
+                      className="truncate rounded bg-[#0E1318]/70 px-2 py-0.5 text-[#F3ECE6] backdrop-blur-xs"
                     >
                       Серия {episode.num}: {episode.title}
                     </motion.span>
                   </AnimatePresence>
-                  <span className="shrink-0 text-[#F3ECE6]">Кира и Рен смотрят с тобой</span>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-[#0E1318] bg-[#3FE3CF] text-[#1E252D] shadow-[3px_3px_0_0_#0E1318] sm:h-12 sm:w-12">
-                    <Play className="ml-0.5 h-4 w-4 fill-current sm:h-5 sm:w-5" />
-                  </span>
-                  <p className="font-display text-sm leading-tight text-[#F3ECE6] sm:text-xl">
-                    Фрирен, провожающая в последний путь
-                  </p>
-                </div>
-
-                <div className="w-[88%]">
-                  <div className="h-[3px] w-full bg-[#F3ECE6]/15">
-                    <div
-                      className="h-full bg-[#3FE3CF] transition-[width] duration-1000 ease-linear"
-                      style={{ width: `${(seconds / 1450) * 100}%` }}
+                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded bg-[#0E1318]/70 px-2 py-0.5 text-[#F3ECE6] backdrop-blur-xs">
+                    <span
+                      className={`h-1.5 w-1.5 rounded-full ${
+                        isPlaying ? "animate-pulse bg-[#3FE3CF]" : "bg-[#9AABB8]"
+                      }`}
                     />
+                    Кира и Рен смотрят с тобой
+                  </span>
+                </div>
+
+                <div className="space-y-1.5">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handleTogglePlay}
+                      aria-label={isPlaying ? "Поставить на паузу" : "Воспроизвести опенинг"}
+                      className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-[#0E1318] bg-[#3FE3CF] text-[#1E252D] shadow-[2px_2px_0_0_#0E1318] transition-transform hover:scale-105 active:scale-95 sm:h-9 sm:w-9"
+                    >
+                      {isPlaying ? (
+                        <Pause className="h-3.5 w-3.5 fill-current" />
+                      ) : (
+                        <Play className="ml-0.5 h-3.5 w-3.5 fill-current" />
+                      )}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleToggleMute}
+                      aria-label={isMuted ? "Включить звук" : "Выключить звук"}
+                      className="inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-[#F3ECE6]/25 bg-[#0E1318]/75 px-2.5 text-[11px] font-medium text-[#F3ECE6] backdrop-blur-xs transition-colors hover:border-[#3FE3CF] hover:text-[#3FE3CF]"
+                    >
+                      {isMuted ? (
+                        <>
+                          <VolumeX className="h-3.5 w-3.5" />
+                          <span>Звук</span>
+                        </>
+                      ) : (
+                        <>
+                          <Volume2 className="h-3.5 w-3.5 text-[#3FE3CF]" />
+                          <span>Со звуком</span>
+                        </>
+                      )}
+                    </button>
+
+                    <p className="font-display truncate text-xs leading-tight text-[#F3ECE6] drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)] sm:text-sm">
+                      Фрирен · OP 1 «Yuusha»
+                    </p>
                   </div>
-                  <p className="font-mono-code mt-1.5 text-[11px] text-[#9AABB8]">
-                    <span className="text-[#F3ECE6]">{fmt(seconds)}</span> из 24:10
-                  </p>
+
+                  <div className="w-[86%]">
+                    <div className="h-[3px] w-full bg-[#F3ECE6]/25">
+                      <div
+                        className="h-full bg-[#3FE3CF] transition-[width] duration-1000 ease-linear"
+                        style={{ width: `${(seconds / 1450) * 100}%` }}
+                      />
+                    </div>
+                    <p className="font-mono-code mt-1 text-[10px] text-[#D2DCE4] drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)] sm:text-[11px]">
+                      <span className="text-[#F3ECE6]">{fmt(seconds)}</span> из 24:10
+                    </p>
+                  </div>
                 </div>
               </div>
             </Panel>
@@ -403,7 +503,7 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
                 <button
                   key={ep.num}
                   type="button"
-                  onClick={() => setSelectedEpisode(ep.num)}
+                  onClick={() => handleSelectEpisode(ep)}
                   aria-pressed={active}
                   className={`inline-flex min-h-10 min-w-10 items-center justify-center rounded-md border-2 px-3 font-medium transition-[transform,box-shadow,background-color,color] duration-150 ${
                     active

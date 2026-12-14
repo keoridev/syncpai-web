@@ -5,3 +5,7 @@ export { SpotlightCard } from "./SpotlightCard";
 export { PrimaryCtaButton } from "./PrimaryCtaButton";
 export { SectionReveal, RevealItem, type RevealRole } from "./SectionReveal";
 export { ScrollProgressBar } from "./ScrollProgressBar";
+export {
+  YouTubeAnimeBackdrop,
+  type YouTubeAnimePlayerHandle,
+} from "./YouTubeAnimeBackdrop";
