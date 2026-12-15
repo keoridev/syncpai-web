@@ -331,7 +331,7 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
                       type="button"
                       onClick={handleTogglePlay}
                       aria-label={isPlaying ? "Поставить на паузу" : "Воспроизвести опенинг"}
-                      className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-[#0E1318] bg-[#3FE3CF] text-[#1E252D] shadow-[2px_2px_0_0_#0E1318] transition-transform hover:scale-105 active:scale-95 sm:h-9 sm:w-9"
+                      className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-[#0E1318] bg-[#3FE3CF] text-[#1E252D] shadow-[2px_2px_0_0_#0E1318] transition-transform hover:scale-105 active:scale-95 sm:h-9 sm:w-9"
                     >
                       {isPlaying ? (
                         <Pause className="h-3.5 w-3.5 fill-current" />
@@ -344,7 +344,7 @@ export function HeroMascotStage({ os, releases }: HeroMascotStageProps) {
                       type="button"
                       onClick={handleToggleMute}
                       aria-label={isMuted ? "Включить звук" : "Выключить звук"}
-                      className="inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-[#F3ECE6]/25 bg-[#0E1318]/75 px-2.5 text-[11px] font-medium text-[#F3ECE6] backdrop-blur-xs transition-colors hover:border-[#3FE3CF] hover:text-[#3FE3CF]"
+                      className="inline-flex h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-[#F3ECE6]/25 bg-[#0E1318]/75 px-2.5 text-[11px] font-medium text-[#F3ECE6] backdrop-blur-xs transition-colors hover:border-[#3FE3CF] hover:text-[#3FE3CF]"
                     >
                       {isMuted ? (
                         <>

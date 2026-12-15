@@ -20,38 +20,38 @@ export interface ReleasesMap {
   source: "supabase" | "fallback";
 }
 
+// Данные релиза 1.0.3 из github.com/keoridev/syncpai-releases.
+// При новом релизе обновить версию, дату, размеры, SHA-256 и список изменений.
+const RELEASE_NOTES = [
+  "Фильтры каталога на компьютере в боковой панели, применяются сразу.",
+  "Новая карточка «Продолжить просмотр».",
+  "Ровный текст в полях ввода.",
+  "После свайпов в комнате у всех открывается выбранное аниме.",
+  "Уведомления о заявках в друзья и приглашениях в пару.",
+];
+
 export const DEFAULT_RELEASES: ReleasesMap = {
   source: "fallback",
   android: {
     platform: "android",
-    latestVersion: "v1.0.2",
+    latestVersion: "v1.0.3",
     downloadUrl:
       "https://github.com/keoridev/syncpai-releases/releases/latest/download/SyncPai-arm64.apk",
-    releaseDate: "",
-    fileSize: "",
-    checksum: "",
-    changelog: [
-      "Ускорена синхронизация совместных комнат даже при нестабильном мобильном интернете.",
-      "Плавное воспроизведение в Full HD с пониженным расходом заряда батареи.",
-      "Обновлён режим читалки манги: мгновенная подгрузка следующих глав и мягкий скролл.",
-      "Встроенное автообновление приложения в один клик прямо из настроек.",
-    ],
+    releaseDate: "2026-12-15",
+    fileSize: "95.6 MB",
+    checksum: "f3a4f7ca82d9df3fe9ce4fffe14138e7c6948e04a3761743e9a08915ea30264e",
+    changelog: RELEASE_NOTES,
     isLive: false,
   },
   windows: {
     platform: "windows",
-    latestVersion: "v1.0.2",
+    latestVersion: "v1.0.3",
     downloadUrl:
       "https://github.com/keoridev/syncpai-releases/releases/latest/download/SyncPai-Setup.exe",
-    releaseDate: "",
-    fileSize: "",
-    checksum: "",
-    changelog: [
-      "Мгновенный запуск серий в Full HD и удобные горячие клавиши для управления комнатой.",
-      "Добавлены Duo-профили, витрины любимых тайтлов и живой статус просмотра друзей.",
-      "Обновлён каталог онгоингов с расписанием выхода новых серий по дням недели.",
-      "Улучшено масштабирование интерфейса на экранах с высоким разрешением.",
-    ],
+    releaseDate: "2026-12-15",
+    fileSize: "68.5 MB",
+    checksum: "4515fc857f6047a83c2edc6974781624551ed9560b3bbe172e101d466778ec0f",
+    changelog: RELEASE_NOTES,
     isLive: false,
   },
 };
@@ -97,7 +97,7 @@ function getSupabaseClient(): SupabaseClient | null {
   return cachedClient;
 }
 
-function normalizeVersion(raw?: string | null, fallback = "v1.0.2"): string {
+function normalizeVersion(raw?: string | null, fallback = "v1.0.3"): string {
   if (!raw || !raw.trim()) return fallback;
   const cleaned = raw.trim();
   return cleaned.startsWith("v") ? cleaned : `v${cleaned}`;

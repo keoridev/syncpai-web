@@ -431,7 +431,7 @@ export function WatchTogetherDemo() {
                       whileTap={{ scale: 0.98 }}
                       transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                       onClick={handleTogglePlay}
-                      className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-[#3FE3CF] px-3.5 py-2 text-xs font-medium text-[#1E252D] transition-colors duration-200 hover:bg-[#74EEDE]"
+                      className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-[#3FE3CF] min-h-10 px-3.5 py-2 text-xs font-medium text-[#1E252D] transition-colors duration-200 hover:bg-[#74EEDE]"
                     >
                       {isPlaying ? (
                         <>
@@ -449,7 +449,7 @@ export function WatchTogetherDemo() {
                     <button
                       type="button"
                       onClick={handleResetTo1428}
-                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-2 text-xs font-medium text-[#9AABB8] transition-colors duration-200 hover:bg-[#35414D] hover:text-[#F3ECE6]"
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-md min-h-10 px-3 py-2 text-xs font-medium text-[#9AABB8] transition-colors duration-200 hover:bg-[#35414D] hover:text-[#F3ECE6]"
                     >
                       <RotateCcw className="h-3.5 w-3.5" />
                       <span>К 14:28</span>
@@ -459,7 +459,7 @@ export function WatchTogetherDemo() {
                       type="button"
                       onClick={handleToggleMute}
                       aria-label={isMuted ? "Включить звук" : "Выключить звук"}
-                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-white/[0.1] bg-[#1E252D] px-3 py-2 text-xs font-medium text-[#F3ECE6] transition-colors duration-200 hover:border-[#3FE3CF]/60 hover:text-[#3FE3CF]"
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-white/[0.1] bg-[#1E252D] min-h-10 px-3 py-2 text-xs font-medium text-[#F3ECE6] transition-colors duration-200 hover:border-[#3FE3CF]/60 hover:text-[#3FE3CF]"
                     >
                       {isMuted ? (
                         <>
@@ -485,7 +485,7 @@ export function WatchTogetherDemo() {
                         onClick={() => spawnReaction(btn.key, btn.label)}
                         title={btn.label}
                         aria-label={`Отправить реакцию: ${btn.label}`}
-                        className="h-9 w-9 overflow-hidden rounded-md border border-white/[0.08] bg-[#1E252D] p-0.5 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#35414D]"
+                        className="h-10 w-10 overflow-hidden rounded-md border border-white/[0.08] bg-[#1E252D] p-0.5 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#35414D]"
                       >
                         <img
                           src={BRAND_ASSETS.stickers[btn.key]}
