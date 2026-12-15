@@ -22,19 +22,13 @@ export interface ReleasesMap {
 
 // Запасной вариант, если GitHub не ответил. Дату, размер и SHA-256 здесь
 // не храним: после нового релиза они перестали бы совпадать с файлом.
-const RELEASE_NOTES = [
-  "Фильтры каталога на компьютере в боковой панели, применяются сразу.",
-  "Новая карточка «Продолжить просмотр».",
-  "Ровный текст в полях ввода.",
-  "После свайпов в комнате у всех открывается выбранное аниме.",
-  "Уведомления о заявках в друзья и приглашениях в пару.",
-];
+const RELEASE_NOTES = ["Цены поддержки теперь в Telegram Stars."];
 
 export const DEFAULT_RELEASES: ReleasesMap = {
   source: "fallback",
   android: {
     platform: "android",
-    latestVersion: "v1.0.3",
+    latestVersion: "v1.0.4",
     downloadUrl:
       "https://github.com/keoridev/syncpai-releases/releases/latest/download/SyncPai-arm64.apk",
     releaseDate: "",
@@ -45,7 +39,7 @@ export const DEFAULT_RELEASES: ReleasesMap = {
   },
   windows: {
     platform: "windows",
-    latestVersion: "v1.0.3",
+    latestVersion: "v1.0.4",
     downloadUrl:
       "https://github.com/keoridev/syncpai-releases/releases/latest/download/SyncPai-Setup.exe",
     releaseDate: "",
@@ -97,7 +91,7 @@ function getSupabaseClient(): SupabaseClient | null {
   return cachedClient;
 }
 
-function normalizeVersion(raw?: string | null, fallback = "v1.0.3"): string {
+function normalizeVersion(raw?: string | null, fallback = "v1.0.4"): string {
   if (!raw || !raw.trim()) return fallback;
   const cleaned = raw.trim();
   return cleaned.startsWith("v") ? cleaned : `v${cleaned}`;
@@ -126,11 +120,13 @@ function normalizeDate(raw?: string | null, fallback = ""): string {
   return parsed.toISOString().slice(0, 10);
 }
 
-const GITHUB_LATEST_RELEASE_URL =
-  "https://api.github.com/repos/keoridev/syncpai-releases/releases/latest";
+const GITHUB_RELEASES_URL =
+  "https://api.github.com/repos/keoridev/syncpai-releases/releases?per_page=10";
 
 interface GitHubRelease {
   tag_name: string;
+  draft?: boolean;
+  prerelease?: boolean;
   published_at?: string | null;
   body?: string | null;
   assets: Array<{
@@ -150,12 +146,20 @@ const PLATFORM_ASSETS = {
 
 async function fetchGitHubReleases(): Promise<ReleasesMap> {
   try {
-    const response = await fetch(GITHUB_LATEST_RELEASE_URL, {
+    const response = await fetch(GITHUB_RELEASES_URL, {
       headers: { Accept: "application/vnd.github+json" },
     });
     if (!response.ok) return DEFAULT_RELEASES;
 
-    const release = (await response.json()) as GitHubRelease;
+    // Не /releases/latest: если два тега стоят на одном коммите, GitHub может
+    // считать последним старый релиз. Берём самый новый по дате публикации.
+    const releases = (await response.json()) as GitHubRelease[];
+    const release = releases
+      .filter((item) => !item.draft && !item.prerelease)
+      .sort((a, b) =>
+        (b.published_at ?? "").localeCompare(a.published_at ?? "")
+      )[0];
+    if (!release) return DEFAULT_RELEASES;
     const notes = release.body
       ?.split(/\r?\n/)
       .filter((line) => !line.trim().startsWith("#"))
