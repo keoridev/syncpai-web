@@ -17,11 +17,11 @@ export interface PlatformRelease {
 export interface ReleasesMap {
   android: PlatformRelease;
   windows: PlatformRelease;
-  source: "supabase" | "fallback";
+  source: "supabase" | "github" | "fallback";
 }
 
-// Данные релиза 1.0.3 из github.com/keoridev/syncpai-releases.
-// При новом релизе обновить версию, дату, размеры, SHA-256 и список изменений.
+// Запасной вариант, если GitHub не ответил. Дату, размер и SHA-256 здесь
+// не храним: после нового релиза они перестали бы совпадать с файлом.
 const RELEASE_NOTES = [
   "Фильтры каталога на компьютере в боковой панели, применяются сразу.",
   "Новая карточка «Продолжить просмотр».",
@@ -37,9 +37,9 @@ export const DEFAULT_RELEASES: ReleasesMap = {
     latestVersion: "v1.0.3",
     downloadUrl:
       "https://github.com/keoridev/syncpai-releases/releases/latest/download/SyncPai-arm64.apk",
-    releaseDate: "2026-12-15",
-    fileSize: "95.6 MB",
-    checksum: "f3a4f7ca82d9df3fe9ce4fffe14138e7c6948e04a3761743e9a08915ea30264e",
+    releaseDate: "",
+    fileSize: "",
+    checksum: "",
     changelog: RELEASE_NOTES,
     isLive: false,
   },
@@ -48,9 +48,9 @@ export const DEFAULT_RELEASES: ReleasesMap = {
     latestVersion: "v1.0.3",
     downloadUrl:
       "https://github.com/keoridev/syncpai-releases/releases/latest/download/SyncPai-Setup.exe",
-    releaseDate: "2026-12-15",
-    fileSize: "68.5 MB",
-    checksum: "4515fc857f6047a83c2edc6974781624551ed9560b3bbe172e101d466778ec0f",
+    releaseDate: "",
+    fileSize: "",
+    checksum: "",
     changelog: RELEASE_NOTES,
     isLive: false,
   },
@@ -126,10 +126,73 @@ function normalizeDate(raw?: string | null, fallback = ""): string {
   return parsed.toISOString().slice(0, 10);
 }
 
+const GITHUB_LATEST_RELEASE_URL =
+  "https://api.github.com/repos/keoridev/syncpai-releases/releases/latest";
+
+interface GitHubRelease {
+  tag_name: string;
+  published_at?: string | null;
+  body?: string | null;
+  assets: Array<{
+    name: string;
+    size: number;
+    digest?: string | null;
+    browser_download_url: string;
+  }>;
+}
+
+// Размер файла так, как его покажет сама система: Android считает
+// мегабайт по 1 000 000 байт, Windows по 1 048 576
+const PLATFORM_ASSETS = {
+  android: { fileName: "SyncPai-arm64.apk", bytesPerMb: 1_000_000 },
+  windows: { fileName: "SyncPai-Setup.exe", bytesPerMb: 1_048_576 },
+};
+
+async function fetchGitHubReleases(): Promise<ReleasesMap> {
+  try {
+    const response = await fetch(GITHUB_LATEST_RELEASE_URL, {
+      headers: { Accept: "application/vnd.github+json" },
+    });
+    if (!response.ok) return DEFAULT_RELEASES;
+
+    const release = (await response.json()) as GitHubRelease;
+    const notes = release.body
+      ?.split(/\r?\n/)
+      .filter((line) => !line.trim().startsWith("#"))
+      .join("\n")
+      .replace(/\*\*/g, "");
+
+    const result: ReleasesMap = { ...DEFAULT_RELEASES, source: "github" };
+
+    for (const platform of ["android", "windows"] as const) {
+      const { fileName, bytesPerMb } = PLATFORM_ASSETS[platform];
+      const asset = release.assets.find((item) => item.name === fileName);
+      if (!asset) continue;
+
+      const base = DEFAULT_RELEASES[platform];
+      result[platform] = {
+        platform,
+        latestVersion: normalizeVersion(release.tag_name, base.latestVersion),
+        downloadUrl: asset.browser_download_url,
+        releaseDate: normalizeDate(release.published_at),
+        fileSize: `${(asset.size / bytesPerMb).toFixed(1)} MB`,
+        checksum: asset.digest?.replace(/^sha256:/, "") ?? "",
+        changelog: parseChangelog(notes, base.changelog),
+        isLive: true,
+      };
+    }
+
+    return result;
+  } catch {
+    return DEFAULT_RELEASES;
+  }
+}
+
 export async function fetchAppReleases(): Promise<ReleasesMap> {
+  // Supabase, если настроен, имеет приоритет; иначе берём релиз с GitHub
   const client = getSupabaseClient();
   if (!client) {
-    return DEFAULT_RELEASES;
+    return fetchGitHubReleases();
   }
 
   try {
@@ -139,7 +202,7 @@ export async function fetchAppReleases(): Promise<ReleasesMap> {
       .in("platform", ["android", "windows"]);
 
     if (error || !data || data.length === 0) {
-      return DEFAULT_RELEASES;
+      return fetchGitHubReleases();
     }
 
     const result: ReleasesMap = {
@@ -176,7 +239,7 @@ export async function fetchAppReleases(): Promise<ReleasesMap> {
 
     return result;
   } catch {
-    return DEFAULT_RELEASES;
+    return fetchGitHubReleases();
   }
 }
 
