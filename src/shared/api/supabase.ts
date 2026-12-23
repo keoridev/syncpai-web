@@ -12,12 +12,22 @@ export interface PlatformRelease {
   checksum: string;
   changelog: string[];
   isLive: boolean;
+  /** APK для старых 32-битных телефонов, если он есть в релизе */
+  arm32Url?: string;
+}
+
+export interface ReleaseHistoryItem {
+  version: string;
+  date: string;
+  notes: string[];
 }
 
 export interface ReleasesMap {
   android: PlatformRelease;
   windows: PlatformRelease;
   source: "supabase" | "github" | "fallback";
+  /** Прошлые версии, новые сверху. Есть только у данных с GitHub. */
+  history?: ReleaseHistoryItem[];
 }
 
 // Запасной вариант, если GitHub не ответил. Дату, размер и SHA-256 здесь
@@ -144,6 +154,14 @@ const PLATFORM_ASSETS = {
   windows: { fileName: "SyncPai-Setup.exe", bytesPerMb: 1_048_576 },
 };
 
+function cleanReleaseBody(body?: string | null): string | undefined {
+  return body
+    ?.split(/\r?\n/)
+    .filter((line) => !line.trim().startsWith("#"))
+    .join("\n")
+    .replace(/\*\*/g, "");
+}
+
 async function fetchGitHubReleases(): Promise<ReleasesMap> {
   try {
     const response = await fetch(GITHUB_RELEASES_URL, {
@@ -154,19 +172,24 @@ async function fetchGitHubReleases(): Promise<ReleasesMap> {
     // Не /releases/latest: если два тега стоят на одном коммите, GitHub может
     // считать последним старый релиз. Берём самый новый по дате публикации.
     const releases = (await response.json()) as GitHubRelease[];
-    const release = releases
+    const published = releases
       .filter((item) => !item.draft && !item.prerelease)
       .sort((a, b) =>
         (b.published_at ?? "").localeCompare(a.published_at ?? "")
-      )[0];
+      );
+    const release = published[0];
     if (!release) return DEFAULT_RELEASES;
-    const notes = release.body
-      ?.split(/\r?\n/)
-      .filter((line) => !line.trim().startsWith("#"))
-      .join("\n")
-      .replace(/\*\*/g, "");
+    const notes = cleanReleaseBody(release.body);
 
-    const result: ReleasesMap = { ...DEFAULT_RELEASES, source: "github" };
+    const result: ReleasesMap = {
+      ...DEFAULT_RELEASES,
+      source: "github",
+      history: published.map((item) => ({
+        version: normalizeVersion(item.tag_name),
+        date: normalizeDate(item.published_at),
+        notes: parseChangelog(cleanReleaseBody(item.body), []),
+      })),
+    };
 
     for (const platform of ["android", "windows"] as const) {
       const { fileName, bytesPerMb } = PLATFORM_ASSETS[platform];
@@ -183,6 +206,11 @@ async function fetchGitHubReleases(): Promise<ReleasesMap> {
         checksum: asset.digest?.replace(/^sha256:/, "") ?? "",
         changelog: parseChangelog(notes, base.changelog),
         isLive: true,
+        arm32Url:
+          platform === "android"
+            ? release.assets.find((item) => item.name === "SyncPai-arm32.apk")
+                ?.browser_download_url
+            : undefined,
       };
     }
 

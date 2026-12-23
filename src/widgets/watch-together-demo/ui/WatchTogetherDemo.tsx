@@ -1,11 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Activity,
   Pause,
@@ -16,10 +10,8 @@ import {
   VolumeX,
 } from "lucide-react";
 import { BRAND_ASSETS } from "@/shared/assets";
+import { awardMedal } from "@/shared/lib";
 import {
-  PaiMascot,
-  RevealItem,
-  SectionReveal,
   SpotlightCard,
   YouTubeAnimeBackdrop,
   type YouTubeAnimePlayerHandle,
@@ -61,7 +53,7 @@ const SCRIPTED_MESSAGES: Omit<ChatMessage, "id">[] = [
     user: "Кира",
     initials: "КР",
     platform: "Windows",
-    text: "Готовы к 14:28? Сейчас будет самая сильная сцена серии.",
+    text: "все тут? сейчас будет та самая сцена",
     timecode: "14:28",
   },
   {
@@ -69,7 +61,7 @@ const SCRIPTED_MESSAGES: Omit<ChatMessage, "id">[] = [
     user: "Мика",
     initials: "МК",
     platform: "Windows",
-    text: "Да! Картинка в Full HD идёт идеально плавно.",
+    text: "стоп я за чаем, поставьте на паузу",
     timecode: "14:30",
   },
   {
@@ -77,7 +69,7 @@ const SCRIPTED_MESSAGES: Omit<ChatMessage, "id">[] = [
     user: "Рен",
     initials: "РН",
     platform: "Android",
-    text: "У меня на телефоне таймкод совпал ровно секунда в секунду.",
+    text: "я уже поставил, беги",
     timecode: "14:33",
   },
   {
@@ -85,7 +77,7 @@ const SCRIPTED_MESSAGES: Omit<ChatMessage, "id">[] = [
     user: "Аой",
     initials: "АО",
     platform: "Android",
-    text: "Не ставьте на паузу, музыка сейчас просто невероятная!",
+    text: "почему она это ЕСТ",
     timecode: "14:36",
   },
   {
@@ -93,16 +85,17 @@ const SCRIPTED_MESSAGES: Omit<ChatMessage, "id">[] = [
     user: "Кира",
     initials: "КР",
     platform: "Windows",
-    text: "Следующая серия уже в очереди — переключимся автоматически.",
+    text: "ещё одну и спать",
     timecode: "14:40",
   },
 ];
 
-const FRIENDS = [
-  { name: "Кира", initials: "КР", device: "Windows" },
-  { name: "Мика", initials: "МК", device: "Windows" },
-  { name: "Рен", initials: "РН", device: "Android" },
-  { name: "Аой", initials: "АО", device: "Android" },
+// Ответы друзей на твоё сообщение
+const FRIEND_REPLIES = [
+  { user: "Рен", initials: "РН", platform: "Android", text: "ахахах вот да" },
+  { user: "Кира", initials: "КР", platform: "Windows", text: "тише, самое интересное" },
+  { user: "Аой", initials: "АО", platform: "Android", text: "+1" },
+  { user: "Мика", initials: "МК", platform: "Windows", text: "я чай пролила из-за тебя" },
 ];
 
 function formatTimecode(totalSeconds: number): string {
@@ -114,16 +107,6 @@ function formatTimecode(totalSeconds: number): string {
 export function WatchTogetherDemo() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const prefersReducedMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  const mascotParallaxY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    prefersReducedMotion ? [0, 0] : [16, -20]
-  );
 
   const [isPlaying, setIsPlaying] = useState(!prefersReducedMotion);
   const [isMuted, setIsMuted] = useState(true);
@@ -139,6 +122,13 @@ export function WatchTogetherDemo() {
 
   const msgCursor = useRef(2);
   const reactionCounter = useRef(0);
+  const sentStickers = useRef(new Set<StickerKey>());
+  const replyCursor = useRef(0);
+  const replyTimer = useRef(0);
+  const [draft, setDraft] = useState("");
+  const [typing, setTyping] = useState<string | null>(null);
+
+  useEffect(() => () => window.clearTimeout(replyTimer.current), []);
 
   useEffect(() => {
     if (!isPlaying) return;
@@ -156,7 +146,7 @@ export function WatchTogetherDemo() {
       msgCursor.current += 1;
 
       setMessages((prev) => [...prev.slice(-3), { ...next, id: uniqueId }]);
-    }, 4200);
+    }, 7000);
 
     return () => window.clearInterval(timer);
   }, []);
@@ -177,7 +167,8 @@ export function WatchTogetherDemo() {
     ]);
   };
 
-  const handleTogglePlay = () => {
+  const handleTogglePlay = (by: "Вы" | "Рен" = "Вы") => {
+    awardMedal("first_step");
     const tc = formatTimecode(seconds);
     const nextPlaying = !isPlaying;
     setIsPlaying(nextPlaying);
@@ -188,8 +179,12 @@ export function WatchTogetherDemo() {
     }
     pushRoomEvent(
       nextPlaying
-        ? `Вы возобновили просмотр для всех с ${tc}`
-        : `Вы поставили серию на паузу на ${tc}`,
+        ? by === "Вы"
+          ? "Ты включил серию у всех"
+          : "Рен включил серию у всех"
+        : by === "Вы"
+          ? "Ты поставил паузу у всех"
+          : "Рен поставил паузу у всех",
       tc
     );
   };
@@ -198,7 +193,7 @@ export function WatchTogetherDemo() {
     setSeconds(868);
     setIsPlaying(true);
     playerRef.current?.seekTo(54);
-    pushRoomEvent("Таймкод синхронизирован на 14:28 для всех", "14:28");
+    pushRoomEvent("Все перемотаны на 14:28", "14:28");
   };
 
   const handleToggleMute = () => {
@@ -213,6 +208,10 @@ export function WatchTogetherDemo() {
   };
 
   const spawnReaction = (sticker: StickerKey, label: string) => {
+    sentStickers.current.add(sticker);
+    if (sentStickers.current.size === STICKER_BUTTONS.length) {
+      awardMedal("collector");
+    }
     const id = ++reactionCounter.current;
     const driftX = ((id * 53) % 140) - 70;
 
@@ -226,21 +225,38 @@ export function WatchTogetherDemo() {
     }, 1700);
   };
 
-  const handleSendUserMessage = () => {
+  const handleSendUserMessage = (event: FormEvent) => {
+    event.preventDefault();
+    const text = draft.trim();
+    if (!text) return;
+    setDraft("");
+    awardMedal("party_soul");
     const tc = formatTimecode(seconds);
     setMessages((prev) => [
       ...prev.slice(-3),
       {
         id: `user-${Date.now()}`,
         kind: "message",
-        user: "Вы",
-        initials: "ВЫ",
-        platform: "этого устройства",
-        text: `Синхронно на ${tc} — идеальный момент!`,
+        user: "Ты",
+        initials: "ТЫ",
+        platform: "",
+        text,
         timecode: tc,
       },
     ]);
-    spawnReaction("hype", "Восторг");
+
+    const reply =
+      FRIEND_REPLIES[replyCursor.current % FRIEND_REPLIES.length];
+    replyCursor.current += 1;
+    setTyping(reply.user);
+    window.clearTimeout(replyTimer.current);
+    replyTimer.current = window.setTimeout(() => {
+      setTyping(null);
+      setMessages((prev) => [
+        ...prev.slice(-3),
+        { ...reply, id: `reply-${Date.now()}`, kind: "message", timecode: tc },
+      ]);
+    }, 1600);
   };
 
   const progressPercent = Math.min(100, (seconds / 1450) * 100);
@@ -249,58 +265,63 @@ export function WatchTogetherDemo() {
     <section
       ref={sectionRef}
       id="watch-together"
-      className="relative overflow-x-clip border-b border-white/[0.08] py-20 sm:py-28"
+      className="relative overflow-x-clip py-24 sm:py-32"
     >
-      <SectionReveal className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <RevealItem role="headline" brush>
-              <h2 className="font-display text-3xl font-bold text-[#F3ECE6] sm:text-5xl">
+            <div>
+              <h2 className="text-4xl text-[#F3ECE6] sm:text-6xl">
                 Смотрите вместе, секунда в секунду
               </h2>
-            </RevealItem>
-            <RevealItem role="description">
+            </div>
+            <div>
               <p className="mt-4 text-base leading-relaxed text-[#9AABB8] sm:text-lg">
-                Создай комнату за пару секунд и позови друзей. Пауза, перемотка,
-                смена серии, чат и стикеры Пай-тян работают синхронно на Android
-                и Windows.
+                Поставь паузу на большом экране и посмотри на телефон Рена.
+                Потом сделай наоборот. Так работает комната: кто бы ни нажал,
+                серия у всех на одной секунде.
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-2.5">
-                {FRIENDS.map((friend) => (
-                  <div
-                    key={friend.name}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#29323C] py-1 pr-3 pl-1.5"
-                  >
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full border border-white/[0.1] bg-[#35414D] text-[10px] font-semibold text-[#F3ECE6]">
-                      {friend.initials}
-                    </span>
-                    <span className="text-xs font-medium text-[#F3ECE6]">
-                      {friend.name}
-                    </span>
-                    <span className="text-[11px] text-[#9AABB8]">
-                      {friend.device}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </RevealItem>
+            </div>
           </div>
 
-          <RevealItem
-            role="mascot"
-            className="hidden w-36 shrink-0 self-end lg:block xl:w-40"
-          >
-            <motion.div style={{ y: mascotParallaxY }}>
-              <motion.div
-              >
-                <div className="mascot-plate"><PaiMascot variant="watch" className="h-auto w-full" /></div>
-              </motion.div>
-            </motion.div>
-          </RevealItem>
+          <div className="w-full max-w-80 shrink-0">
+            <div className="relative rounded-[22px] border-2 border-[#0E1318] bg-[#0E1318] p-2 shadow-[6px_6px_0_0_#0E1318] ring-1 ring-white/20">
+              <div className="relative aspect-[2/1] overflow-hidden rounded-[14px]">
+                <img
+                  src={`https://i.ytimg.com/vi/${DUNGEON_MESHI_OP_VIDEO_ID}/hqdefault.jpg`}
+                  alt=""
+                  loading="lazy"
+                  className={`absolute inset-0 h-full w-full scale-[1.34] object-cover transition-[filter] duration-200 ${
+                    isPlaying ? "" : "brightness-50"
+                  }`}
+                />
+                <button
+                  type="button"
+                  onClick={() => handleTogglePlay("Рен")}
+                  aria-label={
+                    isPlaying
+                      ? "Поставить паузу с телефона Рена"
+                      : "Включить с телефона Рена"
+                  }
+                  className="absolute top-1/2 left-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-2 border-[#0E1318] bg-[#FF8A80] text-[#0E1318] hover:bg-[#FFA79F]"
+                >
+                  {isPlaying ? (
+                    <Pause className="h-6 w-6" />
+                  ) : (
+                    <Play className="h-6 w-6" />
+                  )}
+                </button>
+                <span className="absolute bottom-2 left-2 rounded bg-[#0E1318]/85 px-2 py-0.5 text-sm font-semibold text-[#F3ECE6] tabular-nums">
+                  {formatTimecode(seconds)}
+                </span>
+              </div>
+            </div>
+            <p className="mt-3 text-sm text-[#9AABB8]">Телефон Рена, Android</p>
+          </div>
         </div>
 
-        <RevealItem role="stage">
+        <div>
           <div className="relative mt-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Watch Together SpotlightCard Player */}
             <div className="relative lg:col-span-7">
@@ -349,9 +370,6 @@ export function WatchTogetherDemo() {
                           : "На паузе, в комнате четверо"}
                       </span>
                     </div>
-                    <span className="font-mono-code rounded-md border border-white/[0.12] bg-[#0E1318]/75 px-2.5 py-1 text-[11px] text-[#F3ECE6] backdrop-blur-xs">
-                      Full HD
-                    </span>
                   </div>
 
                   {/* Floating Reaction Badges Layer */}
@@ -401,7 +419,7 @@ export function WatchTogetherDemo() {
                         Подземелье вкусностей
                       </h3>
                       <span className="text-xs font-medium text-[#D2DCE4] drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)]">
-                        Серия 8 · OP 1 «Sleep Walking Orchestra»
+                        Опенинг «Sleep Walking Orchestra»
                       </span>
                     </div>
 
@@ -430,7 +448,7 @@ export function WatchTogetherDemo() {
                       type="button"
                       whileTap={{ scale: 0.98 }}
                       transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                      onClick={handleTogglePlay}
+                      onClick={() => handleTogglePlay()}
                       className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-[#3FE3CF] min-h-10 px-3.5 py-2 text-xs font-medium text-[#1E252D] transition-colors duration-200 hover:bg-[#74EEDE]"
                     >
                       {isPlaying ? (
@@ -505,7 +523,7 @@ export function WatchTogetherDemo() {
               <div>
                 <div className="flex items-center justify-between border-b border-white/[0.08] pb-3.5">
                   <h3 className="font-display text-lg font-bold text-[#F3ECE6]">
-                    Живой чат комнаты
+                    Чат комнаты
                   </h3>
                   <span className="font-mono-code text-xs text-[#9AABB8]">
                     {formatTimecode(seconds)}
@@ -558,7 +576,8 @@ export function WatchTogetherDemo() {
                           <div className="min-w-0 flex-1">
                             <p className="mb-1 pl-1 text-xs text-[#9AABB8]">
                               <span className="font-semibold text-[#F3ECE6]">{msg.user}</span>{" "}
-                              с {msg.platform}, на {msg.timecode}
+                              {msg.platform && `с ${msg.platform}, `}
+                              {msg.timecode}
                             </p>
                             <p className="speech inline-block px-3.5 py-2 text-sm leading-snug font-medium">
                               {msg.text}
@@ -571,20 +590,33 @@ export function WatchTogetherDemo() {
                 </div>
               </div>
 
-              <motion.button
-                type="button"
-                whileTap={{ scale: 0.98 }}
-                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                onClick={handleSendUserMessage}
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md border border-white/[0.08] bg-[#29323C] px-4 py-3 text-sm font-medium text-[#F3ECE6] transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#35414D]"
-              >
-                <Send className="h-4 w-4 text-[#9AABB8]" />
-                <span>Отправить сообщение и реакцию</span>
-              </motion.button>
+              <form onSubmit={handleSendUserMessage} className="mt-6">
+                <p className="mb-2 h-5 text-sm text-[#9AABB8]" aria-live="polite">
+                  {typing && `${typing} печатает…`}
+                </p>
+                <div className="flex gap-2">
+                  <input
+                    value={draft}
+                    onChange={(e) => setDraft(e.target.value)}
+                    maxLength={90}
+                    aria-label="Сообщение в чат"
+                    placeholder="Напиши, тебе ответят"
+                    className="h-12 min-w-0 flex-1 rounded-md border-2 border-[#0E1318] bg-[#F3ECE6] px-4 text-base text-[#0E1318] placeholder:text-[#5B6874]"
+                  />
+                  <button
+                    type="submit"
+                    disabled={!draft.trim()}
+                    aria-label="Отправить"
+                    className="flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-md border-2 border-[#0E1318] bg-[#3FE3CF] text-[#0E1318] hover:bg-[#74EEDE] disabled:cursor-default disabled:opacity-50"
+                  >
+                    <Send className="h-5 w-5" />
+                  </button>
+                </div>
+              </form>
             </div>
           </div>
-        </RevealItem>
-      </SectionReveal>
+        </div>
+      </div>
     </section>
   );
 }

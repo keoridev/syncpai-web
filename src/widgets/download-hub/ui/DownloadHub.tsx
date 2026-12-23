@@ -1,227 +1,202 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { Check, Copy, Download } from "lucide-react";
 import { toast } from "sonner";
 import {
   formatReleaseDateRu,
-  type PlatformRelease,
+  type PlatformKey,
   type ReleasesMap,
 } from "@/shared/api";
 import type { VisitorOS } from "@/shared/lib";
 import {
   AndroidIcon,
+  PaperSection,
   PrimaryCtaButton,
-  RevealItem,
-  SectionReveal,
-  SpotlightCard,
+  QrCode,
   WindowsIcon,
 } from "@/shared/ui";
+import { AndroidRehearsal, SmartScreenRehearsal } from "./InstallRehearsal";
 
 interface DownloadHubProps {
   os: VisitorOS;
   releases: ReleasesMap;
 }
 
-const SMOOTH_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const PLATFORMS = {
+  windows: {
+    name: "Windows",
+    Icon: WindowsIcon,
+    requirement: "Windows 10 и 11, 64-бит",
+    cta: "Скачать SyncPai-Setup.exe",
+    steps: [
+      { title: "Открой файл", text: "Он лежит в папке «Загрузки»." },
+      {
+        title: "Пройди синее окно",
+        text: "Windows показывает его для программ без платной подписи. Нажми «Подробнее», затем «Выполнить в любом случае». Можно потренироваться:",
+      },
+      {
+        title: "Дождись установки",
+        text: "Ярлык появится на рабочем столе. Дальше SyncPai обновляется сам.",
+      },
+    ],
+    Rehearsal: SmartScreenRehearsal,
+  },
+  android: {
+    name: "Android",
+    Icon: AndroidIcon,
+    requirement: "Android 8.0 и новее",
+    cta: "Скачать APK",
+    steps: [
+      {
+        title: "Скачай APK",
+        text: "Если браузер предупредит о файле, выбери «Всё равно скачать».",
+      },
+      {
+        title: "Разреши установку",
+        text: "Android спросит об этом один раз, потому что приложение не из Google Play. Можно потренироваться:",
+      },
+      {
+        title: "Нажми «Установить»",
+        text: "Дальше SyncPai обновляется сам, на сайт возвращаться не нужно.",
+      },
+    ],
+    Rehearsal: AndroidRehearsal,
+  },
+};
 
 export function DownloadHub({ os, releases }: DownloadHubProps) {
-  const [copiedPlatform, setCopiedPlatform] = useState<string | null>(null);
+  const [platform, setPlatform] = useState<PlatformKey>(
+    os === "android" ? "android" : "windows"
+  );
+  const [copied, setCopied] = useState(false);
 
-  const panels: Array<{
-    release: PlatformRelease;
-    title: string;
-    subtitle: string;
-    ctaLabel: string;
-    artifactName: string;
-    requirement: string;
-    recommended: boolean;
-  }> = [
-    {
-      release: releases.windows,
-      title: "SyncPai для Windows",
-      subtitle:
-        "Установщик для компьютеров и ноутбуков с плавным воспроизведением Full HD.",
-      ctaLabel: "Скачать для Windows (.exe)",
-      artifactName: "SyncPai-Setup.exe",
-      requirement: "Windows 10 / 11 (64-bit)",
-      recommended: os !== "android",
-    },
-    {
-      release: releases.android,
-      title: "SyncPai для Android",
-      subtitle:
-        "Быстрое приложение для смартфонов и планшетов с автоматическими обновлениями.",
-      ctaLabel: "Скачать APK для Android",
-      artifactName: "SyncPai-arm64.apk",
-      requirement: "Android 8.0 и выше",
-      recommended: os === "android",
-    },
-  ];
+  const info = PLATFORMS[platform];
+  const release = releases[platform];
+  const { Rehearsal } = info;
 
-  const orderedPanels =
-    os === "android" ? [panels[1], panels[0]] : [panels[0], panels[1]];
+  const facts = [
+    release.latestVersion,
+    release.releaseDate && formatReleaseDateRu(release.releaseDate),
+    release.fileSize.replace("MB", "МБ").replace(".", ","),
+  ].filter(Boolean);
 
-  const handleCopyChecksum = async (platform: string, checksum: string) => {
+  const copyChecksum = async () => {
     try {
-      await navigator.clipboard.writeText(checksum);
-      setCopiedPlatform(platform);
+      await navigator.clipboard.writeText(release.checksum);
+      setCopied(true);
       toast.success("SHA-256 скопирован");
-      window.setTimeout(() => {
-        setCopiedPlatform((prev) => (prev === platform ? null : prev));
-      }, 1800);
+      window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      toast.error("Не удалось скопировать контрольную сумму");
+      toast.error("Браузер не дал скопировать. Попробуй ещё раз");
     }
   };
 
   return (
-    <section
-      id="download"
-      className="relative border-b border-white/[0.08] py-20 sm:py-28"
-    >
-      <SectionReveal className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <RevealItem role="headline" brush>
-            <h2 className="font-display text-3xl font-bold text-[#F3ECE6] sm:text-5xl">
-              Скачать SyncPai
-            </h2>
-          </RevealItem>
-          <RevealItem role="description">
-            <p className="mt-3 text-base text-[#9AABB8] sm:text-lg">
-              Выбери свою платформу — свежие релизы подтягиваются автоматически,
-              а дальнейшие обновления приходят прямо внутри приложения.
+    <PaperSection id="download" paper="teal">
+      <div className="flex flex-wrap items-end justify-between gap-6">
+        <h2 className="text-4xl sm:text-6xl">Скачать SyncPai</h2>
+        <div role="group" aria-label="Платформа" className="flex border-2 border-[#0E1318]">
+          {(["windows", "android"] as const).map((key) => {
+            const { Icon, name } = PLATFORMS[key];
+            return (
+              <button
+                key={key}
+                type="button"
+                aria-pressed={platform === key}
+                onClick={() => {
+                  setPlatform(key);
+                  setCopied(false);
+                }}
+                className={`inline-flex min-h-12 cursor-pointer items-center gap-2.5 px-5 font-semibold transition-colors ${
+                  platform === key
+                    ? "bg-[#F3ECE6] text-[#0E1318]"
+                    : "bg-[#0E1318]/30 hover:bg-[#0E1318]/60"
+                }`}
+              >
+                <Icon className="h-5 w-5" />
+                {name}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="mt-12 grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+        <div>
+          <PrimaryCtaButton
+            href={release.downloadUrl}
+            className="w-full px-6 py-5 text-lg sm:w-auto sm:px-9"
+          >
+            <Download className="h-5 w-5 shrink-0" />
+            {info.cta}
+          </PrimaryCtaButton>
+
+          <p className="mt-6 text-lg font-semibold">{facts.join(", ")}</p>
+          <p className="mt-1 text-[#B5E8DF]">{info.requirement}</p>
+
+          {platform === "android" && release.arm32Url && (
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#B5E8DF]">
+              Пишет «Приложение не установлено»? Скорее всего, телефон старый:{" "}
+              <a
+                href={release.arm32Url}
+                className="font-semibold text-[#F3ECE6] underline underline-offset-4"
+              >
+                скачай 32-битную версию
+              </a>
+              .
             </p>
-          </RevealItem>
+          )}
+
+          {release.checksum && (
+            <button
+              type="button"
+              onClick={copyChecksum}
+              title={release.checksum}
+              className="mt-4 inline-flex min-h-10 cursor-pointer items-center gap-2 text-sm text-[#B5E8DF] underline underline-offset-4 hover:text-[#F3ECE6]"
+            >
+              {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+              Скопировать SHA-256 для проверки файла
+            </button>
+          )}
+
+          {os !== "android" && (
+            <div className="mt-10 hidden items-center gap-5 sm:flex">
+              <QrCode
+                value={releases.android.downloadUrl}
+                label="QR-код со ссылкой на APK для Android"
+                className="h-36 w-36 shrink-0 border-2 border-[#0E1318]"
+              />
+              <p className="max-w-56 leading-snug">
+                <span className="font-bold">Нужно на телефон?</span> Наведи
+                камеру, и APK начнёт скачиваться на Android.
+              </p>
+            </div>
+          )}
         </div>
 
-        <RevealItem role="stage">
-          <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {orderedPanels.map((panel) => {
-              const isAndroidPanel = panel.release.platform === "android";
-              const isCopied = copiedPlatform === panel.release.platform;
-
-              return (
-                <SpotlightCard
-                  key={panel.release.platform}
-                  className={`flex h-full flex-col justify-between rounded-md border bg-[#29323C] p-7 sm:p-9 ${
-                    panel.recommended
-                      ? "border-[#3FE3CF]/45"
-                      : "border-white/[0.08] hover:border-white/[0.16]"
-                  }`}
-                >
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <div className="flex items-center gap-3.5">
-                        {isAndroidPanel ? (
-                          <AndroidIcon className="h-7 w-7 text-[#F3ECE6]" />
-                        ) : (
-                          <WindowsIcon className="h-7 w-7 text-[#F3ECE6]" />
-                        )}
-                        <div>
-                          <h3 className="font-display text-2xl font-bold text-[#F3ECE6]">
-                            {panel.title}
-                          </h3>
-                          <p className="text-xs text-[#9AABB8]">
-                            {panel.requirement}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-2">
-                        {panel.recommended && (
-                          <span className="rounded-full border border-white/[0.08] bg-[#35414D] px-3 py-1 text-xs font-medium text-[#F3ECE6]">
-                            Рекомендуем
-                          </span>
-                        )}
-                        <span className="font-mono-code text-sm font-medium text-[#9AABB8]">
-                          {panel.release.latestVersion}
-                        </span>
-                      </div>
-                    </div>
-
-                    <p className="mt-5 text-sm leading-relaxed text-[#9AABB8] sm:text-base">
-                      {panel.subtitle}
-                    </p>
-
-                    <dl className="mt-7 divide-y divide-white/[0.08] border-y border-white/[0.08] text-sm">
-                      <div className="flex items-center justify-between py-3">
-                        <dt className="text-[#9AABB8]">Файл</dt>
-                        <dd className="font-mono-code text-xs text-[#F3ECE6]">
-                          {panel.artifactName}
-                        </dd>
-                      </div>
-                      {panel.release.releaseDate && (
-                      <div className="flex items-center justify-between py-3">
-                        <dt className="text-[#9AABB8]">Дата релиза</dt>
-                        <dd className="font-medium text-[#F3ECE6]">
-                          {formatReleaseDateRu(panel.release.releaseDate)}
-                        </dd>
-                      </div>
-                      )}
-                      {panel.release.fileSize && (
-                      <div className="flex items-center justify-between py-3">
-                        <dt className="text-[#9AABB8]">Размер</dt>
-                        <dd className="font-mono-code text-xs text-[#F3ECE6]">
-                          {panel.release.fileSize}
-                        </dd>
-                      </div>
-                      )}
-                      {panel.release.checksum && (
-                      <div className="flex items-center justify-between py-3">
-                        <dt className="text-[#9AABB8]">SHA-256</dt>
-                        <dd>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handleCopyChecksum(
-                                panel.release.platform,
-                                panel.release.checksum
-                              )
-                            }
-                            className="font-mono-code inline-flex items-center gap-1.5 text-xs text-[#9AABB8] transition-colors duration-200 hover:text-[#F3ECE6]"
-                          >
-                            <span>
-                              {panel.release.checksum.slice(0, 14)}...
-                            </span>
-                            {isCopied ? (
-                              <Check className="h-3.5 w-3.5 text-[#F3ECE6]" />
-                            ) : (
-                              <Copy className="h-3.5 w-3.5" />
-                            )}
-                          </button>
-                        </dd>
-                      </div>
-                      )}
-                    </dl>
+        <ol className="space-y-8">
+          {info.steps.map((step, i) => (
+            <li key={step.title} className="grid grid-cols-[2.75rem_1fr] gap-x-3">
+              <span
+                className="text-3xl leading-none text-[#3FE3CF]"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                {i + 1}
+              </span>
+              <div className="min-w-0">
+                <h3 className="text-xl">{step.title}</h3>
+                <p className="mt-1.5 max-w-lg leading-relaxed text-[#D5EFEA]">
+                  {step.text}
+                </p>
+                {i === 1 && (
+                  <div className="mt-5 max-w-lg border-2 border-[#0E1318] shadow-[6px_6px_0_0_#0E1318]">
+                    <Rehearsal key={platform} />
                   </div>
-
-                  <div className="mt-8">
-                    {panel.recommended ? (
-                      <PrimaryCtaButton
-                        href={panel.release.downloadUrl}
-                        className="w-full px-6 py-4 text-sm sm:text-base"
-                      >
-                        <Download className="h-4 w-4" />
-                        <span>{panel.ctaLabel}</span>
-                      </PrimaryCtaButton>
-                    ) : (
-                      <motion.a
-                        href={panel.release.downloadUrl}
-                        whileTap={{ scale: 0.98 }}
-                        transition={{ duration: 0.2, ease: SMOOTH_EASE }}
-                        className="inline-flex w-full items-center justify-center gap-2.5 rounded-md border border-white/[0.08] bg-[#35414D] px-6 py-4 text-sm font-medium text-[#F3ECE6] transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#3F4C59] sm:text-base"
-                      >
-                        <Download className="h-4 w-4" />
-                        <span>{panel.ctaLabel}</span>
-                      </motion.a>
-                    )}
-                  </div>
-                </SpotlightCard>
-              );
-            })}
-          </div>
-        </RevealItem>
-      </SectionReveal>
-    </section>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </PaperSection>
   );
 }

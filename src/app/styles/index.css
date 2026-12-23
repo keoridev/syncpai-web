@@ -210,3 +210,70 @@ span.font-display {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- Цветная бумага ---------- */
+
+.paper {
+  --cut: clamp(18px, 3.2vw, 52px);
+  position: relative;
+  padding-block: calc(var(--cut) + 4rem);
+  clip-path: polygon(0 0, 100% var(--cut), 100% 100%, 0 calc(100% - var(--cut)));
+}
+
+@media (min-width: 640px) {
+  .paper {
+    padding-block: calc(var(--cut) + 5.5rem);
+  }
+}
+
+.paper + .paper {
+  margin-top: calc(var(--cut) * -1 + 10px);
+}
+
+.paper-mint {
+  background-color: #b5e8df;
+  color: var(--sp-ink);
+}
+
+.paper-coral {
+  background-color: #ff8a80;
+  color: var(--sp-ink);
+}
+
+.paper-teal {
+  background-color: #0a4654;
+  color: var(--sp-text);
+}
+
+.paper-mint :focus-visible,
+.paper-coral :focus-visible {
+  outline-color: var(--sp-ink);
+}
+
+/* Кнопка на цветной бумаге: тушь, без заливки акцентом */
+.ink-button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 2px solid var(--sp-ink);
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.ink-button:hover:not(:disabled),
+.ink-button[aria-pressed="true"],
+.ink-button[aria-selected="true"] {
+  background-color: var(--sp-ink);
+  color: #f3ece6;
+}
+
+.ink-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}

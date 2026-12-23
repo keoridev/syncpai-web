@@ -2,17 +2,17 @@ import { useMemo } from "react";
 import { useReleases } from "@/entities/release";
 import { detectVisitorOS } from "@/shared/lib";
 import {
-  ChangelogSection,
-  CommunityBanner,
-  CoreFeaturesShowcase,
+  AiringSchedule,
+  AppClips,
   DownloadHub,
-  FaqSection,
-  FeaturesBento,
   Footer,
+  HelpAndUpdates,
   HeroMascotStage,
-  InstallGuide,
   KineticMarquee,
+  MangaReader,
+  MedalShelf,
   Navbar,
+  PlayerLab,
   WatchTogetherDemo,
 } from "@/widgets";
 
@@ -37,13 +37,13 @@ export function HomePage() {
         <HeroMascotStage os={os} releases={releases} />
         <KineticMarquee />
         <WatchTogetherDemo />
-        <CoreFeaturesShowcase />
-        <FeaturesBento />
+        <AiringSchedule />
+        <MangaReader />
+        <PlayerLab />
+        <MedalShelf />
+        <AppClips />
         <DownloadHub os={os} releases={releases} />
-        <InstallGuide os={os} />
-        <FaqSection />
-        <ChangelogSection releases={releases} />
-        <CommunityBanner />
+        <HelpAndUpdates releases={releases} />
       </main>
 
       <Footer releases={releases} />

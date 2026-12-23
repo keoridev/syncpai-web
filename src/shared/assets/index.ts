@@ -10,6 +10,7 @@ import mascotSyncSuccess from "@assets/mascot/watch_party/mascot_sync_success.we
 import paiMangaReading from "@assets/mascot/pai_manga_reading.webp";
 import paiMangaHype from "@assets/mascot/pai_manga_hype.webp";
 import paiMangaCurious from "@assets/mascot/pai_manga_curious.webp";
+import paiMangaSleepy from "@assets/mascot/pai_manga_sleepy.webp";
 import mascotError404 from "@assets/mascot/errors/mascot_error_404.webp";
 
 // Reaction stickers (WebP)
@@ -25,8 +26,8 @@ import badgePartySoul from "@assets/badges/party_soul.webp";
 import badgeCollector from "@assets/badges/collector.webp";
 import badgeMarathoner from "@assets/badges/marathoner.webp";
 import badgeNightOwl from "@assets/badges/night_owl.webp";
-import badgeFounder from "@assets/badges/founder.webp";
-import badgeWatchHour from "@assets/badges/watch_hour.webp";
+import badgeFirstStep from "@assets/badges/first_step.webp";
+import badgeOpSkipper from "@assets/badges/op_skipper.webp";
 
 export const BRAND_ASSETS = {
   logo: syncPaiLogoUrl,
@@ -40,6 +41,7 @@ export const BRAND_ASSETS = {
     mangaReading: paiMangaReading,
     mangaHype: paiMangaHype,
     mangaCurious: paiMangaCurious,
+    mangaSleepy: paiMangaSleepy,
     error404: mascotError404,
   },
   stickers: {
@@ -50,12 +52,12 @@ export const BRAND_ASSETS = {
     cry: stickerCry,
     sleepy: stickerSleepy,
   },
-  badges: [
-    { id: "party_soul", title: "Душа компании", src: badgePartySoul },
-    { id: "collector", title: "Коллекционер", src: badgeCollector },
-    { id: "marathoner", title: "Марафонец", src: badgeMarathoner },
-    { id: "night_owl", title: "Ночной зритель", src: badgeNightOwl },
-    { id: "founder", title: "Первооткрыватель", src: badgeFounder },
-    { id: "watch_hour", title: "100 часов", src: badgeWatchHour },
-  ],
+  badges: {
+    first_step: badgeFirstStep,
+    party_soul: badgePartySoul,
+    collector: badgeCollector,
+    op_skipper: badgeOpSkipper,
+    marathoner: badgeMarathoner,
+    night_owl: badgeNightOwl,
+  },
 } as const;

@@ -10,10 +10,12 @@ interface FooterProps {
 
 const FOOTER_LINKS = [
   { id: "watch-together", label: "Вместе" },
-  { id: "capabilities", label: "Возможности" },
-  { id: "install", label: "Установка" },
-  { id: "faq", label: "FAQ" },
-  { id: "changelog", label: "Обновления" },
+  { id: "schedule", label: "Календарь" },
+  { id: "reader", label: "Манга" },
+  { id: "player", label: "Плеер" },
+  { id: "download", label: "Установка" },
+  { id: "faq", label: "Вопросы" },
+  { id: "changelog", label: "Что нового" },
 ];
 
 const LEGAL_LINKS: Array<{ id: LegalDocId; label: string }> = [

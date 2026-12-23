@@ -12,11 +12,11 @@ interface NavbarProps {
 
 const NAV_LINKS = [
   { id: "watch-together", href: "#watch-together", label: "Вместе" },
-  { id: "capabilities", href: "#capabilities", label: "Возможности" },
-  { id: "download", href: "#download", label: "Скачать" },
-  { id: "install", href: "#install", label: "Установка" },
-  { id: "faq", href: "#faq", label: "FAQ" },
-  { id: "changelog", href: "#changelog", label: "Обновления" },
+  { id: "schedule", href: "#schedule", label: "Календарь" },
+  { id: "reader", href: "#reader", label: "Манга" },
+  { id: "player", href: "#player", label: "Плеер" },
+  { id: "download", href: "#download", label: "Установка" },
+  { id: "faq", href: "#faq", label: "Вопросы" },
 ];
 
 export function Navbar({

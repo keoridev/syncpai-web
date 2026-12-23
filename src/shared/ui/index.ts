@@ -9,3 +9,5 @@ export {
   YouTubeAnimeBackdrop,
   type YouTubeAnimePlayerHandle,
 } from "./YouTubeAnimeBackdrop";
+export { PaperSection } from "./PaperSection";
+export { QrCode } from "./QrCode";
