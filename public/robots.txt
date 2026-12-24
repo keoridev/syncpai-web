@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://syncpai.app/sitemap.xml
+Sitemap: https://syncpai-dowload.vercel.app/sitemap.xml
